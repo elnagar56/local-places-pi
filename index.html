@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pi Places — Mainnet</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fbbf24;
+    }
+    button {
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #172033;
+      flex-wrap: wrap;
+    }
+    input, select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      flex: 1;
+      min-width: 140px;
+    }
+    #map {
+      height: 68vh;
+      width: 100%;
+    }
+    .status {
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      background: #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Pi Places • Mainnet</div>
+    <button id="piAuthBtn">دخول عبر Pi</button>
+  </header>
+
+  <div class="controls">
+    <input id="searchInput" type="text" placeholder="ابحث عن مكان أو تاجر..." />
+    <select id="categoryFilter">
+      <option value="all">كل الفئات</option>
+      <option value="food">مطاعم ومقاهي</option>
+      <option value="market">متاجر وسوبر ماركت</option>
+      <option value="services">خدمات</option>
+    </select>
+  </div>
+
+  <div id="map"></div>
+  <div class="status" id="statusBar">الحالة: جاهز — نسخة Mainnet</div>
+
+  <script>
+    // تهيئة Pi SDK على الشبكة الرئيسية (Sandbox: false للمين نت)
+    if (window.Pi) {
+      Pi.init({ version: "2.0", sandbox: false });
+    }
+
+    const places = [
+      { name: "متجر مطروح المركزي", category: "market", lat: 31.3543, lng: 27.2373, note: "يقبل الدفع بعملة Pi" },
+      { name: "مقهى الكورنيش", category: "food", lat: 31.3585, lng: 27.2410, note: "مشروبات ساخنة ودفع Pi" },
+      { name: "مركز صيانة الهواتف", category: "services", lat: 31.3510, lng: 27.2320, note: "خدمات فنية سريعة" }
+    ];
+
+    const map = L.map("map").setView([31.3543, 27.2373], 14);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(map);
+
+    const markersLayer = L.layerGroup().addTo(map);
+
+    function renderMarkers() {
+      markersLayer.clearLayers();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+
+      places
+        .filter((p) => (cat === "all" || p.category === cat) && (!q || p.name.toLowerCase().includes(q)))
+        .forEach((p) => {
+          L.marker([p.lat, p.lng])
+            .addTo(markersLayer)
+            .bindPopup(`<b>${p.name}</b><br/>${p.note}`);
+        });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderMarkers);
+    document.getElementById("categoryFilter").addEventListener("change", renderMarkers);
+    renderMarkers();
+
+    document.getElementById("piAuthBtn").addEventListener("click", async () => {
+      const statusBar = document.getElementById("statusBar");
+      if (!window.Pi) {
+        statusBar.textContent = "الحالة: افتح الصفحة داخل Pi Browser لتسجيل الدخول";
+        return;
+      }
+      try {
+        statusBar.textContent = "الحالة: جاري المصادقة مع Pi...";
+        const auth = await Pi.authenticate(["username", "payments"], () => {});
+        statusBar.textContent = `الحالة: مرحباً ${auth.user.username} (Mainnet)`;
+      } catch (err) {
+        statusBar.textContent = "الحالة: تعذر تسجيل الدخول أو تم الإلغاء";
+      }
+    });
+  </script>
+</body>
+</html>
