@@ -3,37 +3,725 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pi Places Test</title>
+  <title>Pi Places — دليل الأماكن والتجار لـ Pi Network</title>
+
+  <!-- خط عربي واضح -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- مكتبة الخرائط Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
   <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #fbbf24;
+      --accent-dark: #d97706;
+      --pi: #7c3aed;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      margin: 0;
-      padding: 20px;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-    }
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 16px;
-    }
-    h1 {
-      margin: 0 0 10px 0;
-      font-size: 1.25rem;
-      color: #fbbf24;
-    }
-    p {
-      margin: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
       line-height: 1.6;
-      color: #e2e8f0;
+    }
+
+    .app-header {
+      background: rgba(17, 24, 39, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--pi), var(--accent));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #0b1120;
+      font-size: 1.1rem;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--card-hover);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    .controls {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .search-input, .select-input, .text-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus, .select-input:focus, .text-input:focus {
+      border-color: var(--accent);
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0 2px;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+
+    .main-container {
+      padding: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    #map {
+      width: 100%;
+      height: 330px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    .map-fallback {
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .place-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .place-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .place-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .place-cat {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .place-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .place-meta {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .place-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .modal-card h2 {
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .form-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      z-index: 3000;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>اختبار تحميل Pi Places</h1>
-    <p>لو الصفحة دي ظهرت وشريط التحميل خلص بسرعة، يبقى المشكلة كانت من تحميل المكتبات الخارجية أو الخرائط.</p>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-badge">π</div>
+        <div>
+          <h1>Pi Places</h1>
+          <span>دليل المتاجر والأماكن الداعمة لـ Pi</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="piAuthBtn" class="btn" type="button">ربط Pi</button>
+        <button id="openAddBtn" class="btn btn-primary" type="button">+ إضافة مكان</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="searchInput" class="search-input" type="search" placeholder="ابحث باسم المتجر، المدينة، أو الخدمة..." />
+      <button id="locateBtn" class="btn" type="button">موقعي</button>
+    </div>
+
+    <div id="categoryChips" class="categories"></div>
+  </header>
+
+  <main class="main-container">
+    <div class="status-bar">
+      <div id="piStatusText">حالة Pi SDK: <span class="status-pill">جاهز للتشغيل</span></div>
+      <div id="placesCountText">عدد الأماكن: 0</div>
+    </div>
+
+    <div id="map">
+      <div class="map-fallback">جاري تحميل الخريطة... في حال بطء الشبكة ستظل قائمة الأماكن متاحة بالكامل بالأسفل.</div>
+    </div>
+
+    <section id="placesList" class="places-grid"></section>
+  </main>
+
+  <!-- نافذة إضافة مكان جديد -->
+  <div id="addModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+      <h2>إضافة متجر أو مكان جديد</h2>
+      <div class="form-group">
+        <label for="placeName">اسم المكان / المتجر</label>
+        <input id="placeName" class="text-input" type="text" placeholder="مثال: مقهى الواحة" />
+      </div>
+      <div class="form-group">
+        <label for="placeCategory">التصنيف</label>
+        <select id="placeCategory" class="select-input">
+          <option value="مطاعم وكافيهات">مطاعم وكافيهات</option>
+          <option value="سوبر ماركت وبقالة">سوبر ماركت وبقالة</option>
+          <option value="إلكترونيات وخدمات">إلكترونيات وخدمات</option>
+          <option value="صحة وصيدليات">صحة وصيدليات</option>
+          <option value="أخرى">أخرى</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="placeCity">المدينة / العنوان</label>
+        <input id="placeCity" class="text-input" type="text" placeholder="مثال: مرسى مطروح - وسط البلد" />
+      </div>
+      <div class="form-group">
+        <label for="placeDesc">وصف مختصر وطريقة الدفع</label>
+        <input id="placeDesc" class="text-input" type="text" placeholder="يقبل الدفع عبر Pi على الطلبات" />
+      </div>
+      <div class="modal-footer">
+        <button id="closeModalBtn" class="btn" type="button">إلغاء</button>
+        <button id="savePlaceBtn" class="btn btn-primary" type="button">حفظ المكان</button>
+      </div>
+    </div>
   </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- تحميل Pi SDK بشكل آمن غير معيق -->
+  <script src="https://sdk.minepi.com/pi-sdk.js" async></script>
+  <!-- تحميل Leaflet بشكل آمن غير معيق -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+
+  <script>
+    const STORAGE_KEY = 'pi_places_directory_v1';
+    const CATEGORIES = ['الكل', 'مطاعم وكافيهات', 'سوبر ماركت وبقالة', 'إلكترونيات وخدمات', 'صحة وصيدليات', 'أخرى'];
+
+    const DEFAULT_PLACES = [
+      {
+        id: 'p1',
+        name: 'ركن القهوة والضيافة',
+        category: 'مطاعم وكافيهات',
+        city: 'مرسى مطروح',
+        desc: 'مشروبات ساخنة ووجبات خفيفة مع دعم الدفع بـ Pi',
+        lat: 31.3543,
+        lng: 27.2373
+      },
+      {
+        id: 'p2',
+        name: 'سوبر ماركت النور',
+        category: 'سوبر ماركت وبقالة',
+        city: 'مرسى مطروح',
+        desc: 'مستلزمات غذائية يومية ومنتجات منزلية',
+        lat: 31.3505,
+        lng: 27.2410
+      },
+      {
+        id: 'p3',
+        name: 'مركز الصيانة والاتصالات',
+        category: 'إلكترونيات وخدمات',
+        city: 'الإسكندرية',
+        desc: 'إكسسوارات الهواتف والدعم الفني السريع',
+        lat: 31.2001,
+        lng: 29.9187
+      }
+    ];
+
+    let state = {
+      places: loadPlaces(),
+      selectedCategory: 'الكل',
+      searchQuery: '',
+      piUser: null,
+      map: null,
+      markersLayer: null
+    };
+
+    function loadPlaces() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...DEFAULT_PLACES];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_PLACES];
+      } catch (_) {
+        return [...DEFAULT_PLACES];
+      }
+    }
+
+    function savePlaces() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.places));
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('categoryChips');
+      container.innerHTML = '';
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (state.selectedCategory === cat ? ' active' : '');
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          state.selectedCategory = cat;
+          renderCategories();
+          renderPlaces();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function getFilteredPlaces() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.places.filter((item) => {
+        const matchCat = state.selectedCategory === 'الكل' || item.category === state.selectedCategory;
+        const matchText =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.city.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+    }
+
+    function renderPlaces() {
+      const listEl = document.getElementById('placesList');
+      const countEl = document.getElementById('placesCountText');
+      const filtered = getFilteredPlaces();
+
+      countEl.textContent = `عدد الأماكن: ${filtered.length}`;
+      listEl.innerHTML = '';
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="place-card"><p class="place-desc">لا توجد نتائج مطابقة للبحث أو التصنيف الحالي.</p></div>';
+        renderMarkers([]);
+        return;
+      }
+
+      filtered.forEach((place) => {
+        const card = document.createElement('article');
+        card.className = 'place-card';
+        card.innerHTML = `
+          <div>
+            <div class="place-top">
+              <h3 class="place-title">${escapeHtml(place.name)}</h3>
+              <span class="place-cat">${escapeHtml(place.category)}</span>
+            </div>
+            <p class="place-desc">${escapeHtml(place.desc)}</p>
+          </div>
+          <div>
+            <div class="place-meta">العنوان: ${escapeHtml(place.city)}</div>
+            <div class="place-actions">
+              <button type="button" class="btn" data-focus="${place.id}">تحديد على الخريطة</button>
+            </div>
+          </div>
+        `;
+        card.querySelector('[data-focus]').addEventListener('click', () => focusPlace(place));
+        listEl.appendChild(card);
+      });
+
+      renderMarkers(filtered);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function initMapSafely() {
+      const mapEl = document.getElementById('map');
+      if (typeof window.L === 'undefined') {
+        mapEl.innerHTML = '<div class="map-fallback">تعذر تحميل مكتبة الخريطة حالياً؛ يمكنك تصفح وإضافة الأماكن من القائمة مباشرة.</div>';
+        return;
+      }
+
+      try {
+        mapEl.innerHTML = '';
+        state.map = L.map('map').setView([31.3543, 27.2373], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(state.map);
+
+        state.markersLayer = L.layerGroup().addTo(state.map);
+        renderMarkers(getFilteredPlaces());
+      } catch (_) {
+        mapEl.innerHTML = '<div class="map-fallback">تم فتح التطبيق بدون خريطة تفاعلية؛ القائمة الكاملة تعمل بنجاح.</div>';
+      }
+    }
+
+    function renderMarkers(places) {
+      if (!state.map || !state.markersLayer || typeof window.L === 'undefined') return;
+      state.markersLayer.clearLayers();
+      places.forEach((p) => {
+        if (typeof p.lat === 'number' && typeof p.lng === 'number') {
+          L.marker([p.lat, p.lng])
+            .addTo(state.markersLayer)
+            .bindPopup(`<strong>${escapeHtml(p.name)}</strong><br/>${escapeHtml(p.city)}`);
+        }
+      });
+    }
+
+    function focusPlace(place) {
+      if (state.map && typeof place.lat === 'number' && typeof place.lng === 'number') {
+        state.map.setView([place.lat, place.lng], 15, { animate: true });
+        document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        showToast(`تم تحديد: ${place.name}`);
+      } else {
+        showToast(`${place.name} — ${place.city}`);
+      }
+    }
+
+    function initPiSdkSafely() {
+      const statusEl = document.getElementById('piStatusText');
+      if (typeof window.Pi === 'undefined') {
+        statusEl.innerHTML = 'حالة Pi SDK: <span style="color:#fbbf24;font-weight:700;">وضع الويب العادي</span>';
+        return;
+      }
+
+      try {
+        window.Pi.init({ version: '2.0', sandbox: false });
+        statusEl.innerHTML = 'حالة Pi SDK: <span class="status-pill">متصل ببيئة Pi</span>';
+      } catch (_) {
+        statusEl.innerHTML = 'حالة Pi SDK: <span style="color:#fbbf24;font-weight:700;">جاهز عند فتح Pi Browser</span>';
+      }
+    }
+
+    async function handlePiLogin() {
+      if (typeof window.Pi === 'undefined') {
+        showToast('افتح التطبيق داخل Pi Browser لتسجيل الدخول بحساب Pi');
+        return;
+      }
+
+      try {
+        const auth = await window.Pi.authenticate(['username'], () => {});
+        state.piUser = auth?.user?.username || 'مستخدم Pi';
+        document.getElementById('piAuthBtn').textContent = `@${state.piUser}`;
+        showToast(`مرحباً ${state.piUser}`);
+      } catch (_) {
+        showToast('تعذر إتمام تسجيل الدخول عبر Pi حالياً');
+      }
+    }
+
+    function handleLocateMe() {
+      if (!navigator.geolocation) {
+        showToast('المتصفح لا يدعم تحديد الموقع الجغرافي');
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          if (state.map) {
+            state.map.setView([latitude, longitude], 14, { animate: true });
+          }
+          showToast('تم تحديد موقعك الحالي');
+        },
+        () => showToast('تعذر الوصول إلى الموقع الحالي')
+      );
+    }
+
+    function toggleModal(open) {
+      const modal = document.getElementById('addModal');
+      modal.classList.toggle('open', open);
+      modal.setAttribute('aria-hidden', String(!open));
+    }
+
+    function handleSavePlace() {
+      const name = document.getElementById('placeName').value.trim();
+      const category = document.getElementById('placeCategory').value;
+      const city = document.getElementById('placeCity').value.trim();
+      const desc = document.getElementById('placeDesc').value.trim() || 'يدعم الدفع عبر Pi Network';
+
+      if (!name || !city) {
+        showToast('يرجى إدخال اسم المكان والمدينة');
+        return;
+      }
+
+      const center = state.map ? state.map.getCenter() : { lat: 31.3543, lng: 27.2373 };
+      const newPlace = {
+        id: 'p_' + Date.now(),
+        name,
+        category,
+        city,
+        desc,
+        lat: center.lat + (Math.random() - 0.5) * 0.01,
+        lng: center.lng + (Math.random() - 0.5) * 0.01
+      };
+
+      state.places.unshift(newPlace);
+      savePlaces();
+      renderPlaces();
+      toggleModal(false);
+
+      document.getElementById('placeName').value = '';
+      document.getElementById('placeCity').value = '';
+      document.getElementById('placeDesc').value = '';
+      showToast('تمت إضافة المكان بنجاح');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      renderPlaces();
+      initPiSdkSafely();
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderPlaces();
+      });
+
+      document.getElementById('locateBtn').addEventListener('click', handleLocateMe);
+      document.getElementById('piAuthBtn').addEventListener('click', handlePiLogin);
+      document.getElementById('openAddBtn').addEventListener('click', () => toggleModal(true));
+      document.getElementById('closeModalBtn').addEventListener('click', () => toggleModal(false));
+      document.getElementById('savePlaceBtn').addEventListener('click', handleSavePlace);
+    });
+
+    window.addEventListener('load', () => {
+      initMapSafely();
+      initPiSdkSafely();
+    });
+  </script>
 </body>
 </html>
