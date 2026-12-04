@@ -3,162 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pi Places — Mainnet</title>
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';"
-  />
-  <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    onerror="const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';document.head.appendChild(s);"
-  ></script>
-  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <title>Pi Places Test</title>
   <style>
     body {
       margin: 0;
+      padding: 20px;
       font-family: system-ui, -apple-system, sans-serif;
       background: #0f172a;
       color: #f8fafc;
     }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
+    .card {
       background: #1e293b;
-      border-bottom: 1px solid #334155;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
     }
-    .brand {
-      font-weight: 700;
-      font-size: 1.1rem;
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 1.25rem;
       color: #fbbf24;
     }
-    button {
-      background: #f59e0b;
-      color: #0f172a;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .controls {
-      display: flex;
-      gap: 8px;
-      padding: 10px 16px;
-      background: #172033;
-      flex-wrap: wrap;
-    }
-    input, select {
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #0f172a;
-      color: #f8fafc;
-      flex: 1;
-      min-width: 140px;
-    }
-    #map {
-      height: 68vh;
-      width: 100%;
-      background: #1e293b;
-    }
-    .status {
-      padding: 10px 16px;
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      background: #1e293b;
+    p {
+      margin: 0;
+      line-height: 1.6;
+      color: #e2e8f0;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">Pi Places • Mainnet</div>
-    <button id="piAuthBtn">دخول عبر Pi</button>
-  </header>
-
-  <div class="controls">
-    <input id="searchInput" type="text" placeholder="ابحث عن مكان أو تاجر..." />
-    <select id="categoryFilter">
-      <option value="all">كل الفئات</option>
-      <option value="food">مطاعم ومقاهي</option>
-      <option value="market">متاجر وسوبر ماركت</option>
-      <option value="services">خدمات</option>
-    </select>
+  <div class="card">
+    <h1>اختبار تحميل Pi Places</h1>
+    <p>لو الصفحة دي ظهرت وشريط التحميل خلص بسرعة، يبقى المشكلة كانت من تحميل المكتبات الخارجية أو الخرائط.</p>
   </div>
-
-  <div id="map"></div>
-  <div class="status" id="statusBar">الحالة: جاري تحميل الخريطة — نسخة Mainnet</div>
-
-  <script>
-    const places = [
-      { name: "متجر مطروح المركزي", category: "market", lat: 31.3543, lng: 27.2373, note: "يقبل الدفع بعملة Pi" },
-      { name: "مقهى الكورنيش", category: "food", lat: 31.3585, lng: 27.2410, note: "مشروبات ساخنة ودفع Pi" },
-      { name: "مركز صيانة الهواتف", category: "services", lat: 31.3510, lng: 27.2320, note: "خدمات فنية سريعة" }
-    ];
-
-    const statusBar = document.getElementById("statusBar");
-    let map = null;
-    let markersLayer = null;
-
-    function renderMarkers() {
-      if (!map || !markersLayer) return;
-      markersLayer.clearLayers();
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const cat = document.getElementById("categoryFilter").value;
-
-      places
-        .filter((p) => (cat === "all" || p.category === cat) && (!q || p.name.toLowerCase().includes(q)))
-        .forEach((p) => {
-          L.marker([p.lat, p.lng])
-            .addTo(markersLayer)
-            .bindPopup(`<b>${p.name}</b><br/>${p.note}`);
-        });
-    }
-
-    function initMapSafely(retries = 20) {
-      if (window.L) {
-        map = L.map("map").setView([31.3543, 27.2373], 14);
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          attribution: "&copy; OpenStreetMap"
-        }).addTo(map);
-        markersLayer = L.layerGroup().addTo(map);
-        renderMarkers();
-        statusBar.textContent = "الحالة: جاهز — نسخة Mainnet";
-        return;
-      }
-      if (retries > 0) {
-        setTimeout(() => initMapSafely(retries - 1), 250);
-      } else {
-        statusBar.textContent = "الحالة: تعذر تحميل مكتبة الخريطة حالياً";
-      }
-    }
-
-    if (window.Pi) {
-      try {
-        Pi.init({ version: "2.0", sandbox: false });
-      } catch (e) {}
-    }
-
-    document.getElementById("searchInput").addEventListener("input", renderMarkers);
-    document.getElementById("categoryFilter").addEventListener("change", renderMarkers);
-
-    document.getElementById("piAuthBtn").addEventListener("click", async () => {
-      if (!window.Pi) {
-        statusBar.textContent = "الحالة: افتح الصفحة داخل Pi Browser لتسجيل الدخول";
-        return;
-      }
-      try {
-        statusBar.textContent = "الحالة: جاري المصادقة مع Pi...";
-        const auth = await Pi.authenticate(["username", "payments"], () => {});
-        statusBar.textContent = `الحالة: مرحباً ${auth.user.username} (Mainnet)`;
-      } catch (err) {
-        statusBar.textContent = "الحالة: تعذر تسجيل الدخول أو تم الإلغاء";
-      }
-    });
-
-    initMapSafely();
-  </script>
 </body>
 </html>
