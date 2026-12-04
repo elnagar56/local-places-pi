@@ -4,8 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pi Places — Mainnet</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';"
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    onerror="const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';document.head.appendChild(s);"
+  ></script>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     body {
@@ -55,6 +62,7 @@
     #map {
       height: 68vh;
       width: 100%;
+      background: #1e293b;
     }
     .status {
       padding: 10px 16px;
@@ -81,28 +89,21 @@
   </div>
 
   <div id="map"></div>
-  <div class="status" id="statusBar">الحالة: جاهز — نسخة Mainnet</div>
+  <div class="status" id="statusBar">الحالة: جاري تحميل الخريطة — نسخة Mainnet</div>
 
   <script>
-    // تهيئة Pi SDK على الشبكة الرئيسية (Sandbox: false للمين نت)
-    if (window.Pi) {
-      Pi.init({ version: "2.0", sandbox: false });
-    }
-
     const places = [
       { name: "متجر مطروح المركزي", category: "market", lat: 31.3543, lng: 27.2373, note: "يقبل الدفع بعملة Pi" },
       { name: "مقهى الكورنيش", category: "food", lat: 31.3585, lng: 27.2410, note: "مشروبات ساخنة ودفع Pi" },
       { name: "مركز صيانة الهواتف", category: "services", lat: 31.3510, lng: 27.2320, note: "خدمات فنية سريعة" }
     ];
 
-    const map = L.map("map").setView([31.3543, 27.2373], 14);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OpenStreetMap"
-    }).addTo(map);
-
-    const markersLayer = L.layerGroup().addTo(map);
+    const statusBar = document.getElementById("statusBar");
+    let map = null;
+    let markersLayer = null;
 
     function renderMarkers() {
+      if (!map || !markersLayer) return;
       markersLayer.clearLayers();
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const cat = document.getElementById("categoryFilter").value;
@@ -116,12 +117,34 @@
         });
     }
 
+    function initMapSafely(retries = 20) {
+      if (window.L) {
+        map = L.map("map").setView([31.3543, 27.2373], 14);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "&copy; OpenStreetMap"
+        }).addTo(map);
+        markersLayer = L.layerGroup().addTo(map);
+        renderMarkers();
+        statusBar.textContent = "الحالة: جاهز — نسخة Mainnet";
+        return;
+      }
+      if (retries > 0) {
+        setTimeout(() => initMapSafely(retries - 1), 250);
+      } else {
+        statusBar.textContent = "الحالة: تعذر تحميل مكتبة الخريطة حالياً";
+      }
+    }
+
+    if (window.Pi) {
+      try {
+        Pi.init({ version: "2.0", sandbox: false });
+      } catch (e) {}
+    }
+
     document.getElementById("searchInput").addEventListener("input", renderMarkers);
     document.getElementById("categoryFilter").addEventListener("change", renderMarkers);
-    renderMarkers();
 
     document.getElementById("piAuthBtn").addEventListener("click", async () => {
-      const statusBar = document.getElementById("statusBar");
       if (!window.Pi) {
         statusBar.textContent = "الحالة: افتح الصفحة داخل Pi Browser لتسجيل الدخول";
         return;
@@ -134,6 +157,8 @@
         statusBar.textContent = "الحالة: تعذر تسجيل الدخول أو تم الإلغاء";
       }
     });
+
+    initMapSafely();
   </script>
 </body>
 </html>
