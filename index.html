@@ -3,725 +3,340 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pi Places — دليل الأماكن والتجار لـ Pi Network</title>
-
-  <!-- خط عربي واضح -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- مكتبة الخرائط Leaflet -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
+  <title>Pi Places — دليل الأماكن والتجار</title>
   <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #1e293b;
-      --card-hover: #273549;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #fbbf24;
-      --accent-dark: #d97706;
-      --pi: #7c3aed;
-      --success: #10b981;
-      --danger: #ef4444;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
       min-height: 100vh;
+      padding: 14px;
       line-height: 1.6;
     }
-
-    .app-header {
-      background: rgba(17, 24, 39, 0.95);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      backdrop-filter: blur(8px);
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--pi), var(--accent));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: #0b1120;
-      font-size: 1.1rem;
-    }
-
-    .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .brand span {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .btn:hover {
-      background: var(--card-hover);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0b1120;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-dark);
-      color: #fff;
-    }
-
-    .controls {
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-    }
-
-    .search-input, .select-input, .text-input {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .search-input:focus, .select-input:focus, .text-input:focus {
-      border-color: var(--accent);
-    }
-
-    .categories {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 10px 0 2px;
-      scrollbar-width: none;
-    }
-
-    .categories::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .chip.active {
-      background: var(--accent);
-      color: #0b1120;
-      border-color: var(--accent);
-    }
-
-    .main-container {
-      padding: 16px;
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      gap: 16px;
-    }
-
-    .status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .status-pill {
-      color: var(--success);
-      font-weight: 700;
-    }
-
-    #map {
-      width: 100%;
-      height: 330px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      overflow: hidden;
-    }
-
-    .map-fallback {
-      padding: 16px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .places-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 12px;
-    }
-
-    .place-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+    .header {
+      background: #111827;
+      border: 1px solid #334155;
       border-radius: 14px;
       padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      margin-bottom: 14px;
+      display: grid;
       gap: 10px;
     }
-
-    .place-top {
+    .top-row {
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
-
-    .place-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
+    .title { font-size: 1.2rem; font-weight: bold; color: #fbbf24; }
+    .sub { font-size: 0.85rem; color: #94a3b8; }
+    .btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
-
-    .place-cat {
-      background: rgba(251, 191, 36, 0.14);
-      color: var(--accent);
-      padding: 3px 8px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      white-space: nowrap;
+    .btn-gold {
+      background: #fbbf24;
+      color: #0b1120;
+      border-color: #fbbf24;
+      font-weight: bold;
     }
-
-    .place-desc {
-      font-size: 0.86rem;
-      color: var(--muted);
+    .input {
+      width: 100%;
+      background: #0b1120;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
     }
-
-    .place-meta {
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .chip {
+      background: #0b1120;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
       font-size: 0.8rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active { background: #fbbf24; color: #0b1120; border-color: #fbbf24; font-weight: bold; }
+    .status {
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
       color: #cbd5e1;
     }
-
-    .place-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 4px;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
     }
-
-    .modal-backdrop {
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title { font-size: 1rem; font-weight: bold; }
+    .badge {
+      background: #334155;
+      color: #fbbf24;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+    .desc { color: #cbd5e1; font-size: 0.88rem; }
+    .meta { color: #94a3b8; font-size: 0.82rem; }
+    .modal {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 2000;
+      z-index: 999;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
+    .modal.open { display: flex; }
+    .modal-box {
       width: 100%;
-      max-width: 440px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      max-width: 420px;
+      background: #111827;
+      border: 1px solid #475569;
+      border-radius: 14px;
+      padding: 16px;
       display: grid;
-      gap: 12px;
+      gap: 10px;
     }
-
-    .modal-card h2 {
-      font-size: 1.05rem;
-      color: var(--accent);
-    }
-
-    .form-group {
-      display: grid;
-      gap: 6px;
-    }
-
-    .form-group label {
-      font-size: 0.84rem;
-      color: #cbd5e1;
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .toast {
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    .msg {
       position: fixed;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0f172a;
-      color: var(--text);
-      border: 1px solid var(--accent);
-      padding: 10px 16px;
+      background: #111827;
+      color: #fbbf24;
+      border: 1px solid #fbbf24;
+      padding: 8px 14px;
       border-radius: 10px;
-      font-size: 0.86rem;
-      z-index: 3000;
+      font-size: 0.85rem;
       display: none;
+      z-index: 1000;
     }
-
-    .toast.show {
-      display: block;
-    }
+    .msg.show { display: block; }
   </style>
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-top">
-      <div class="brand">
-        <div class="brand-badge">π</div>
-        <div>
-          <h1>Pi Places</h1>
-          <span>دليل المتاجر والأماكن الداعمة لـ Pi</span>
-        </div>
+  <header class="header">
+    <div class="top-row">
+      <div>
+        <div class="title">Pi Places</div>
+        <div class="sub">دليل الأماكن والمتاجر الداعمة لـ Pi</div>
       </div>
-      <div class="header-actions">
-        <button id="piAuthBtn" class="btn" type="button">ربط Pi</button>
-        <button id="openAddBtn" class="btn btn-primary" type="button">+ إضافة مكان</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="piBtn" class="btn" type="button">ربط Pi</button>
+        <button id="addBtn" class="btn btn-gold" type="button">+ إضافة مكان</button>
       </div>
     </div>
-
-    <div class="controls">
-      <input id="searchInput" class="search-input" type="search" placeholder="ابحث باسم المتجر، المدينة، أو الخدمة..." />
-      <button id="locateBtn" class="btn" type="button">موقعي</button>
-    </div>
-
-    <div id="categoryChips" class="categories"></div>
+    <input id="searchBox" class="input" type="search" placeholder="ابحث باسم المكان أو المدينة..." />
+    <div id="catsBox" class="cats"></div>
   </header>
 
-  <main class="main-container">
-    <div class="status-bar">
-      <div id="piStatusText">حالة Pi SDK: <span class="status-pill">جاهز للتشغيل</span></div>
-      <div id="placesCountText">عدد الأماكن: 0</div>
-    </div>
+  <div class="status">
+    <div id="piState">حالة Pi: جاهز</div>
+    <div id="countState">عدد الأماكن: 0</div>
+  </div>
 
-    <div id="map">
-      <div class="map-fallback">جاري تحميل الخريطة... في حال بطء الشبكة ستظل قائمة الأماكن متاحة بالكامل بالأسفل.</div>
-    </div>
+  <main id="placesBox" class="grid"></main>
 
-    <section id="placesList" class="places-grid"></section>
-  </main>
-
-  <!-- نافذة إضافة مكان جديد -->
-  <div id="addModal" class="modal-backdrop" aria-hidden="true">
-    <div class="modal-card">
-      <h2>إضافة متجر أو مكان جديد</h2>
-      <div class="form-group">
-        <label for="placeName">اسم المكان / المتجر</label>
-        <input id="placeName" class="text-input" type="text" placeholder="مثال: مقهى الواحة" />
-      </div>
-      <div class="form-group">
-        <label for="placeCategory">التصنيف</label>
-        <select id="placeCategory" class="select-input">
-          <option value="مطاعم وكافيهات">مطاعم وكافيهات</option>
-          <option value="سوبر ماركت وبقالة">سوبر ماركت وبقالة</option>
-          <option value="إلكترونيات وخدمات">إلكترونيات وخدمات</option>
-          <option value="صحة وصيدليات">صحة وصيدليات</option>
-          <option value="أخرى">أخرى</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="placeCity">المدينة / العنوان</label>
-        <input id="placeCity" class="text-input" type="text" placeholder="مثال: مرسى مطروح - وسط البلد" />
-      </div>
-      <div class="form-group">
-        <label for="placeDesc">وصف مختصر وطريقة الدفع</label>
-        <input id="placeDesc" class="text-input" type="text" placeholder="يقبل الدفع عبر Pi على الطلبات" />
-      </div>
-      <div class="modal-footer">
-        <button id="closeModalBtn" class="btn" type="button">إلغاء</button>
-        <button id="savePlaceBtn" class="btn btn-primary" type="button">حفظ المكان</button>
+  <div id="addModal" class="modal">
+    <div class="modal-box">
+      <div style="font-weight:bold;color:#fbbf24;">إضافة مكان جديد</div>
+      <input id="inName" class="input" type="text" placeholder="اسم المكان أو المتجر" />
+      <select id="inCat" class="input">
+        <option value="مطاعم وكافيهات">مطاعم وكافيهات</option>
+        <option value="سوبر ماركت وبقالة">سوبر ماركت وبقالة</option>
+        <option value="إلكترونيات وخدمات">إلكترونيات وخدمات</option>
+        <option value="أخرى">أخرى</option>
+      </select>
+      <input id="inCity" class="input" type="text" placeholder="المدينة أو العنوان" />
+      <input id="inDesc" class="input" type="text" placeholder="وصف مختصر أو طريقة الدفع" />
+      <div class="modal-actions">
+        <button id="cancelBtn" class="btn" type="button">إلغاء</button>
+        <button id="saveBtn" class="btn btn-gold" type="button">حفظ</button>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
-
-  <!-- تحميل Pi SDK بشكل آمن غير معيق -->
-  <script src="https://sdk.minepi.com/pi-sdk.js" async></script>
-  <!-- تحميل Leaflet بشكل آمن غير معيق -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <div id="toastBox" class="msg"></div>
 
   <script>
-    const STORAGE_KEY = 'pi_places_directory_v1';
-    const CATEGORIES = ['الكل', 'مطاعم وكافيهات', 'سوبر ماركت وبقالة', 'إلكترونيات وخدمات', 'صحة وصيدليات', 'أخرى'];
+    (function () {
+      const KEY = 'pi_places_fast_v2';
+      const CATS = ['الكل', 'مطاعم وكافيهات', 'سوبر ماركت وبقالة', 'إلكترونيات وخدمات', 'أخرى'];
+      const SEED = [
+        { id: '1', name: 'ركن القهوة والضيافة', cat: 'مطاعم وكافيهات', city: 'مرسى مطروح', desc: 'مشروبات ووجبات خفيفة مع دعم الدفع بـ Pi' },
+        { id: '2', name: 'سوبر ماركت النور', cat: 'سوبر ماركت وبقالة', city: 'مرسى مطروح', desc: 'مستلزمات غذائية ومنزلية يومية' },
+        { id: '3', name: 'مركز الصيانة والاتصالات', cat: 'إلكترونيات وخدمات', city: 'الإسكندرية', desc: 'خدمات الهواتف والدعم الفني' }
+      ];
 
-    const DEFAULT_PLACES = [
-      {
-        id: 'p1',
-        name: 'ركن القهوة والضيافة',
-        category: 'مطاعم وكافيهات',
-        city: 'مرسى مطروح',
-        desc: 'مشروبات ساخنة ووجبات خفيفة مع دعم الدفع بـ Pi',
-        lat: 31.3543,
-        lng: 27.2373
-      },
-      {
-        id: 'p2',
-        name: 'سوبر ماركت النور',
-        category: 'سوبر ماركت وبقالة',
-        city: 'مرسى مطروح',
-        desc: 'مستلزمات غذائية يومية ومنتجات منزلية',
-        lat: 31.3505,
-        lng: 27.2410
-      },
-      {
-        id: 'p3',
-        name: 'مركز الصيانة والاتصالات',
-        category: 'إلكترونيات وخدمات',
-        city: 'الإسكندرية',
-        desc: 'إكسسوارات الهواتف والدعم الفني السريع',
-        lat: 31.2001,
-        lng: 29.9187
+      let places = loadData();
+      let activeCat = 'الكل';
+      let query = '';
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(KEY);
+          const arr = raw ? JSON.parse(raw) : null;
+          return Array.isArray(arr) && arr.length ? arr : SEED.slice();
+        } catch (e) {
+          return SEED.slice();
+        }
       }
-    ];
 
-    let state = {
-      places: loadPlaces(),
-      selectedCategory: 'الكل',
-      searchQuery: '',
-      piUser: null,
-      map: null,
-      markersLayer: null
-    };
-
-    function loadPlaces() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return [...DEFAULT_PLACES];
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_PLACES];
-      } catch (_) {
-        return [...DEFAULT_PLACES];
+      function saveData() {
+        try { localStorage.setItem(KEY, JSON.stringify(places)); } catch (e) {}
       }
-    }
 
-    function savePlaces() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.places));
-      } catch (_) {}
-    }
+      function toast(text) {
+        const el = document.getElementById('toastBox');
+        el.textContent = text;
+        el.classList.add('show');
+        clearTimeout(window.__t);
+        window.__t = setTimeout(() => el.classList.remove('show'), 2500);
+      }
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
-    }
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
 
-    function renderCategories() {
-      const container = document.getElementById('categoryChips');
-      container.innerHTML = '';
-      CATEGORIES.forEach((cat) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'chip' + (state.selectedCategory === cat ? ' active' : '');
-        btn.textContent = cat;
-        btn.addEventListener('click', () => {
-          state.selectedCategory = cat;
-          renderCategories();
-          renderPlaces();
+      function renderCats() {
+        const box = document.getElementById('catsBox');
+        box.innerHTML = '';
+        CATS.forEach((c) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip' + (activeCat === c ? ' active' : '');
+          b.textContent = c;
+          b.onclick = () => {
+            activeCat = c;
+            renderCats();
+            renderList();
+          };
+          box.appendChild(b);
         });
-        container.appendChild(btn);
-      });
-    }
-
-    function getFilteredPlaces() {
-      const q = state.searchQuery.trim().toLowerCase();
-      return state.places.filter((item) => {
-        const matchCat = state.selectedCategory === 'الكل' || item.category === state.selectedCategory;
-        const matchText =
-          !q ||
-          item.name.toLowerCase().includes(q) ||
-          item.city.toLowerCase().includes(q) ||
-          item.desc.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-    }
-
-    function renderPlaces() {
-      const listEl = document.getElementById('placesList');
-      const countEl = document.getElementById('placesCountText');
-      const filtered = getFilteredPlaces();
-
-      countEl.textContent = `عدد الأماكن: ${filtered.length}`;
-      listEl.innerHTML = '';
-
-      if (!filtered.length) {
-        listEl.innerHTML = '<div class="place-card"><p class="place-desc">لا توجد نتائج مطابقة للبحث أو التصنيف الحالي.</p></div>';
-        renderMarkers([]);
-        return;
       }
 
-      filtered.forEach((place) => {
-        const card = document.createElement('article');
-        card.className = 'place-card';
-        card.innerHTML = `
-          <div>
-            <div class="place-top">
-              <h3 class="place-title">${escapeHtml(place.name)}</h3>
-              <span class="place-cat">${escapeHtml(place.category)}</span>
+      function renderList() {
+        const box = document.getElementById('placesBox');
+        const q = query.trim().toLowerCase();
+        const list = places.filter((p) => {
+          const okCat = activeCat === 'الكل' || p.cat === activeCat;
+          const okText = !q || (p.name + ' ' + p.city + ' ' + p.desc).toLowerCase().includes(q);
+          return okCat && okText;
+        });
+
+        document.getElementById('countState').textContent = 'عدد الأماكن: ' + list.length;
+        if (!list.length) {
+          box.innerHTML = '<div class="card"><div class="desc">لا توجد أماكن مطابقة.</div></div>';
+          return;
+        }
+
+        box.innerHTML = list.map((p) => `
+          <article class="card">
+            <div class="card-head">
+              <div class="card-title">${esc(p.name)}</div>
+              <span class="badge">${esc(p.cat)}</span>
             </div>
-            <p class="place-desc">${escapeHtml(place.desc)}</p>
-          </div>
-          <div>
-            <div class="place-meta">العنوان: ${escapeHtml(place.city)}</div>
-            <div class="place-actions">
-              <button type="button" class="btn" data-focus="${place.id}">تحديد على الخريطة</button>
-            </div>
-          </div>
-        `;
-        card.querySelector('[data-focus]').addEventListener('click', () => focusPlace(place));
-        listEl.appendChild(card);
+            <div class="desc">${esc(p.desc)}</div>
+            <div class="meta">العنوان: ${esc(p.city)}</div>
+          </article>
+        `).join('');
+      }
+
+      function openModal(show) {
+        document.getElementById('addModal').classList.toggle('open', !!show);
+      }
+
+      document.getElementById('searchBox').addEventListener('input', (e) => {
+        query = e.target.value;
+        renderList();
+      });
+      document.getElementById('addBtn').addEventListener('click', () => openModal(true));
+      document.getElementById('cancelBtn').addEventListener('click', () => openModal(false));
+      document.getElementById('saveBtn').addEventListener('click', () => {
+        const name = document.getElementById('inName').value.trim();
+        const cat = document.getElementById('inCat').value;
+        const city = document.getElementById('inCity').value.trim();
+        const desc = document.getElementById('inDesc').value.trim() || 'يدعم الدفع عبر Pi Network';
+        if (!name || !city) {
+          toast('اكتب اسم المكان والمدينة أولاً');
+          return;
+        }
+        places.unshift({ id: String(Date.now()), name, cat, city, desc });
+        saveData();
+        renderList();
+        openModal(false);
+        document.getElementById('inName').value = '';
+        document.getElementById('inCity').value = '';
+        document.getElementById('inDesc').value = '';
+        toast('تم حفظ المكان');
       });
 
-      renderMarkers(filtered);
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function initMapSafely() {
-      const mapEl = document.getElementById('map');
-      if (typeof window.L === 'undefined') {
-        mapEl.innerHTML = '<div class="map-fallback">تعذر تحميل مكتبة الخريطة حالياً؛ يمكنك تصفح وإضافة الأماكن من القائمة مباشرة.</div>';
-        return;
-      }
-
-      try {
-        mapEl.innerHTML = '';
-        state.map = L.map('map').setView([31.3543, 27.2373], 12);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 19,
-          attribution: '&copy; OpenStreetMap'
-        }).addTo(state.map);
-
-        state.markersLayer = L.layerGroup().addTo(state.map);
-        renderMarkers(getFilteredPlaces());
-      } catch (_) {
-        mapEl.innerHTML = '<div class="map-fallback">تم فتح التطبيق بدون خريطة تفاعلية؛ القائمة الكاملة تعمل بنجاح.</div>';
-      }
-    }
-
-    function renderMarkers(places) {
-      if (!state.map || !state.markersLayer || typeof window.L === 'undefined') return;
-      state.markersLayer.clearLayers();
-      places.forEach((p) => {
-        if (typeof p.lat === 'number' && typeof p.lng === 'number') {
-          L.marker([p.lat, p.lng])
-            .addTo(state.markersLayer)
-            .bindPopup(`<strong>${escapeHtml(p.name)}</strong><br/>${escapeHtml(p.city)}`);
+      document.getElementById('piBtn').addEventListener('click', async () => {
+        if (!window.Pi || typeof window.Pi.authenticate !== 'function') {
+          toast('افتح داخل Pi Browser لتسجيل الدخول');
+          return;
+        }
+        try {
+          window.Pi.init({ version: '2.0', sandbox: false });
+          const auth = await window.Pi.authenticate(['username'], () => {});
+          const u = auth && auth.user && auth.user.username ? auth.user.username : 'مستخدم Pi';
+          document.getElementById('piBtn').textContent = '@' + u;
+          document.getElementById('piState').textContent = 'حالة Pi: متصل (@' + u + ')';
+          toast('مرحباً ' + u);
+        } catch (e) {
+          toast('تعذر تسجيل الدخول عبر Pi');
         }
       });
-    }
 
-    function focusPlace(place) {
-      if (state.map && typeof place.lat === 'number' && typeof place.lng === 'number') {
-        state.map.setView([place.lat, place.lng], 15, { animate: true });
-        document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        showToast(`تم تحديد: ${place.name}`);
-      } else {
-        showToast(`${place.name} — ${place.city}`);
-      }
-    }
+      renderCats();
+      renderList();
 
-    function initPiSdkSafely() {
-      const statusEl = document.getElementById('piStatusText');
-      if (typeof window.Pi === 'undefined') {
-        statusEl.innerHTML = 'حالة Pi SDK: <span style="color:#fbbf24;font-weight:700;">وضع الويب العادي</span>';
-        return;
-      }
-
-      try {
-        window.Pi.init({ version: '2.0', sandbox: false });
-        statusEl.innerHTML = 'حالة Pi SDK: <span class="status-pill">متصل ببيئة Pi</span>';
-      } catch (_) {
-        statusEl.innerHTML = 'حالة Pi SDK: <span style="color:#fbbf24;font-weight:700;">جاهز عند فتح Pi Browser</span>';
-      }
-    }
-
-    async function handlePiLogin() {
-      if (typeof window.Pi === 'undefined') {
-        showToast('افتح التطبيق داخل Pi Browser لتسجيل الدخول بحساب Pi');
-        return;
-      }
-
-      try {
-        const auth = await window.Pi.authenticate(['username'], () => {});
-        state.piUser = auth?.user?.username || 'مستخدم Pi';
-        document.getElementById('piAuthBtn').textContent = `@${state.piUser}`;
-        showToast(`مرحباً ${state.piUser}`);
-      } catch (_) {
-        showToast('تعذر إتمام تسجيل الدخول عبر Pi حالياً');
-      }
-    }
-
-    function handleLocateMe() {
-      if (!navigator.geolocation) {
-        showToast('المتصفح لا يدعم تحديد الموقع الجغرافي');
-        return;
-      }
-
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const { latitude, longitude } = pos.coords;
-          if (state.map) {
-            state.map.setView([latitude, longitude], 14, { animate: true });
+      const s = document.createElement('script');
+      s.src = 'https://sdk.minepi.com/pi-sdk.js';
+      s.async = true;
+      s.onload = () => {
+        try {
+          if (window.Pi) {
+            window.Pi.init({ version: '2.0', sandbox: false });
+            document.getElementById('piState').textContent = 'حالة Pi: SDK جاهز';
           }
-          showToast('تم تحديد موقعك الحالي');
-        },
-        () => showToast('تعذر الوصول إلى الموقع الحالي')
-      );
-    }
-
-    function toggleModal(open) {
-      const modal = document.getElementById('addModal');
-      modal.classList.toggle('open', open);
-      modal.setAttribute('aria-hidden', String(!open));
-    }
-
-    function handleSavePlace() {
-      const name = document.getElementById('placeName').value.trim();
-      const category = document.getElementById('placeCategory').value;
-      const city = document.getElementById('placeCity').value.trim();
-      const desc = document.getElementById('placeDesc').value.trim() || 'يدعم الدفع عبر Pi Network';
-
-      if (!name || !city) {
-        showToast('يرجى إدخال اسم المكان والمدينة');
-        return;
-      }
-
-      const center = state.map ? state.map.getCenter() : { lat: 31.3543, lng: 27.2373 };
-      const newPlace = {
-        id: 'p_' + Date.now(),
-        name,
-        category,
-        city,
-        desc,
-        lat: center.lat + (Math.random() - 0.5) * 0.01,
-        lng: center.lng + (Math.random() - 0.5) * 0.01
+        } catch (e) {}
       };
-
-      state.places.unshift(newPlace);
-      savePlaces();
-      renderPlaces();
-      toggleModal(false);
-
-      document.getElementById('placeName').value = '';
-      document.getElementById('placeCity').value = '';
-      document.getElementById('placeDesc').value = '';
-      showToast('تمت إضافة المكان بنجاح');
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      renderCategories();
-      renderPlaces();
-      initPiSdkSafely();
-
-      document.getElementById('searchInput').addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        renderPlaces();
-      });
-
-      document.getElementById('locateBtn').addEventListener('click', handleLocateMe);
-      document.getElementById('piAuthBtn').addEventListener('click', handlePiLogin);
-      document.getElementById('openAddBtn').addEventListener('click', () => toggleModal(true));
-      document.getElementById('closeModalBtn').addEventListener('click', () => toggleModal(false));
-      document.getElementById('savePlaceBtn').addEventListener('click', handleSavePlace);
-    });
-
-    window.addEventListener('load', () => {
-      initMapSafely();
-      initPiSdkSafely();
-    });
+      document.body.appendChild(s);
+    })();
   </script>
 </body>
 </html>
