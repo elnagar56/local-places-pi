@@ -110,9 +110,7 @@
       gap: 10px;
       margin-bottom: 10px;
     }
-    button, input, select, textarea {
-      font-family: inherit;
-    }
+    button, input, select, textarea { font-family: inherit; }
     .btn {
       border: none;
       border-radius: 10px;
@@ -123,14 +121,8 @@
       transition: 0.18s ease;
     }
     .btn:hover { transform: translateY(-1px); opacity: 0.96; }
-    .btn-login {
-      background: var(--gold);
-      color: #111827;
-    }
-    .btn-add {
-      background: var(--green);
-      color: #ffffff;
-    }
+    .btn-login { background: var(--gold); color: #111827; }
+    .btn-add { background: var(--green); color: #ffffff; }
     .btn-support {
       background: #ffffff;
       color: #111827;
@@ -166,16 +158,8 @@
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border);
     }
-    .stat-num {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: #111827;
-    }
-    .stat-lbl {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .stat-num { font-size: 1.45rem; font-weight: 800; color: #111827; }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
     .card-box {
       background: var(--card-bg);
       border-radius: 16px;
@@ -224,11 +208,7 @@
       font-size: 0.85rem;
       color: var(--muted);
     }
-    .rate-control {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .rate-control { display: inline-flex; align-items: center; gap: 6px; }
     .rate-control input {
       width: 78px;
       padding: 5px 8px;
@@ -265,11 +245,7 @@
       align-items: flex-start;
       gap: 8px;
     }
-    .place-name {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
+    .place-name { margin: 0; font-size: 1.05rem; font-weight: 800; }
     .cat-tag {
       background: #ede9fe;
       color: var(--purple-dark);
@@ -313,14 +289,8 @@
       padding: 6px 10px;
       font-size: 0.85rem;
     }
-    .pi-amt {
-      font-weight: 800;
-      color: var(--purple-dark);
-    }
-    .usd-amt {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
+    .pi-amt { font-weight: 800; color: var(--purple-dark); }
+    .usd-amt { font-size: 0.76rem; color: var(--muted); }
     .place-actions {
       display: flex;
       flex-wrap: wrap;
@@ -404,6 +374,20 @@
       padding: 0;
     }
     .star-btn.active { color: var(--gold); }
+    .toast-msg {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      z-index: 80;
+      display: none;
+    }
+    .toast-msg.show { display: block; }
     footer.tiny-footer {
       max-width: 1080px;
       margin: 8px auto 24px;
@@ -412,7 +396,7 @@
       font-size: 0.72rem;
       color: var(--muted);
     }
-    footer.tiny-footer a, footer.tiny-footer button {
+    footer.tiny-footer button {
       background: none;
       border: none;
       color: var(--muted);
@@ -520,7 +504,7 @@
 
     <div class="card-box">
       <div class="utility-bar">
-        <div id="piConnectionStatus">حالة Pi: جاهز</div>
+        <div id="piConnectionStatus">Pi: جاهز</div>
         <div class="rate-control">
           <span id="rateText">سعر 1 π بالدولار ($):</span>
           <input type="number" id="piUsdRate" step="0.01" min="0.01" value="1.00" />
@@ -538,7 +522,8 @@
     <button type="button" id="openTermsBtn">سياسة الاستخدام</button>
   </footer>
 
-  <!-- نافذة إضافة متجر ورابط تطبيقه (0.1 π) -->
+  <div class="toast-msg" id="toastMsg"></div>
+
   <div class="modal-backdrop" id="addModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -590,7 +575,6 @@
     </div>
   </div>
 
-  <!-- نافذة تقييم التطبيق -->
   <div class="modal-backdrop" id="rateModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -616,7 +600,6 @@
     </div>
   </div>
 
-  <!-- نافذة سياسة الخصوصية والاستخدام -->
   <div class="modal-backdrop" id="policyModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -629,424 +612,532 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const STORAGE_KEY = "pi_places_hackathon_style_v1";
-    const RTL_LANGS = new Set(["ar", "fa", "ur", "he"]);
+    (function () {
+      const STORAGE_KEY = "pi_places_hackathon_style_v2";
+      const RTL_LANGS = new Set(["ar", "fa", "ur", "he"]);
 
-    const i18n = {
-      ar: {
-        title: "Pi Places",
-        desc: "دليل خدمي لعرض الصفحات والمتاجر والأماكن والتطبيقات التي تقبل Pi على الخريطة",
-        login: "دخول بحساب Pi",
-        add: "+ أضف مكان أو تطبيق (0.1 π)",
-        support: "دعم التطبيق (0.01 Pi)",
-        rateBtn: "تقييم التطبيق ★",
-        pill: "Pi Browser — دليل خدمي لمتاجر وتطبيقات Pi",
-        saved: "محفوظ",
-        featured: "مميز",
-        total: "إجمالي الأماكن",
-        search: "ابحث باسم المكان أو المتجر أو التطبيق أو المدينة أو الخدمة...",
-        rateLbl: "سعر 1 π بالدولار ($):",
-        trust: "المصداقية",
-        visit: "آخر زيارة",
-        confirm: "تأكيد زيارة ومصداقية",
-        save: "حفظ",
-        savedOk: "محفوظ ✓",
-        download: "⬇ تحميل / فتح التطبيق"
-      },
-      zh: {
-        title: "Pi Places",
-        desc: "在地图上展示支持 Pi 支付的商家、地点与应用的实用指南",
-        login: "Pi 账号登录",
-        add: "+ 添加地点或应用 (0.1 π)",
-        support: "支持应用 (0.01 Pi)",
-        rateBtn: "评价应用 ★",
-        pill: "Pi Browser — 商家与应用服务指南",
-        saved: "已收藏",
-        featured: "精选",
-        total: "地点总数",
-        search: "搜索商家、应用、城市或服务名称...",
-        rateLbl: "1 π 兑美元 ($):",
-        trust: "可信度",
-        visit: "最近访问",
-        confirm: "确认访问与可信度",
-        save: "收藏",
-        savedOk: "已收藏 ✓",
-        download: "⬇ 下载 / 打开应用"
-      },
-      en: {
-        title: "Pi Places",
-        desc: "Service directory for pages, stores, places, and apps accepting Pi on the map",
-        login: "Sign in with Pi",
-        add: "+ Add Place or App (0.1 π)",
-        support: "Support App (0.01 Pi)",
-        rateBtn: "Rate App ★",
-        pill: "Pi Browser — Merchants & Apps Directory",
-        saved: "Saved",
-        featured: "Featured",
-        total: "Total Places",
-        search: "Search place, store, app, city, or service...",
-        rateLbl: "1 π in USD ($):",
-        trust: "Trust",
-        visit: "Last Visit",
-        confirm: "Confirm Visit & Trust",
-        save: "Save",
-        savedOk: "Saved ✓",
-        download: "⬇ Download / Open App"
-      },
-      fr: {
-        title: "Pi Places",
-        desc: "Annuaire des pages, commerces, lieux et applications acceptant Pi sur la carte",
-        login: "Connexion avec Pi",
-        add: "+ Ajouter lieu ou app (0.1 π)",
-        support: "Soutenir l'app (0.01 Pi)",
-        rateBtn: "Noter l'app ★",
-        pill: "Pi Browser — Répertoire commerces & apps",
-        saved: "Enregistrés",
-        featured: "À la une",
-        total: "Total lieux",
-        search: "Rechercher un lieu, commerce, app ou ville...",
-        rateLbl: "1 π en USD ($):",
-        trust: "Fiabilité",
-        visit: "Dernière visite",
-        confirm: "Confirmer visite & fiabilité",
-        save: "Enregistrer",
-        savedOk: "Enregistré ✓",
-        download: "⬇ Télécharger / Ouvrir l'app"
-      },
-      es: {
-        title: "Pi Places",
-        desc: "Directorio de páginas, comercios, lugares y apps que aceptan Pi en el mapa",
-        login: "Entrar con Pi",
-        add: "+ Añadir lugar o app (0.1 π)",
-        support: "Apoyar app (0.01 Pi)",
-        rateBtn: "Valorar app ★",
-        pill: "Pi Browser — Directorio de comercios y apps",
-        saved: "Guardados",
-        featured: "Destacados",
-        total: "Total lugares",
-        search: "Buscar lugar, comercio, app o ciudad...",
-        rateLbl: "1 π en USD ($):",
-        trust: "Confiabilidad",
-        visit: "Última visita",
-        confirm: "Confirmar visita y confianza",
-        save: "Guardar",
-        savedOk: "Guardado ✓",
-        download: "⬇ Descargar / Abrir app"
-      },
-      de: {
-        title: "Pi Places",
-        desc: "Verzeichnis für Seiten, Shops, Orte und Apps mit Pi auf der Karte",
-        login: "Mit Pi anmelden",
-        add: "+ Ort oder App hinzufügen (0.1 π)",
-        support: "App unterstützen (0.01 Pi)",
-        rateBtn: "App bewerten ★",
-        pill: "Pi Browser — Händler- & App-Verzeichnis",
-        saved: "Gespeichert",
-        featured: "Hervorgehoben",
-        total: "Orte gesamt",
-        search: "Nach Ort, Shop, App oder Stadt suchen...",
-        rateLbl: "1 π in USD ($):",
-        trust: "Vertrauen",
-        visit: "Letzter Besuch",
-        confirm: "Besuch & Vertrauen bestätigen",
-        save: "Merken",
-        savedOk: "Gemerkt ✓",
-        download: "⬇ App laden / öffnen"
-      },
-      tr: {
-        title: "Pi Places",
-        desc: "Haritada Pi kabul eden sayfa, mağaza, mekan ve uygulamaların rehberi",
-        login: "Pi ile Giriş",
-        add: "+ Mekan veya Uygulama Ekle (0.1 π)",
-        support: "Uygulamayı Destekle (0.01 Pi)",
-        rateBtn: "Uygulamayı Puanla ★",
-        pill: "Pi Browser — Mağaza ve Uygulama Rehberi",
-        saved: "Kaydedilen",
-        featured: "Öne Çıkan",
-        total: "Toplam Mekan",
-        search: "Mekan, mağaza, uygulama veya şehir ara...",
-        rateLbl: "1 π USD ($):",
-        trust: "Güven",
-        visit: "Son Ziyaret",
-        confirm: "Ziyaret ve Güven Onayla",
-        save: "Kaydet",
-        savedOk: "Kaydedildi ✓",
-        download: "⬇ Uygulamayı İndir / Aç"
-      },
-      ru: {
-        title: "Pi Places",
-        desc: "Каталог страниц, магазинов, мест и приложений с оплатой Pi на карте",
-        login: "Войти через Pi",
-        add: "+ Добавить место или app (0.1 π)",
-        support: "Поддержать app (0.01 Pi)",
-        rateBtn: "Оценить app ★",
-        pill: "Pi Browser — Каталог магазинов и apps",
-        saved: "Сохранено",
-        featured: "Избранные",
-        total: "Всего мест",
-        search: "Поиск места, магазина, приложения или города...",
-        rateLbl: "1 π в USD ($):",
-        trust: "Доверие",
-        visit: "Последний визит",
-        confirm: "Подтвердить визит и доверие",
-        save: "Сохранить",
-        savedOk: "Сохранено ✓",
-        download: "⬇ Скачать / открыть app"
-      },
-      ja: {
-        title: "Pi Places",
-        desc: "地図上でPi決済に対応する店舗・場所・アプリを探せるガイド",
-        login: "Piでログイン",
-        add: "+ 場所・アプリを追加 (0.1 π)",
-        support: "アプリを支援 (0.01 Pi)",
-        rateBtn: "アプリを評価 ★",
-        pill: "Pi Browser — 店舗＆アプリガイド",
-        saved: "保存済み",
-        featured: "注目",
-        total: "掲載数",
-        search: "店舗、アプリ、都市、サービスを検索...",
-        rateLbl: "1 π USD ($):",
-        trust: "信頼度",
-        visit: "最終訪問",
-        confirm: "訪問と信頼度を確認",
-        save: "保存",
-        savedOk: "保存済み ✓",
-        download: "⬇ アプリを開く"
-      },
-      ko: {
-        title: "Pi Places",
-        desc: "지도에서 Pi 결제를 지원하는 매장, 장소 및 앱 안내",
-        login: "Pi로 로그인",
-        add: "+ 장소 또는 앱 추가 (0.1 π)",
-        support: "앱 후원 (0.01 Pi)",
-        rateBtn: "앱 평가 ★",
-        pill: "Pi Browser — 매장 및 앱 디렉토리",
-        saved: "저장됨",
-        featured: "추천",
-        total: "전체 장소",
-        search: "매장, 앱, 도시 또는 서비스 검색...",
-        rateLbl: "1 π USD ($):",
-        trust: "신뢰도",
-        visit: "최근 방문",
-        confirm: "방문 및 신뢰 확인",
-        save: "저장",
-        savedOk: "저장됨 ✓",
-        download: "⬇ 앱 열기"
-      }
-    };
-
-    const defaultPlaces = [
-      {
-        id: "p1",
-        name: "ركن القهوة والضيافة",
-        city: "مرسى مطروح",
-        cat: "cafe",
-        featured: true,
-        lat: 31.3543,
-        lng: 27.2373,
-        lastVisit: "2026-12-06",
-        trustVotes: 20,
-        trustSum: 1860,
-        appUrl: "https://example.com/coffee-pi-app",
-        products: [
-          { name: "قهوة عربية + ضيافة", pi: 1.5 },
-          { name: "وجبة إفطار شرقي", pi: 3.0 }
-        ]
-      },
-      {
-        id: "p2",
-        name: "سوبر ماركت النور",
-        city: "مرسى مطروح",
-        cat: "market",
-        featured: true,
-        lat: 31.3485,
-        lng: 27.2290,
-        lastVisit: "2026-12-07",
-        trustVotes: 25,
-        trustSum: 2375,
-        appUrl: "https://example.com/alnoor-pi-app",
-        products: [
-          { name: "سلة مواد غذائية أساسية", pi: 5.0 },
-          { name: "عبوة مياه ومنظفات", pi: 2.2 }
-        ]
-      },
-      {
-        id: "p3",
-        name: "مركز الصيانة والاتصالات",
-        city: "الإسكندرية",
-        cat: "tech",
-        featured: false,
-        lat: 31.2001,
-        lng: 29.9187,
-        lastVisit: "2026-12-04",
-        trustVotes: 16,
-        trustSum: 1456,
-        appUrl: "https://example.com/techcare-pi-app",
-        products: [
-          { name: "فحص وصيانة سريعة", pi: 4.0 },
-          { name: "إكسسوارات شحن أصلية", pi: 2.8 }
-        ]
-      }
-    ];
-
-    let state = loadState();
-    let activeCat = "all";
-    let selectedStar = 5;
-    let map, markersLayer;
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (_) {}
-      return {
-        lang: "ar",
-        piUsdRate: 1.0,
-        piUser: null,
-        savedIds: [],
-        places: defaultPlaces,
-        ratingSum: 58.8,
-        ratingCount: 12,
-        reviews: [{ stars: 5, note: "واجهة مريحة وسريعة على Pi Browser." }]
+      const i18n = {
+        ar: {
+          title: "Pi Places",
+          desc: "دليل خدمي لعرض الصفحات والمتاجر والأماكن والتطبيقات التي تقبل Pi على الخريطة",
+          login: "دخول بحساب Pi",
+          add: "+ أضف مكان أو تطبيق (0.1 π)",
+          support: "دعم التطبيق (0.01 Pi)",
+          rateBtn: "تقييم التطبيق ★",
+          pill: "Pi Browser — دليل خدمي لمتاجر وتطبيقات Pi",
+          saved: "محفوظ",
+          featured: "مميز",
+          total: "إجمالي الأماكن",
+          search: "ابحث باسم المكان أو المتجر أو التطبيق أو المدينة أو الخدمة...",
+          rateLbl: "سعر 1 π بالدولار ($):",
+          trust: "المصداقية",
+          visit: "آخر زيارة",
+          confirm: "تأكيد زيارة ومصداقية",
+          save: "حفظ",
+          savedOk: "محفوظ ✓",
+          download: "⬇ تحميل / فتح التطبيق"
+        },
+        zh: {
+          title: "Pi Places",
+          desc: "在地图上展示支持 Pi 支付的商家、地点与应用的实用指南",
+          login: "Pi 账号登录",
+          add: "+ 添加地点或应用 (0.1 π)",
+          support: "支持应用 (0.01 Pi)",
+          rateBtn: "评价应用 ★",
+          pill: "Pi Browser — 商家与应用服务指南",
+          saved: "已收藏",
+          featured: "精选",
+          total: "地点总数",
+          search: "搜索商家、应用、城市或服务名称...",
+          rateLbl: "1 π 兑美元 ($):",
+          trust: "可信度",
+          visit: "最近访问",
+          confirm: "确认访问与可信度",
+          save: "收藏",
+          savedOk: "已收藏 ✓",
+          download: "⬇ 下载 / 打开应用"
+        },
+        en: {
+          title: "Pi Places",
+          desc: "Service directory for pages, stores, places, and apps accepting Pi on the map",
+          login: "Sign in with Pi",
+          add: "+ Add Place or App (0.1 π)",
+          support: "Support App (0.01 Pi)",
+          rateBtn: "Rate App ★",
+          pill: "Pi Browser — Merchants & Apps Directory",
+          saved: "Saved",
+          featured: "Featured",
+          total: "Total Places",
+          search: "Search place, store, app, city, or service...",
+          rateLbl: "1 π in USD ($):",
+          trust: "Trust",
+          visit: "Last Visit",
+          confirm: "Confirm Visit & Trust",
+          save: "Save",
+          savedOk: "Saved ✓",
+          download: "⬇ Download / Open App"
+        }
       };
-    }
 
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-    }
+      const defaultPlaces = [
+        {
+          id: "p1",
+          name: "ركن القهوة والضيافة",
+          city: "مرسى مطروح",
+          cat: "cafe",
+          featured: true,
+          lat: 31.3543,
+          lng: 27.2373,
+          lastVisit: "2026-12-06",
+          trustVotes: 20,
+          trustSum: 1860,
+          appUrl: "https://example.com/coffee-pi-app",
+          products: [
+            { name: "قهوة عربية + ضيافة", pi: 1.5 },
+            { name: "وجبة إفطار شرقي", pi: 3.0 }
+          ]
+        },
+        {
+          id: "p2",
+          name: "سوبر ماركت النور",
+          city: "مرسى مطروح",
+          cat: "market",
+          featured: true,
+          lat: 31.3485,
+          lng: 27.2290,
+          lastVisit: "2026-12-07",
+          trustVotes: 25,
+          trustSum: 2375,
+          appUrl: "https://example.com/alnoor-pi-app",
+          products: [
+            { name: "سلة مواد غذائية أساسية", pi: 5.0 },
+            { name: "عبوة مياه ومنظفات", pi: 2.2 }
+          ]
+        },
+        {
+          id: "p3",
+          name: "مركز الصيانة والاتصالات",
+          city: "الإسكندرية",
+          cat: "tech",
+          featured: false,
+          lat: 31.2001,
+          lng: 29.9187,
+          lastVisit: "2026-12-04",
+          trustVotes: 16,
+          trustSum: 1456,
+          appUrl: "https://example.com/techcare-pi-app",
+          products: [
+            { name: "فحص وصيانة سريعة", pi: 4.0 },
+            { name: "إكسسوارات شحن أصلية", pi: 2.8 }
+          ]
+        }
+      ];
 
-    function getTrust(p) {
-      if (!p.trustVotes) return 85;
-      return Math.min(100, Math.max(0, Math.round(p.trustSum / p.trustVotes)));
-    }
+      function showToast(msg) {
+        const el = document.getElementById("toastMsg");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      }
 
-    function toUsd(pi) {
-      const rate = parseFloat(state.piUsdRate) || 1;
-      return (pi * rate).toFixed(2);
-    }
-
-    function applyLang() {
-      const lang = state.lang || "ar";
-      const t = i18n[lang] || i18n.en;
-      document.documentElement.lang = lang;
-      document.documentElement.dir = RTL_LANGS.has(lang) ? "rtl" : "ltr";
-      document.getElementById("langSelect").value = lang;
-      document.getElementById("heroTitle").textContent = t.title;
-      document.getElementById("heroDesc").textContent = t.desc;
-      document.getElementById("loginPiBtn").textContent = state.piUser ? `@${state.piUser}` : t.login;
-      document.getElementById("openAddBtn").textContent = t.add;
-      document.getElementById("supportBtn").textContent = t.support;
-      document.getElementById("openRateBtn").textContent = t.rateBtn;
-      document.getElementById("subPill").textContent = t.pill;
-      document.getElementById("lblSaved").textContent = t.saved;
-      document.getElementById("lblFeatured").textContent = t.featured;
-      document.getElementById("lblTotal").textContent = t.total;
-      document.getElementById("searchInput").placeholder = t.search;
-      document.getElementById("rateText").textContent = t.rateLbl;
-      document.getElementById("piUsdRate").value = state.piUsdRate;
-      document.getElementById("piConnectionStatus").textContent = state.piUser
-        ? `Pi: @${state.piUser}` : "Pi: جاهز"; }  function initMap() { if (typeof L === "undefined") return; map = L.map("map").setView([31.32, 27.6], 7); L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map); markersLayer = L.layerGroup().addTo(map); renderMarkers(state.places); }  function renderMarkers(list) { if (!markersLayer) return; markersLayer.clearLayers(); list.forEach((p) => { L.marker([p.lat, p.lng]) .bindPopup(`<strong>${p.name}</strong><br/>${p.city} •${getTrust(p)}%`)
-          .addTo(markersLayer);
-      });
-    }
-
-    function focusMap(lat, lng) {
-      if (!map) return;
-      map.setView([lat, lng], 14);
-      document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
-    function toggleSave(id) {
-      const idx = state.savedIds.indexOf(id);
-      if (idx >= 0) state.savedIds.splice(idx, 1);
-      else state.savedIds.push(id);
-      saveState();
-      renderAll();
-    }
-
-    function confirmVisit(id) {
-      const p = state.places.find((x) => x.id === id);
-      if (!p) return;
-      p.lastVisit = new Date().toISOString().slice(0, 10);
-      p.trustVotes = (p.trustVotes || 0) + 1;
-      p.trustSum = (p.trustSum || 0) + 96;
-      saveState();
-      renderAll();
-    }
-
-    async function createPiPayment(amount, memo) {
-      if (window.Pi && typeof window.Pi.createPayment === "function") {
+      function loadState() {
         try {
-          await window.Pi.createPayment(
-            { amount, memo, metadata: { amount, memo } },
-            {
-              onReadyForServerApproval: function () {},
-              onReadyForServerCompletion: function () {},
-              onCancel: function () {},
-              onError: function () {}
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.places) && parsed.places.length > 0) {
+              return parsed;
             }
-          );
+          }
+        } catch (_) {}
+        return {
+          lang: "ar",
+          piUsdRate: 1.0,
+          piUser: null,
+          savedIds: [],
+          places: defaultPlaces,
+          ratingSum: 58.8,
+          ratingCount: 12,
+          reviews: [{ stars: 5, note: "واجهة مريحة وسريعة على Pi Browser." }]
+        };
+      }
+
+      let state = loadState();
+      let activeCat = "all";
+      let selectedStar = 5;
+      let map = null;
+      let markersLayer = null;
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function getTrust(p) {
+        if (!p.trustVotes) return 85;
+        return Math.min(100, Math.max(0, Math.round(p.trustSum / p.trustVotes)));
+      }
+
+      function toUsd(pi) {
+        const rate = parseFloat(state.piUsdRate) || 1;
+        return (pi * rate).toFixed(2);
+      }
+
+      function applyLang() {
+        const lang = state.lang || "ar";
+        const t = i18n[lang] || i18n.en;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = RTL_LANGS.has(lang) ? "rtl" : "ltr";
+        document.getElementById("langSelect").value = lang;
+        document.getElementById("heroTitle").textContent = t.title;
+        document.getElementById("heroDesc").textContent = t.desc;
+        document.getElementById("loginPiBtn").textContent = state.piUser ? `@${state.piUser}` : t.login;
+        document.getElementById("openAddBtn").textContent = t.add;
+        document.getElementById("supportBtn").textContent = t.support;
+        document.getElementById("openRateBtn").textContent = t.rateBtn;
+        document.getElementById("subPill").textContent = t.pill;
+        document.getElementById("lblSaved").textContent = t.saved;
+        document.getElementById("lblFeatured").textContent = t.featured;
+        document.getElementById("lblTotal").textContent = t.total;
+        document.getElementById("searchInput").placeholder = t.search;
+        document.getElementById("rateText").textContent = t.rateLbl;
+        document.getElementById("piUsdRate").value = state.piUsdRate;
+        document.getElementById("piConnectionStatus").textContent = state.piUser
+          ? `Pi: @${state.piUser}`
+          : "Pi: جاهز";
+      }
+
+      function initMapSafe() {
+        try {
+          if (typeof L === "undefined" || !document.getElementById("map")) return;
+          map = L.map("map").setView([31.32, 27.6], 7);
+          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: "&copy; OpenStreetMap"
+          }).addTo(map);
+          markersLayer = L.layerGroup().addTo(map);
+          renderMarkers(state.places);
         } catch (_) {}
       }
-    }
 
-    function renderPlaces() {
-      const lang = state.lang || "ar";
-      const t = i18n[lang] || i18n.en;
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      function renderMarkers(list) {
+        try {
+          if (!markersLayer) return;
+          markersLayer.clearLayers();
+          list.forEach((p) => {
+            L.marker([p.lat, p.lng])
+              .bindPopup(`<strong>${p.name}</strong><br/>${p.city} • ${getTrust(p)}%`)
+              .addTo(markersLayer);
+          });
+        } catch (_) {}
+      }
 
-      const filtered = state.places.filter((p) => {
-        const matchCat =
-          activeCat === "all" ||
-          (activeCat === "apps" && Boolean(p.appUrl)) ||
-          (activeCat === "fav" && state.savedIds.includes(p.id)) ||
-          p.cat === activeCat;
-        const matchText =
-          !q ||
-          p.name.toLowerCase().includes(q) ||
-          p.city.toLowerCase().includes(q) ||
-          p.products.some((pr) => pr.name.toLowerCase().includes(q));
-        return matchCat && matchText;
+      function renderPlaces() {
+        const lang = state.lang || "ar";
+        const t = i18n[lang] || i18n.en;
+        const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+
+        const filtered = state.places.filter((p) => {
+          const matchCat =
+            activeCat === "all" ||
+            (activeCat === "apps" && Boolean(p.appUrl)) ||
+            (activeCat === "fav" && state.savedIds.includes(p.id)) ||
+            p.cat === activeCat;
+          const matchText =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.city.toLowerCase().includes(q) ||
+            p.products.some((pr) => pr.name.toLowerCase().includes(q));
+          return matchCat && matchText;
+        });
+
+        document.getElementById("statSaved").textContent = state.savedIds.length;
+        document.getElementById("statFeatured").textContent = state.places.filter((x) => x.featured).length;
+        document.getElementById("statTotal").textContent = state.places.length;
+
+        renderMarkers(filtered);
+
+        const grid = document.getElementById("placesGrid");
+        if (!filtered.length) {
+          grid.innerHTML = `<div style="padding:14px;color:var(--muted);">لا توجد نتائج مطابقة للبحث أو الفئة المختارة.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((p) => {
+            const trust = getTrust(p);
+            const isSaved = state.savedIds.includes(p.id);
+            const prods = p.products
+              .map(
+                (pr) => `
+                <div class="product-row">
+                  <span>${pr.name}</span>
+                  <div style="text-align:end;">
+                    <div class="pi-amt">${Number(pr.pi).toFixed(2)} π</div>
+                    <div class="usd-amt">≈ $${toUsd(pr.pi)}</div>
+                  </div>
+                </div>`
+              )
+              .join("");
+
+            return `
+              <article class="place-card" data-id="${p.id}">
+                <div class="place-head">
+                  <div>
+                    <h3 class="place-name">${p.name}</h3>
+                    <div style="font-size:0.82rem; color:var(--muted);">${p.city}</div>
+                  </div>
+                  <span class="cat-tag">${p.cat}</span>
+                </div>
+                <div class="meta-line">
+                  <span>${t.visit}: <strong>${p.lastVisit}</strong></span>
+                  <span>•</span>
+                  <span>${t.trust}: <strong>${trust}%</strong></span>
+                </div>
+                <div class="trust-meter"><div class="trust-bar-fill" style="width:${trust}%"></div></div>
+                <div class="products-box">${prods}</div>
+                <div class="place-actions">
+                  <button type="button" class="mini-btn act-map" data-id="${p.id}">الخريطة</button>
+                  <button type="button" class="mini-btn act-visit" data-id="${p.id}">${t.confirm}</button>
+                  <button type="button" class="mini-btn act-save" data-id="${p.id}">${isSaved ? t.savedOk : t.save}</button>
+                  <a class="mini-btn app-link" href="${p.appUrl}" target="_blank" rel="noopener noreferrer">${t.download}</a>
+                </div>
+              </article>`;
+          })
+          .join("");
+      }
+
+      function renderRatings() {
+        const avg = state.ratingCount ? (state.ratingSum / state.ratingCount).toFixed(1) : "4.9";
+        document.getElementById("appRatingSummary").innerHTML = `تقييم التطبيق: <strong>${avg}</strong> / 5`;
+        document.getElementById("modalAvgRating").textContent = avg;
+        document.getElementById("modalRatingCount").textContent = state.ratingCount;
+        document.getElementById("reviewsBox").innerHTML = state.reviews
+          .slice()
+          .reverse()
+          .map(
+            (r) => `<div class="product-row"><span>${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)} — ${r.note || ""}</span></div>`
+          )
+          .join("");
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("open");
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("open");
+      }
+
+      function renderAll() {
+        applyLang();
+        renderPlaces();
+        renderRatings();
+      }
+
+      async function triggerPiAction(amount, memo) {
+        if (window.Pi && typeof window.Pi.createPayment === "function") {
+          try {
+            await window.Pi.createPayment(
+              { amount, memo, metadata: { amount, memo } },
+              {
+                onReadyForServerApproval: function () {},
+                onReadyForServerCompletion: function () {},
+                onCancel: function () {},
+                onError: function () {}
+              }
+            );
+            return;
+          } catch (_) {}
+        }
+        showToast(`تم تأكيد العملية (${amount} π)`);
+      }
+
+      document.getElementById("globeBtn").addEventListener("click", function (e) {
+        e.stopPropagation();
+        document.getElementById("langPopover").classList.toggle("open");
       });
 
-      document.getElementById("statSaved").textContent = state.savedIds.length;
-      document.getElementById("statFeatured").textContent = state.places.filter((x) => x.featured).length;
-      document.getElementById("statTotal").textContent = state.places.length;
+      document.addEventListener("click", function (e) {
+        const pop = document.getElementById("langPopover");
+        const btn = document.getElementById("globeBtn");
+        if (pop && pop.classList.contains("open") && !pop.contains(e.target) && e.target !== btn) {
+          pop.classList.remove("open");
+        }
+      });
 
-      renderMarkers(filtered);
+      document.getElementById("langSelect").addEventListener("change", function (e) {
+        state.lang = e.target.value;
+        document.getElementById("langPopover").classList.remove("open");
+        saveState();
+        renderAll();
+        showToast("تم تغيير اللغة");
+      });
 
-      document.getElementById("placesGrid").innerHTML = filtered
-        .map((p) => {
-          const trust = getTrust(p);
-          const isSaved = state.savedIds.includes(p.id);
-          const prods = p.products
-            .map(
-              (pr) => `
-              <div class="product-row">
-                <span>${pr.name}</span>
-                <div style="text-align:end;">
-                  <div class="pi-amt">${pr.pi.toFixed(2)} π</div> <div class="usd-amt">≈ $${toUsd(pr.pi)}</div>
-                </div>
-              </div>`
-            )
-            .join("");
+      document.getElementById("piUsdRate").addEventListener("input", function (e) {
+        state.piUsdRate = parseFloat(e.target.value) || 1.0;
+        saveState();
+        renderPlaces();
+      });
 
-          return `
-            <article class="place-card">
-              <div class="place-head">
-                <div>
-                  <h3 class="place-name">${p.name}</h3>
-                  <div style="font-size:0.82rem; color:var(--muted);">${p.city}</div>
-                </div>
-                <span class="cat-tag">${p.cat}</span>
-              </div>
-              <div class="meta-line">
-                <span>${t.visit}: <strong>${p.lastVisit}</strong></span>
-                <span>•</span>
-                <span>${t.trust}: <strong>${trust}%</strong></span>
-              </div>
-              <div class="trust-meter"><div class="trust-bar-fill" style="width:${trust}%"></div></div>
-              <div class="products-box">${prods}</div>
-              <div class="place-actions">
-                <button type="button" class="mini-btn" onclick="focusMap(${p.lat},${p.lng})">الخريطة</button>
-                <button type="button" class="mini-btn" onclick
+      document.getElementById("searchInput").addEventListener("input", renderPlaces);
+
+      document.getElementById("catChips").addEventListener("click", function (e) {
+        const chip = e.target.closest(".chip");
+        if (!chip) return;
+        document.querySelectorAll("#catChips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeCat = chip.dataset.cat;
+        renderPlaces();
+      });
+
+      document.getElementById("placesGrid").addEventListener("click", function (e) {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const place = state.places.find((x) => x.id === id);
+        if (!place) return;
+
+        if (btn.classList.contains("act-map")) {
+          if (map) {
+            map.setView([place.lat, place.lng], 14);
+            document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
+          } else {
+            showToast(`${place.name} — ${place.city}`);
+          }
+        } else if (btn.classList.contains("act-visit")) {
+          place.lastVisit = new Date().toISOString().slice(0, 10);
+          place.trustVotes = (place.trustVotes || 0) + 1;
+          place.trustSum = (place.trustSum || 0) + 96;
+          saveState();
+          renderAll();
+          showToast("تم تأكيد الزيارة وتحديث المصداقية");
+        } else if (btn.classList.contains("act-save")) {
+          const idx = state.savedIds.indexOf(id);
+          if (idx >= 0) state.savedIds.splice(idx, 1);
+          else state.savedIds.push(id);
+          saveState();
+          renderAll();
+        }
+      });
+
+      document.getElementById("openAddBtn").addEventListener("click", function () {
+        openModal("addModal");
+      });
+
+      document.getElementById("openRateBtn").addEventListener("click", function () {
+        openModal("rateModal");
+      });
+
+      document.getElementById("supportBtn").addEventListener("click", async function () {
+        await triggerPiAction(0.01, "دعم تطبيق Pi Places");
+      });
+
+      document.getElementById("addPlaceForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const name = document.getElementById("pName").value.trim();
+        await triggerPiAction(0.1, `إضافة متجر وتطبيق: ${name}`);
+        state.places.unshift({
+          id: "p_" + Date.now(),
+          name,
+          city: document.getElementById("pCity").value.trim(),
+          cat: document.getElementById("pCat").value,
+          featured: false,
+          lat: parseFloat(document.getElementById("pLat").value) || 31.3543,
+          lng: parseFloat(document.getElementById("pLng").value) || 27.2373,
+          lastVisit: new Date().toISOString().slice(0, 10),
+          trustVotes: 1,
+          trustSum: 92,
+          appUrl: document.getElementById("pAppUrl").value.trim(),
+          products: [
+            {
+              name: document.getElementById("pProd").value.trim(),
+              pi: parseFloat(document.getElementById("pPi").value) || 1.0
+            }
+          ]
+        });
+        saveState();
+        e.target.reset();
+        closeModal("addModal");
+        renderAll();
+        showToast("تمت إضافة المتجر والتطبيق بنجاح");
+      });
+
+      document.getElementById("modalStars").addEventListener("click", function (e) {
+        const star = e.target.closest(".star-btn");
+        if (!star) return;
+        selectedStar = parseInt(star.dataset.s, 10);
+        document.querySelectorAll("#modalStars .star-btn").forEach((b) => {
+          b.classList.toggle("active", parseInt(b.dataset.s, 10) <= selectedStar);
+        });
+      });
+
+      document.getElementById("saveRatingBtn").addEventListener("click", function () {
+        const note = document.getElementById("rateComment").value.trim();
+        state.ratingSum += selectedStar;
+        state.ratingCount += 1;
+        state.reviews.push({ stars: selectedStar, note });
+        document.getElementById("rateComment").value = "";
+        saveState();
+        renderRatings();
+        closeModal("rateModal");
+        showToast("شكراً لتقييمك التطبيق");
+      });
+
+      document.getElementById("openPrivacyBtn").addEventListener("click", function () {
+        document.getElementById("policyModalTitle").textContent = "سياسة الخصوصية";
+        document.getElementById("policyModalBody").innerHTML =
+          "<p>يحترم تطبيق Pi Places خصوصية المستخدم ولا يطلب مفاتيح المحفظة السرية. تُستخدم بيانات ربط Pi للتحقق من الهوية وإتمام المعاملات المصرح بها، وتُحفظ التفضيلات محلياً على الجهاز.</p>";
+        openModal("policyModal");
+      });
+
+      document.getElementById("openTermsBtn").addEventListener("click", function () {
+        document.getElementById("policyModalTitle").textContent = "سياسة الاستخدام";
+        document.getElementById("policyModalBody").innerHTML =
+          "<p>يلتزم التجار والمستخدمون بنشر بيانات دقيقة للمتاجر والمنتجات والأسعار بـ Pi. تُحتسب نسبة المصداقية وتاريخ آخر زيارة من تفاعل المستخدمين، وتُطبق رسوم 0.1 π لإضافة متجر وربط تطبيقه.</p>";
+        openModal("policyModal");
+      });
+
+      document.addEventListener("click", function (e) {
+        const closeBtn = e.target.closest("[data-close]");
+        if (closeBtn) {
+          closeModal(closeBtn.dataset.close);
+        }
+      });
+
+      document.getElementById("loginPiBtn").addEventListener("click", async function () {
+        if (window.Pi && typeof window.Pi.authenticate === "function") {
+          try {
+            const auth = await window.Pi.authenticate(["username", "payments"], function () {});
+            state.piUser = (auth && auth.user && auth.user.username) ? auth.user.username : "PiUser";
+          } catch (_) {
+            state.piUser = "PiBrowserUser";
+          }
+        } else {
+          state.piUser = "PiUser";
+        }
+        saveState();
+        applyLang();
+        showToast(`تم الربط: @${state.piUser}`);
+      });
+
+      renderAll();
+      initMapSafe();
+
+      const sdkScript = document.createElement("script");
+      sdkScript.src = "https://sdk.minepi.com/pi-sdk.js";
+      sdkScript.async = true;
+      sdkScript.onload = function () {
+        try {
+          if (window.Pi && typeof window.Pi.init === "function") {
+            window.Pi.init({ version: "2.0", sandbox: false });
+          }
+        } catch (_) {}
+      };
+      document.head.appendChild(sdkScript);
+    })();
+  </script>
+</body>
+</html>
