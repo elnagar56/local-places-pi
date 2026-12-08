@@ -24,13 +24,16 @@
       --icon-radius: 12px;
     }
     * { box-sizing: border-box; }
+    html {
+      font-size: calc(16px * var(--font-scale));
+    }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--page-bg);
       color: var(--text);
       line-height: 1.55;
-      font-size: calc(16px * var(--font-scale));
+      font-size: 1rem;
     }
     .hero {
       background: linear-gradient(135deg, var(--hero-start), var(--hero-mid) 52%, var(--hero-end));
@@ -45,59 +48,27 @@
     }
     .hero-top {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
       gap: 8px;
       margin-bottom: 8px;
-      position: relative;
     }
     .top-icon-btn {
-      width: 42px;
-      height: 42px;
+      width: 2.65rem;
+      height: 2.65rem;
       border-radius: var(--icon-radius);
       border: 1px solid rgba(255, 255, 255, 0.35);
       background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
-    .lang-popover {
-      display: none;
-      position: absolute;
-      top: 48px;
-      inset-inline-start: 0;
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
-      z-index: 35;
-      min-width: 220px;
-      text-align: start;
-    }
-    .lang-popover.open { display: block; }
-    .lang-popover label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .lang-popover select {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--soft-bg);
-      color: var(--text);
-      font-size: 0.88rem;
-    }
     .hero h1 {
       margin: 0 0 8px;
-      font-size: 2.05rem;
+      font-size: 2rem;
       font-weight: 800;
     }
     .hero-desc {
@@ -117,8 +88,8 @@
     .btn {
       border: none;
       border-radius: var(--icon-radius);
-      padding: 10px 18px;
-      font-size: 0.9rem;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.18s ease;
@@ -134,7 +105,7 @@
     .sub-pill {
       display: inline-block;
       margin-top: 8px;
-      padding: 5px 14px;
+      padding: 0.35rem 0.95rem;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
       font-size: 0.82rem;
@@ -156,7 +127,7 @@
     .stat-card {
       background: var(--card-bg);
       border-radius: 14px;
-      padding: 14px 10px;
+      padding: 0.9rem 0.6rem;
       text-align: center;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border);
@@ -166,14 +137,14 @@
     .card-box {
       background: var(--card-bg);
       border-radius: 16px;
-      padding: 16px;
+      padding: 1rem;
       border: 1px solid var(--border);
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
       margin-bottom: 14px;
     }
     .search-input {
       width: 100%;
-      padding: 11px 14px;
+      padding: 0.7rem 0.9rem;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--soft-bg);
@@ -191,7 +162,7 @@
       background: #ffffff;
       color: #374151;
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 0.45rem 0.9rem;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
@@ -213,8 +184,8 @@
     }
     .rate-control { display: inline-flex; align-items: center; gap: 6px; }
     .rate-control input {
-      width: 78px;
-      padding: 5px 8px;
+      width: 5rem;
+      padding: 0.35rem 0.5rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--soft-bg);
@@ -230,13 +201,13 @@
     }
     .places-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 12px;
     }
     .place-card {
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 0.9rem;
       background: var(--soft-bg);
       display: flex;
       flex-direction: column;
@@ -255,6 +226,16 @@
       font-size: 0.74rem;
       color: var(--accent-dark);
       background: #f3e8ff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .eco-badge {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.72rem;
+      color: #065f46;
+      background: #d1fae5;
       padding: 2px 8px;
       border-radius: 6px;
       font-weight: 700;
@@ -299,7 +280,7 @@
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 0.45rem 0.65rem;
       font-size: 0.84rem;
     }
     .pi-amt { font-weight: 800; color: var(--accent-dark); }
@@ -316,8 +297,8 @@
       background: #ffffff;
       color: var(--text);
       border-radius: var(--icon-radius);
-      padding: 6px 10px;
-      font-size: 0.76rem;
+      padding: 0.42rem 0.68rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
@@ -347,7 +328,7 @@
       background: #ffffff;
       color: var(--text);
       z-index: 70;
-      padding: 18px 16px;
+      padding: 1rem;
       box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
       transform: translateX(100%);
       transition: transform 0.22s ease;
@@ -366,17 +347,18 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
       margin-bottom: 14px;
+      font-size: 1rem;
     }
     .drawer-section {
       border: 1px solid var(--border);
       background: var(--soft-bg);
       border-radius: 12px;
-      padding: 12px;
+      padding: 0.75rem;
       margin-bottom: 12px;
     }
     .drawer-section h4 {
       margin: 0 0 8px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--accent-dark);
     }
     .drawer-btn {
@@ -385,8 +367,8 @@
       border: 1px solid var(--border);
       background: #ffffff;
       color: var(--text);
-      border-radius: 10px;
-      padding: 9px 12px;
+      border-radius: var(--icon-radius);
+      padding: 0.6rem 0.75rem;
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
@@ -402,8 +384,8 @@
       border: 1px solid var(--border);
       background: #ffffff;
       border-radius: 8px;
-      padding: 6px;
-      font-size: 0.78rem;
+      padding: 0.42rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -416,7 +398,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       margin-bottom: 8px;
     }
     .toggle-row:last-child { margin-bottom: 0; }
@@ -440,7 +422,7 @@
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 18px;
+      padding: 1.1rem;
       box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
     }
     .modal-head {
@@ -464,9 +446,9 @@
       gap: 4px;
       margin-bottom: 10px;
     }
-    .field label { font-size: 0.8rem; color: var(--muted); }
+    .field label { font-size: 0.82rem; color: var(--muted); }
     .field input, .field select, .field textarea {
-      padding: 9px 11px;
+      padding: 0.55rem 0.7rem;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--soft-bg);
@@ -488,7 +470,7 @@
       transform: translateX(-50%);
       background: #111827;
       color: #ffffff;
-      padding: 8px 16px;
+      padding: 0.5rem 1rem;
       border-radius: 999px;
       font-size: 0.82rem;
       z-index: 95;
@@ -518,42 +500,23 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-top">
-        <button type="button" class="top-icon-btn" id="menuBtn" title="القائمة">☰</button>
-        <div style="position:relative;">
-          <button type="button" class="top-icon-btn" id="globeBtn" title="اللغات / Languages">🌐</button>
-          <div class="lang-popover" id="langPopover">
-            <label for="langSelect">اختر اللغة / Language</label>
-            <select id="langSelect">
-              <option value="ar">العربية (AR)</option>
-              <option value="zh">中文 — الصينية (ZH)</option>
-              <option value="en">English (EN)</option>
-              <option value="fr">Français (FR)</option>
-              <option value="es">Español (ES)</option>
-              <option value="de">Deutsch (DE)</option>
-              <option value="tr">Türkçe (TR)</option>
-              <option value="ru">Русский (RU)</option>
-              <option value="ja">日本語 (JA)</option>
-              <option value="ko">한국어 (KO)</option>
-            </select>
-          </div>
-        </div>
+        <button type="button" class="top-icon-btn" id="menuBtn" title="Menu">☰</button>
       </div>
 
       <h1 id="heroTitle">Pi Places</h1>
       <p class="hero-desc" id="heroDesc">
-        دليل خدمي لعرض الصفحات والمتاجر والأماكن والتطبيقات التي تقبل Pi على الخريطة
+        دليل خدمي لعرض الصفحات والمتاجر والأماكن وتطبيقات إيكوسيستم Pi التي تقبل الدفع بـ Pi على الخريطة
       </p>
 
       <div class="action-row">
         <button type="button" class="btn btn-login" id="loginPiBtn">دخول بحساب Pi</button>
-        <button type="button" class="btn btn-add" id="openAddBtn">+ أضف مكان أو تطبيق (0.1 π)</button>
       </div>
       <div class="action-row">
         <button type="button" class="btn btn-support" id="supportBtn">دعم التطبيق (0.01 Pi)</button>
         <button type="button" class="btn btn-support" id="openRateBtn">تقييم التطبيق ★</button>
       </div>
 
-      <div class="sub-pill" id="subPill">Pi Browser — دليل خدمي لمتاجر وتطبيقات Pi</div>
+      <div class="sub-pill" id="subPill">Pi Ecosystem — Mainnet & Testnet Directory</div>
     </div>
   </section>
 
@@ -564,11 +527,11 @@
         <div class="stat-lbl" id="lblSaved">محفوظ</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num" id="statFeatured">3</div>
-        <div class="stat-lbl" id="lblFeatured">مميز</div>
+        <div class="stat-num" id="statFeatured">5</div>
+        <div class="stat-lbl" id="lblFeatured">تطبيقات إيكوسيستم</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num" id="statTotal">6</div>
+        <div class="stat-num" id="statTotal">8</div>
         <div class="stat-lbl" id="lblTotal">إجمالي الأماكن</div>
       </div>
     </div>
@@ -578,22 +541,17 @@
         type="text"
         class="search-input"
         id="searchInput"
-        placeholder="ابحث باسم المكان أو المتجر أو التطبيق أو رقم الخدمة أو المدينة..."
+        placeholder="ابحث باسم التطبيق أو المتجر أو رقم الخدمة أو المدينة..."
       />
       <div class="cat-chips" id="catChips">
-        <button type="button" class="chip active" data-cat="all">الكل</button>
-        <button type="button" class="chip" data-cat="apps">مميز بالتطبيقات</button>
-        <button type="button" class="chip" data-cat="fav">المفضلة</button>
-        <button type="button" class="chip" data-cat="cafe">مطاعم ومقاهي</button>
-        <button type="button" class="chip" data-cat="fashion">ملابس وأزياء</button>
-        <button type="button" class="chip" data-cat="tech">إلكترونيات وصيانة</button>
-        <button type="button" class="chip" data-cat="sports">ألعاب رياضية ولياقة</button>
-        <button type="button" class="chip" data-cat="cars">سيارات ومركبات</button>
-        <button type="button" class="chip" data-cat="transport">مواصلات وقطارات وطيران</button>
-        <button type="button" class="chip" data-cat="market">تسوق ومتاجر عامة</button>
-        <button type="button" class="chip" data-cat="games">تطبيقات وألعاب</button>
-        <button type="button" class="chip" data-cat="health">صحة وجمال</button>
-        <button type="button" class="chip" data-cat="realty">عقارات وسكن</button>
+        <button type="button" class="chip active" data-cat="all" id="chipAll">الكل</button>
+        <button type="button" class="chip" data-cat="ecosystem" id="chipEco">تطبيقات إيكوسيستم Pi</button>
+        <button type="button" class="chip" data-cat="fav" id="chipFav">المفضلة</button>
+        <button type="button" class="chip" data-cat="market" id="chipMarket">تسوق ومتاجر</button>
+        <button type="button" class="chip" data-cat="cafe" id="chipCafe">مطاعم ومقاهي</button>
+        <button type="button" class="chip" data-cat="tech" id="chipTech">خدمات وتقنية</button>
+        <button type="button" class="chip" data-cat="transport" id="chipTransport">نقل وسفر</button>
+        <button type="button" class="chip" data-cat="health" id="chipHealth">صحة ومجتمع</button>
       </div>
     </div>
 
@@ -621,15 +579,15 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer">
     <div class="drawer-head">
-      <strong>القائمة الرئيسية</strong>
+      <strong id="drawerMainTitle">القائمة الرئيسية</strong>
       <button type="button" class="close-x" id="closeDrawerBtn">✕</button>
     </div>
 
     <div class="drawer-section">
-      <h4>⚙️ الإعدادات</h4>
+      <h4 id="drawerSettingsTitle">⚙️ الإعدادات</h4>
 
       <div class="field">
-        <label for="drawerLangSelect">اللغة</label>
+        <label for="drawerLangSelect" id="lblLang">اللغة</label>
         <select id="drawerLangSelect">
           <option value="ar">العربية (AR)</option>
           <option value="zh">中文 — الصينية (ZH)</option>
@@ -645,46 +603,46 @@
       </div>
 
       <div class="field">
-        <label for="themeColorSelect">لون التطبيق</label>
+        <label for="themeColorSelect" id="lblTheme">لون التطبيق</label>
         <select id="themeColorSelect">
-          <option value="purple-blue">بنفسجي وأزرق (الافتراضي)</option>
-          <option value="emerald-teal">أخضر زمردي</option>
-          <option value="royal-indigo">أزرق ملكي</option>
-          <option value="amber-dark">ذهبي وعنابي</option>
+          <option value="purple-blue" id="optTheme1">بنفسجي وأزرق (الافتراضي)</option>
+          <option value="emerald-teal" id="optTheme2">أخضر زمردي</option>
+          <option value="royal-indigo" id="optTheme3">أزرق ملكي</option>
+          <option value="amber-dark" id="optTheme4">ذهبي وعنابي</option>
         </select>
       </div>
 
       <div class="field">
-        <label for="iconShapeSelect">شكل الأيقونات والأزرار</label>
+        <label for="iconShapeSelect" id="lblShape">شكل الأيقونات والأزرار</label>
         <select id="iconShapeSelect">
-          <option value="rounded">حواف ناعمة (افتراضي)</option>
-          <option value="pill">دائري كامل</option>
-          <option value="sharp">حواف مستقيمة</option>
+          <option value="rounded" id="optShape1">حواف ناعمة</option>
+          <option value="pill" id="optShape2">دائري كامل</option>
+          <option value="sharp" id="optShape3">حواف مستقيمة</option>
         </select>
       </div>
 
       <div class="field">
-        <label>ضبط الخط</label>
+        <label id="lblFont">ضبط الخط (للتطبيق بالكامل)</label>
         <div class="font-choices" id="fontChoices">
-          <button type="button" class="font-btn" data-scale="0.9">صغير</button>
-          <button type="button" class="font-btn active" data-scale="1">متوسط</button>
-          <button type="button" class="font-btn" data-scale="1.14">كبير</button>
+          <button type="button" class="font-btn" data-scale="0.88" id="fontSmall">صغير</button>
+          <button type="button" class="font-btn active" data-scale="1" id="fontMedium">متوسط</button>
+          <button type="button" class="font-btn" data-scale="1.15" id="fontLarge">كبير</button>
         </div>
       </div>
 
       <div class="toggle-row">
-        <span>صوت الضغط على الأيقونات</span>
+        <span id="lblClickSound">صوت الضغط على الأيقونات</span>
         <input type="checkbox" id="clickSoundToggle" checked />
       </div>
       <div class="toggle-row">
-        <span>صوت إتمام الدفع</span>
+        <span id="lblPaySound">صوت إتمام الدفع</span>
         <input type="checkbox" id="paySoundToggle" checked />
       </div>
     </div>
 
     <div class="drawer-section">
-      <h4>➕ الإضافات</h4>
-      <button type="button" class="drawer-btn" id="drawerAddAppBtn">+ إضافة تطبيق (مع رقم خدمة التطبيق)</button>
+      <h4 id="drawerAddTitle">➕ الإضافات</h4>
+      <button type="button" class="drawer-btn" id="drawerAddAppBtn">+ إضافة تطبيق (مع رقم خدمة التطبيق - 0.1 π)</button>
       <button type="button" class="drawer-btn" id="drawerAddPlaceBtn">+ إضافة متجر أو مكان (0.1 π)</button>
     </div>
   </aside>
@@ -693,7 +651,7 @@
   <div class="modal-backdrop" id="addAppModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>إضافة تطبيق جديد (رسوم 0.1 π)</h3>
+        <h3 id="modalAddAppTitle">إضافة تطبيق جديد (رسوم 0.1 π)</h3>
         <button type="button" class="close-x" data-close="addAppModal">✕</button>
       </div>
       <form id="addAppForm">
@@ -703,7 +661,14 @@
         </div>
         <div class="field">
           <label for="aServiceCode">رقم خدمة التطبيق</label>
-          <input id="aServiceCode" required placeholder="مثال: SRV-2026-101" />
+          <input id="aServiceCode" required placeholder="مثال: ECO-2026-101" />
+        </div>
+        <div class="field">
+          <label for="aNetwork">الشبكة (Mainnet / Testnet)</label>
+          <select id="aNetwork">
+            <option value="Mainnet">Mainnet</option>
+            <option value="Testnet">Testnet</option>
+          </select>
         </div>
         <div class="field">
           <label for="aCity">المدينة / موقع GPS</label>
@@ -718,8 +683,8 @@
           <input id="aLng" type="number" step="any" value="27.2373" required />
         </div>
         <div class="field">
-          <label for="aUrl">رابط التطبيق أو تحميله</label>
-          <input id="aUrl" type="url" required placeholder="https://example.com/app-download" />
+          <label for="aUrl">رابط التطبيق داخل Pi Browser (مثل https://app.pi)</label>
+          <input id="aUrl" type="url" required placeholder="https://yourapp.pi" />
         </div>
         <div class="field">
           <label for="aProd">خدمة أو باقة داخل التطبيق</label>
@@ -738,7 +703,7 @@
   <div class="modal-backdrop" id="addModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>إضافة متجر أو مكان (رسوم 0.1 π)</h3>
+        <h3 id="modalAddPlaceTitle">إضافة متجر أو مكان (رسوم 0.1 π)</h3>
         <button type="button" class="close-x" data-close="addModal">✕</button>
       </div>
       <form id="addPlaceForm">
@@ -747,7 +712,7 @@
           <input id="pName" required placeholder="مثال: متجر الواحة" />
         </div>
         <div class="field">
-          <label for="pServiceCode">رقم خدمة التطبيق / المتجر (اختياري)</label>
+          <label for="pServiceCode">رقم خدمة التطبيق / المتجر</label>
           <input id="pServiceCode" placeholder="مثال: SRV-2026-205" />
         </div>
         <div class="field">
@@ -758,11 +723,10 @@
           <label for="pCat">الفئة</label>
           <select id="pCat">
             <option value="cafe">مطاعم ومقاهي</option>
-            <option value="market">تسوق ومتاجر عامة</option>
-            <option value="tech">إلكترونيات وصيانة</option>
-            <option value="fashion">ملابس وأزياء</option>
-            <option value="health">صحة وجمال</option>
-            <option value="realty">عقارات وسكن</option>
+            <option value="market">تسوق ومتاجر</option>
+            <option value="tech">خدمات وتقنية</option>
+            <option value="transport">نقل وسفر</option>
+            <option value="health">صحة ومجتمع</option>
           </select>
         </div>
         <div class="field">
@@ -774,8 +738,8 @@
           <input id="pLng" type="number" step="any" value="27.2373" required />
         </div>
         <div class="field">
-          <label for="pAppUrl">رابط التطبيق أو ملف التحميل</label>
-          <input id="pAppUrl" type="url" required placeholder="https://example.com/store-app.apk" />
+          <label for="pAppUrl">رابط التطبيق أو المتجر</label>
+          <input id="pAppUrl" type="url" required placeholder="https://example.com" />
         </div>
         <div class="field">
           <label for="pProd">منتج معروض للدفع بـ Pi</label>
@@ -785,7 +749,7 @@
           <label for="pPi">سعر المنتج بعملة Pi (π)</label>
           <input id="pPi" type="number" step="0.01" min="0.01" value="2.50" required />
         </div>
-        <button type="submit" class="btn btn-add" style="width:100%;">دفع 0.1 π ونشر المتجر والتطبيق</button>
+        <button type="submit" class="btn btn-add" style="width:100%;">دفع 0.1 π ونشر المتجر</button>
       </form>
     </div>
   </div>
@@ -832,7 +796,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = "pi_places_hackathon_style_v3";
+      const STORAGE_KEY = "pi_places_ecosystem_v4";
       const RTL_LANGS = new Set(["ar", "fa", "ur", "he"]);
 
       const THEMES = {
@@ -845,86 +809,562 @@
       const i18n = {
         ar: {
           title: "Pi Places",
-          desc: "دليل خدمي لعرض الصفحات والمتاجر والأماكن والتطبيقات التي تقبل Pi على الخريطة",
+          desc: "دليل خدمي لعرض الصفحات والمتاجر والأماكن وتطبيقات إيكوسيستم Pi التي تقبل الدفع بـ Pi على الخريطة",
           login: "دخول بحساب Pi",
-          add: "+ أضف مكان أو تطبيق (0.1 π)",
           support: "دعم التطبيق (0.01 Pi)",
           rateBtn: "تقييم التطبيق ★",
-          pill: "Pi Browser — دليل خدمي لمتاجر وتطبيقات Pi",
+          pill: "Pi Ecosystem — Mainnet & Testnet Directory",
           saved: "محفوظ",
-          featured: "مميز",
+          featured: "تطبيقات إيكوسيستم",
           total: "إجمالي الأماكن",
-          search: "ابحث باسم المكان أو المتجر أو التطبيق أو رقم الخدمة أو المدينة...",
+          search: "ابحث باسم التطبيق أو المتجر أو رقم الخدمة أو المدينة...",
           rateLbl: "سعر 1 π بالدولار ($):",
           trust: "المصداقية",
           visit: "آخر زيارة",
           confirm: "تأكيد زيارة ومصداقية",
           save: "حفظ",
           savedOk: "محفوظ ✓",
-          download: "⬇ تحميل / فتح التطبيق",
+          download: "⬇ فتح في Pi Browser",
           gps: "📍 GPS",
-          serviceNo: "رقم الخدمة"
+          serviceNo: "رقم الخدمة",
+          chipAll: "الكل",
+          chipEco: "تطبيقات إيكوسيستم Pi",
+          chipFav: "المفضلة",
+          chipMarket: "تسوق ومتاجر",
+          chipCafe: "مطاعم ومقاهي",
+          chipTech: "خدمات وتقنية",
+          chipTransport: "نقل وسفر",
+          chipHealth: "صحة ومجتمع",
+          drawerMainTitle: "القائمة الرئيسية",
+          drawerSettingsTitle: "⚙️ الإعدادات",
+          lblLang: "اللغة",
+          lblTheme: "لون التطبيق",
+          lblShape: "شكل الأيقونات والأزرار",
+          lblFont: "ضبط الخط (للتطبيق بالكامل)",
+          fontSmall: "صغير",
+          fontMedium: "متوسط",
+          fontLarge: "كبير",
+          lblClickSound: "صوت الضغط على الأيقونات",
+          lblPaySound: "صوت إتمام الدفع",
+          drawerAddTitle: "➕ الإضافات",
+          drawerAddAppBtn: "+ إضافة تطبيق (مع رقم خدمة التطبيق - 0.1 π)",
+          drawerAddPlaceBtn: "+ إضافة متجر أو مكان (0.1 π)",
+          privacy: "سياسة الخصوصية",
+          terms: "سياسة الاستخدام"
         },
         zh: {
           title: "Pi Places",
-          desc: "在地图上展示支持 Pi 支付的商家、地点与应用的实用指南",
+          desc: "在地图上展示支持 Pi 支付的商家、地点以及 Pi 生态系统应用的实用指南",
           login: "Pi 账号登录",
-          add: "+ 添加地点或应用 (0.1 π)",
           support: "支持应用 (0.01 Pi)",
           rateBtn: "评价应用 ★",
-          pill: "Pi Browser — 商家与应用服务指南",
+          pill: "Pi 生态系统 — Mainnet 与 Testnet 目录",
           saved: "已收藏",
-          featured: "精选",
+          featured: "生态应用",
           total: "地点总数",
-          search: "搜索商家、应用、服务编号或城市...",
+          search: "搜索应用、商家、服务编号或城市...",
           rateLbl: "1 π 兑美元 ($):",
           trust: "可信度",
           visit: "最近访问",
           confirm: "确认访问与可信度",
           save: "收藏",
           savedOk: "已收藏 ✓",
-          download: "⬇ 下载 / 打开应用",
+          download: "⬇ 在 Pi 浏览器中打开",
           gps: "📍 GPS",
-          serviceNo: "服务编号"
+          serviceNo: "服务编号",
+          chipAll: "全部",
+          chipEco: "Pi 生态应用",
+          chipFav: "已收藏",
+          chipMarket: "购物与商店",
+          chipCafe: "餐饮与咖啡",
+          chipTech: "技术与服务",
+          chipTransport: "出行与交通",
+          chipHealth: "健康与社区",
+          drawerMainTitle: "主菜单",
+          drawerSettingsTitle: "⚙️ 设置",
+          lblLang: "语言",
+          lblTheme: "应用主题颜色",
+          lblShape: "图标与按钮形状",
+          lblFont: "全局字体大小",
+          fontSmall: "小",
+          fontMedium: "中",
+          fontLarge: "大",
+          lblClickSound: "按钮点击音效",
+          lblPaySound: "支付完成音效",
+          drawerAddTitle: "➕ 添加内容",
+          drawerAddAppBtn: "+ 添加应用（含应用服务编号 - 0.1 π）",
+          drawerAddPlaceBtn: "+ 添加商家或地点 (0.1 π)",
+          privacy: "隐私政策",
+          terms: "使用条款"
         },
         en: {
           title: "Pi Places",
-          desc: "Service directory for pages, stores, places, and apps accepting Pi on the map",
+          desc: "Service directory for pages, stores, places, and Pi Ecosystem apps accepting Pi on the map",
           login: "Sign in with Pi",
-          add: "+ Add Place or App (0.1 π)",
           support: "Support App (0.01 Pi)",
           rateBtn: "Rate App ★",
-          pill: "Pi Browser — Merchants & Apps Directory",
+          pill: "Pi Ecosystem — Mainnet & Testnet Directory",
           saved: "Saved",
-          featured: "Featured",
+          featured: "Ecosystem Apps",
           total: "Total Places",
-          search: "Search place, store, app, service ID, or city...",
+          search: "Search app, store, service ID, or city...",
           rateLbl: "1 π in USD ($):",
           trust: "Trust",
           visit: "Last Visit",
           confirm: "Confirm Visit & Trust",
           save: "Save",
           savedOk: "Saved ✓",
-          download: "⬇ Download / Open App",
+          download: "⬇ Open in Pi Browser",
           gps: "📍 GPS",
-          serviceNo: "Service ID"
+          serviceNo: "Service ID",
+          chipAll: "All",
+          chipEco: "Pi Ecosystem Apps",
+          chipFav: "Favorites",
+          chipMarket: "Shopping & Stores",
+          chipCafe: "Cafes & Food",
+          chipTech: "Services & Tech",
+          chipTransport: "Transport & Travel",
+          chipHealth: "Health & Community",
+          drawerMainTitle: "Main Menu",
+          drawerSettingsTitle: "⚙️ Settings",
+          lblLang: "Language",
+          lblTheme: "App Color Theme",
+          lblShape: "Icon & Button Shape",
+          lblFont: "Font Size (Full App)",
+          fontSmall: "Small",
+          fontMedium: "Medium",
+          fontLarge: "Large",
+          lblClickSound: "Icon Click Sound",
+          lblPaySound: "Payment Completion Sound",
+          drawerAddTitle: "➕ Add New",
+          drawerAddAppBtn: "+ Add App (with App Service ID - 0.1 π)",
+          drawerAddPlaceBtn: "+ Add Store or Place (0.1 π)",
+          privacy: "Privacy Policy",
+          terms: "Terms of Use"
+        },
+        fr: {
+          title: "Pi Places",
+          desc: "Annuaire des commerces, lieux et applications de l'écosystème Pi sur la carte",
+          login: "Connexion avec Pi",
+          support: "Soutenir l'app (0.01 Pi)",
+          rateBtn: "Noter l'app ★",
+          pill: "Pi Ecosystem — Mainnet & Testnet",
+          saved: "Enregistrés",
+          featured: "Apps Écosystème",
+          total: "Total lieux",
+          search: "Rechercher app, commerce, ID service ou ville...",
+          rateLbl: "1 π en USD ($):",
+          trust: "Fiabilité",
+          visit: "Dernière visite",
+          confirm: "Confirmer visite & fiabilité",
+          save: "Enregistrer",
+          savedOk: "Enregistré ✓",
+          download: "⬇ Ouvrir dans Pi Browser",
+          gps: "📍 GPS",
+          serviceNo: "ID Service",
+          chipAll: "Tout",
+          chipEco: "Apps Écosystème Pi",
+          chipFav: "Favoris",
+          chipMarket: "Boutiques",
+          chipCafe: "Cafés & Restos",
+          chipTech: "Services & Tech",
+          chipTransport: "Transport",
+          chipHealth: "Santé",
+          drawerMainTitle: "Menu Principal",
+          drawerSettingsTitle: "⚙️ Paramètres",
+          lblLang: "Langue",
+          lblTheme: "Couleur de l'app",
+          lblShape: "Forme des icônes",
+          lblFont: "Taille de police",
+          fontSmall: "Petit",
+          fontMedium: "Moyen",
+          fontLarge: "Grand",
+          lblClickSound: "Son de clic",
+          lblPaySound: "Son de paiement",
+          drawerAddTitle: "➕ Ajouter",
+          drawerAddAppBtn: "+ Ajouter une application (0.1 π)",
+          drawerAddPlaceBtn: "+ Ajouter un commerce (0.1 π)",
+          privacy: "Confidentialité",
+          terms: "Conditions d'utilisation"
+        },
+        es: {
+          title: "Pi Places",
+          desc: "Directorio de tiendas, lugares y aplicaciones del ecosistema Pi en el mapa",
+          login: "Entrar con Pi",
+          support: "Apoyar app (0.01 Pi)",
+          rateBtn: "Valorar app ★",
+          pill: "Pi Ecosystem — Mainnet & Testnet",
+          saved: "Guardados",
+          featured: "Apps Ecosistema",
+          total: "Total lugares",
+          search: "Buscar app, tienda, ID servicio o ciudad...",
+          rateLbl: "1 π en USD ($):",
+          trust: "Confiabilidad",
+          visit: "Última visita",
+          confirm: "Confirmar visita",
+          save: "Guardar",
+          savedOk: "Guardado ✓",
+          download: "⬇ Abrir en Pi Browser",
+          gps: "📍 GPS",
+          serviceNo: "ID Servicio",
+          chipAll: "Todo",
+          chipEco: "Apps Ecosistema Pi",
+          chipFav: "Favoritos",
+          chipMarket: "Tiendas",
+          chipCafe: "Cafés y Comida",
+          chipTech: "Servicios y Tech",
+          chipTransport: "Transporte",
+          chipHealth: "Salud",
+          drawerMainTitle: "Menú Principal",
+          drawerSettingsTitle: "⚙️ Configuración",
+          lblLang: "Idioma",
+          lblTheme: "Color de la app",
+          lblShape: "Forma de iconos",
+          lblFont: "Tamaño de fuente",
+          fontSmall: "Pequeño",
+          fontMedium: "Mediano",
+          fontLarge: "Grande",
+          lblClickSound: "Sonido de clic",
+          lblPaySound: "Sonido de pago",
+          drawerAddTitle: "➕ Añadir",
+          drawerAddAppBtn: "+ Añadir aplicación (0.1 π)",
+          drawerAddPlaceBtn: "+ Añadir tienda o lugar (0.1 π)",
+          privacy: "Privacidad",
+          terms: "Términos de uso"
+        },
+        de: {
+          title: "Pi Places",
+          desc: "Verzeichnis für Shops, Orte und Pi-Ökosystem-Apps auf der Karte",
+          login: "Mit Pi anmelden",
+          support: "App unterstützen (0.01 Pi)",
+          rateBtn: "App bewerten ★",
+          pill: "Pi Ecosystem — Mainnet & Testnet",
+          saved: "Gespeichert",
+          featured: "Ökosystem-Apps",
+          total: "Orte gesamt",
+          search: "Nach App, Shop, Service-ID oder Stadt suchen...",
+          rateLbl: "1 π in USD ($):",
+          trust: "Vertrauen",
+          visit: "Letzter Besuch",
+          confirm: "Besuch bestätigen",
+          save: "Merken",
+          savedOk: "Gemerkt ✓",
+          download: "⬇ Im Pi Browser öffnen",
+          gps: "📍 GPS",
+          serviceNo: "Service-ID",
+          chipAll: "Alle",
+          chipEco: "Pi-Ökosystem-Apps",
+          chipFav: "Favoriten",
+          chipMarket: "Shops",
+          chipCafe: "Cafés & Essen",
+          chipTech: "Tech & Service",
+          chipTransport: "Transport",
+          chipHealth: "Gesundheit",
+          drawerMainTitle: "Hauptmenü",
+          drawerSettingsTitle: "⚙️ Einstellungen",
+          lblLang: "Sprache",
+          lblTheme: "App-Farbe",
+          lblShape: "Symbolform",
+          lblFont: "Schriftgröße",
+          fontSmall: "Klein",
+          fontMedium: "Mittel",
+          fontLarge: "Groß",
+          lblClickSound: "Klickton",
+          lblPaySound: "Zahlungston",
+          drawerAddTitle: "➕ Hinzufügen",
+          drawerAddAppBtn: "+ App hinzufügen (0.1 π)",
+          drawerAddPlaceBtn: "+ Shop hinzufügen (0.1 π)",
+          privacy: "Datenschutz",
+          terms: "Nutzungsbedingungen"
+        },
+        tr: {
+          title: "Pi Places",
+          desc: "Haritada Pi kabul eden mağaza, mekan ve Pi Ekosistem uygulamaları rehberi",
+          login: "Pi ile Giriş",
+          support: "Uygulamayı Destekle (0.01 Pi)",
+          rateBtn: "Uygulamayı Puanla ★",
+          pill: "Pi Ecosystem — Mainnet & Testnet",
+          saved: "Kaydedilen",
+          featured: "Ekosistem Uygulamaları",
+          total: "Toplam Mekan",
+          search: "Uygulama, mağaza, servis no veya şehir ara...",
+          rateLbl: "1 π USD ($):",
+          trust: "Güven",
+          visit: "Son Ziyaret",
+          confirm: "Ziyareti Onayla",
+          save: "Kaydet",
+          savedOk: "Kaydedildi ✓",
+          download: "⬇ Pi Browser'da Aç",
+          gps: "📍 GPS",
+          serviceNo: "Servis No",
+          chipAll: "Tümü",
+          chipEco: "Pi Ekosistem Uygulamaları",
+          chipFav: "Favoriler",
+          chipMarket: "Mağazalar",
+          chipCafe: "Kafe ve Restoran",
+          chipTech: "Teknoloji ve Hizmet",
+          chipTransport: "Ulaşım",
+          chipHealth: "Sağlık",
+          drawerMainTitle: "Ana Menü",
+          drawerSettingsTitle: "⚙️ Ayarlar",
+          lblLang: "Dil",
+          lblTheme: "Uygulama Rengi",
+          lblShape: "Simge Şekli",
+          lblFont: "Yazı Boyutu",
+          fontSmall: "Küçük",
+          fontMedium: "Orta",
+          fontLarge: "Büyük",
+          lblClickSound: "Tıklama Sesi",
+          lblPaySound: "Ödeme Sesi",
+          drawerAddTitle: "➕ Ekle",
+          drawerAddAppBtn: "+ Uygulama Ekle (0.1 π)",
+          drawerAddPlaceBtn: "+ Mağaza Ekle (0.1 π)",
+          privacy: "Gizlilik Politikası",
+          terms: "Kullanım Koşulları"
+        },
+        ru: {
+          title: "Pi Places",
+          desc: "Каталог магазинов, мест и приложений экосистемы Pi на карте",
+          login: "Войти через Pi",
+          support: "Поддержать (0.01 Pi)",
+          rateBtn: "Оценить ★",
+          pill: "Pi Ecosystem — Mainnet & Testnet",
+          saved: "Сохранено",
+          featured: "Приложения Pi",
+          total: "Всего мест",
+          search: "Поиск приложения, магазина, ID или города...",
+          rateLbl: "1 π в USD ($):",
+          trust: "Доверие",
+          visit: "Последний визит",
+          confirm: "Подтвердить визит",
+          save: "Сохранить",
+          savedOk: "Сохранено ✓",
+          download: "⬇ Открыть в Pi Browser",
+          gps: "📍 GPS",
+          serviceNo: "ID сервиса",
+          chipAll: "Все",
+          chipEco: "Приложения экосистемы Pi",
+          chipFav: "Избранное",
+          chipMarket: "Магазины",
+          chipCafe: "Кафе и еда",
+          chipTech: "Сервис и техника",
+          chipTransport: "Транспорт",
+          chipHealth: "Здоровье",
+          drawerMainTitle: "Главное меню",
+          drawerSettingsTitle: "⚙️ Настройки",
+          lblLang: "Язык",
+          lblTheme: "Цвет приложения",
+          lblShape: "Форма кнопок",
+          lblFont: "Размер шрифта",
+          fontSmall: "Мелкий",
+          fontMedium: "Средний",
+          fontLarge: "Крупный",
+          lblClickSound: "Звук нажатия",
+          lblPaySound: "Звук оплаты",
+          drawerAddTitle: "➕ Добавить",
+          drawerAddAppBtn: "+ Добавить приложение (0.1 π)",
+          drawerAddPlaceBtn: "+ Добавить магазин (0.1 π)",
+          privacy: "Конфиденциальность",
+          terms: "Условия использования"
+        },
+        ja: {
+          title: "Pi Places",
+          desc: "地図上でPi決済対応店舗とPiエコシステムアプリを探せるガイド",
+          login: "Piでログイン",
+          support: "アプリを支援 (0.01 Pi)",
+          rateBtn: "アプリを評価 ★",
+          pill: "Pi Ecosystem — Mainnet & Testnet",
+          saved: "保存済み",
+          featured: "エコシステムアプリ",
+          total: "掲載数",
+          search: "アプリ、店舗、サービス番号、都市を検索...",
+          rateLbl: "1 π USD ($):",
+          trust: "信頼度",
+          visit: "最終訪問",
+          confirm: "訪問を確認",
+          save: "保存",
+          savedOk: "保存済み ✓",
+          download: "⬇ Pi Browserで開く",
+          gps: "📍 GPS",
+          serviceNo: "サービス番号",
+          chipAll: "すべて",
+          chipEco: "Piエコシステムアプリ",
+          chipFav: "お気に入り",
+          chipMarket: "ショップ",
+          chipCafe: "カフェ・飲食",
+          chipTech: "サービス・技術",
+          chipTransport: "交通・旅行",
+          chipHealth: "健康・コミュニティ",
+          drawerMainTitle: "メインメニュー",
+          drawerSettingsTitle: "⚙️ 設定",
+          lblLang: "言語",
+          lblTheme: "テーマカラー",
+          lblShape: "アイコン形状",
+          lblFont: "文字サイズ",
+          fontSmall: "小",
+          fontMedium: "中",
+          fontLarge: "大",
+          lblClickSound: "クリック音",
+          lblPaySound: "決済完了音",
+          drawerAddTitle: "➕ 追加",
+          drawerAddAppBtn: "+ アプリを追加 (0.1 π)",
+          drawerAddPlaceBtn: "+ 店舗を追加 (0.1 π)",
+          privacy: "プライバシーポリシー",
+          terms: "利用規約"
+        },
+        ko: {
+          title: "Pi Places",
+          desc: "지도에서 Pi 결제 매장 및 Pi 생태계 앱을 찾는 디렉토리",
+          login: "Pi로 로그인",
+          support: "앱 후원 (0.01 Pi)",
+          rateBtn: "앱 평가 ★",
+          pill: "Pi Ecosystem — Mainnet & Testnet",
+          saved: "저장됨",
+          featured: "생태계 앱",
+          total: "전체 장소",
+          search: "앱, 매장, 서비스 번호 또는 도시 검색...",
+          rateLbl: "1 π USD ($):",
+          trust: "신뢰도",
+          visit: "최근 방문",
+          confirm: "방문 확인",
+          save: "저장",
+          savedOk: "저장됨 ✓",
+          download: "⬇ Pi Browser에서 열기",
+          gps: "📍 GPS",
+          serviceNo: "서비스 번호",
+          chipAll: "전체",
+          chipEco: "Pi 생태계 앱",
+          chipFav: "즐겨찾기",
+          chipMarket: "쇼핑 및 매장",
+          chipCafe: "카페 및 음식",
+          chipTech: "서비스 및 기술",
+          chipTransport: "교통 및 여행",
+          chipHealth: "건강 및 커뮤니티",
+          drawerMainTitle: "메인 메뉴",
+          drawerSettingsTitle: "⚙️ 설정",
+          lblLang: "언어",
+          lblTheme: "앱 색상",
+          lblShape: "아이콘 모양",
+          lblFont: "글꼴 크기",
+          fontSmall: "작게",
+          fontMedium: "보통",
+          fontLarge: "크게",
+          lblClickSound: "버튼 클릭음",
+          lblPaySound: "결제 완료음",
+          drawerAddTitle: "➕ 추가",
+          drawerAddAppBtn: "+ 앱 추가 (0.1 π)",
+          drawerAddPlaceBtn: "+ 매장 추가 (0.1 π)",
+          privacy: "개인정보 처리방침",
+          terms: "이용약관"
         }
       };
 
+      // تطبيقات حقيقية من إيكوسيستم Pi (Mainnet & Testnet) + متاجر محلية بإحداثيات GPS
       const defaultPlaces = [
+        {
+          id: "eco1",
+          name: "Map of Pi (خريطة تجار Pi)",
+          serviceCode: "ECO-MAIN-001",
+          network: "Mainnet / Testnet",
+          isEcosystem: true,
+          city: "Global / إيكوسيستم Pi",
+          cat: "market",
+          lat: 31.3543,
+          lng: 27.2373,
+          lastVisit: "2026-12-08",
+          trustVotes: 42,
+          trustSum: 4032,
+          appUrl: "https://mapofpi.pi",
+          products: [
+            { name: "دليل المتاجر العالمية الداعمة لـ Pi", pi: 1.0 }
+          ]
+        },
+        {
+          id: "eco2",
+          name: "Pi Chain Mall (سوق باي الإلكتروني)",
+          serviceCode: "ECO-MAIN-002",
+          network: "Mainnet / Testnet",
+          isEcosystem: true,
+          city: "Global / إيكوسيستم Pi",
+          cat: "market",
+          lat: 31.2001,
+          lng: 29.9187,
+          lastVisit: "2026-12-08",
+          trustVotes: 50,
+          trustSum: 4750,
+          appUrl: "https://pichainmall.pi",
+          products: [
+            { name: "تسوق إلكتروني بعملة Pi", pi: 5.0 }
+          ]
+        },
+        {
+          id: "eco3",
+          name: "Fireside Forum (منتدى فايرسايد)",
+          serviceCode: "ECO-MAIN-003",
+          network: "Mainnet",
+          isEcosystem: true,
+          city: "Global / إيكوسيستم Pi",
+          cat: "health",
+          lat: 30.0444,
+          lng: 31.2357,
+          lastVisit: "2026-12-07",
+          trustVotes: 38,
+          trustSum: 3648,
+          appUrl: "https://fireside.pi",
+          products: [
+            { name: "باقة رموز النشر والتفاعل", pi: 1.0 }
+          ]
+        },
+        {
+          id: "eco4",
+          name: "WorkforcePool (منصة العمل الحر)",
+          serviceCode: "ECO-MAIN-004",
+          network: "Mainnet / Testnet",
+          isEcosystem: true,
+          city: "Global / إيكوسيستم Pi",
+          cat: "tech",
+          lat: 31.3485,
+          lng: 27.2290,
+          lastVisit: "2026-12-07",
+          trustVotes: 30,
+          trustSum: 2820,
+          appUrl: "https://workforcepool.pi",
+          products: [
+            { name: "خدمة تصميم وبرمجة مقابل Pi", pi: 10.0 }
+          ]
+        },
+        {
+          id: "eco5",
+          name: "Brainstorm Pi (تطبيقات الهاكثون)",
+          serviceCode: "ECO-TEST-005",
+          network: "Mainnet / Testnet",
+          isEcosystem: true,
+          city: "Global / إيكوسيستم Pi",
+          cat: "tech",
+          lat: 31.3610,
+          lng: 27.2420,
+          lastVisit: "2026-12-08",
+          trustVotes: 45,
+          trustSum: 4320,
+          appUrl: "https://brainstorm.pi",
+          products: [
+            { name: "استكشاف مشاريع وتطبيقات Pi", pi: 0.5 }
+          ]
+        },
         {
           id: "p1",
           name: "ركن القهوة والضيافة",
-          serviceCode: "SRV-101",
+          serviceCode: "LOC-101",
+          network: "Mainnet",
+          isEcosystem: false,
           city: "مرسى مطروح",
           cat: "cafe",
-          featured: true,
-          lat: 31.3543,
-          lng: 27.2373,
+          lat: 31.3525,
+          lng: 27.2350,
           lastVisit: "2026-12-06",
           trustVotes: 20,
           trustSum: 1860,
-          appUrl: "https://example.com/coffee-pi-app",
+          appUrl: "https://mapofpi.pi",
           products: [
             { name: "قهوة عربية + ضيافة", pi: 1.5 },
             { name: "وجبة إفطار شرقي", pi: 3.0 }
@@ -933,88 +1373,37 @@
         {
           id: "p2",
           name: "سوبر ماركت النور",
-          serviceCode: "SRV-102",
+          serviceCode: "LOC-102",
+          network: "Mainnet",
+          isEcosystem: false,
           city: "مرسى مطروح",
           cat: "market",
-          featured: true,
-          lat: 31.3485,
-          lng: 27.2290,
+          lat: 31.3460,
+          lng: 27.2260,
           lastVisit: "2026-12-07",
           trustVotes: 25,
           trustSum: 2375,
-          appUrl: "https://example.com/alnoor-pi-app",
+          appUrl: "https://pichainmall.pi",
           products: [
-            { name: "سلة مواد غذائية أساسية", pi: 5.0 },
-            { name: "عبوة مياه ومنظفات", pi: 2.2 }
+            { name: "سلة مواد غذائية أساسية", pi: 5.0 }
           ]
         },
         {
           id: "p3",
-          name: "مركز الصيانة والاتصالات",
-          serviceCode: "SRV-103",
+          name: "تطبيق السواحل للنقل والرحلات",
+          serviceCode: "LOC-103",
+          network: "Testnet",
+          isEcosystem: false,
           city: "الإسكندرية",
-          cat: "tech",
-          featured: true,
-          lat: 31.2001,
-          lng: 29.9187,
-          lastVisit: "2026-12-04",
-          trustVotes: 16,
-          trustSum: 1456,
-          appUrl: "https://example.com/techcare-pi-app",
-          products: [
-            { name: "فحص وصيانة سريعة", pi: 4.0 },
-            { name: "إكسسوارات شحن أصلية", pi: 2.8 }
-          ]
-        },
-        {
-          id: "p4",
-          name: "تطبيق السواحل للرحلات والنقل",
-          serviceCode: "APP-201",
-          city: "مرسى مطروح",
           cat: "transport",
-          featured: false,
-          lat: 31.3610,
-          lng: 27.2420,
+          lat: 31.2150,
+          lng: 29.9550,
           lastVisit: "2026-12-05",
           trustVotes: 14,
           trustSum: 1288,
-          appUrl: "https://example.com/sawahil-transport-app",
+          appUrl: "https://brainstorm.pi",
           products: [
             { name: "حجز رحلة داخلية", pi: 6.0 }
-          ]
-        },
-        {
-          id: "p5",
-          name: "تطبيق أزياء البحر المتوسط",
-          serviceCode: "APP-202",
-          city: "الإسكندرية",
-          cat: "fashion",
-          featured: false,
-          lat: 31.2150,
-          lng: 29.9550,
-          lastVisit: "2026-12-02",
-          trustVotes: 12,
-          trustSum: 1116,
-          appUrl: "https://example.com/med-fashion-app",
-          products: [
-            { name: "قميص قطني صيفي", pi: 7.5 }
-          ]
-        },
-        {
-          id: "p6",
-          name: "تطبيق عيادات وصحة باي",
-          serviceCode: "APP-203",
-          city: "القاهرة",
-          cat: "health",
-          featured: false,
-          lat: 30.0444,
-          lng: 31.2357,
-          lastVisit: "2026-12-07",
-          trustVotes: 19,
-          trustSum: 1805,
-          appUrl: "https://example.com/pi-health-app",
-          products: [
-            { name: "استشارة طبية عن بُعد", pi: 8.0 }
           ]
         }
       ];
@@ -1102,7 +1491,10 @@
 
         const shapeMap = { rounded: "12px", pill: "999px", sharp: "4px" };
         document.documentElement.style.setProperty("--icon-radius", shapeMap[state.iconShape] || "12px");
-        document.documentElement.style.setProperty("--font-scale", String(state.fontScale || 1));
+
+        const scale = parseFloat(state.fontScale) || 1;
+        document.documentElement.style.setProperty("--font-scale", String(scale));
+        document.documentElement.style.fontSize = (16 * scale) + "px";
 
         document.getElementById("themeColorSelect").value = state.theme || "purple-blue";
         document.getElementById("iconShapeSelect").value = state.iconShape || "rounded";
@@ -1110,7 +1502,7 @@
         document.getElementById("paySoundToggle").checked = Boolean(state.paySound);
 
         document.querySelectorAll("#fontChoices .font-btn").forEach((b) => {
-          b.classList.toggle("active", parseFloat(b.dataset.scale) === parseFloat(state.fontScale || 1));
+          b.classList.toggle("active", Math.abs(parseFloat(b.dataset.scale) - scale) < 0.02);
         });
       }
 
@@ -1129,12 +1521,11 @@
         const t = i18n[lang] || i18n.en;
         document.documentElement.lang = lang;
         document.documentElement.dir = RTL_LANGS.has(lang) ? "rtl" : "ltr";
-        document.getElementById("langSelect").value = lang;
+
         document.getElementById("drawerLangSelect").value = lang;
         document.getElementById("heroTitle").textContent = t.title;
         document.getElementById("heroDesc").textContent = t.desc;
         document.getElementById("loginPiBtn").textContent = state.piUser ? `@${state.piUser}` : t.login;
-        document.getElementById("openAddBtn").textContent = t.add;
         document.getElementById("supportBtn").textContent = t.support;
         document.getElementById("openRateBtn").textContent = t.rateBtn;
         document.getElementById("subPill").textContent = t.pill;
@@ -1146,13 +1537,41 @@
         document.getElementById("piUsdRate").value = state.piUsdRate;
         document.getElementById("piConnectionStatus").textContent = state.piUser
           ? `Pi: @${state.piUser}`
-          : "Pi: جاهز";
+          : "Pi: Ready";
+
+        // ترجمة أزرار الفئات
+        document.getElementById("chipAll").textContent = t.chipAll;
+        document.getElementById("chipEco").textContent = t.chipEco;
+        document.getElementById("chipFav").textContent = t.chipFav;
+        document.getElementById("chipMarket").textContent = t.chipMarket;
+        document.getElementById("chipCafe").textContent = t.chipCafe;
+        document.getElementById("chipTech").textContent = t.chipTech;
+        document.getElementById("chipTransport").textContent = t.chipTransport;
+        document.getElementById("chipHealth").textContent = t.chipHealth;
+
+        // ترجمة القائمة الجانبية والفوتر
+        document.getElementById("drawerMainTitle").textContent = t.drawerMainTitle;
+        document.getElementById("drawerSettingsTitle").textContent = t.drawerSettingsTitle;
+        document.getElementById("lblLang").textContent = t.lblLang;
+        document.getElementById("lblTheme").textContent = t.lblTheme;
+        document.getElementById("lblShape").textContent = t.lblShape;
+        document.getElementById("lblFont").textContent = t.lblFont;
+        document.getElementById("fontSmall").textContent = t.fontSmall;
+        document.getElementById("fontMedium").textContent = t.fontMedium;
+        document.getElementById("fontLarge").textContent = t.fontLarge;
+        document.getElementById("lblClickSound").textContent = t.lblClickSound;
+        document.getElementById("lblPaySound").textContent = t.lblPaySound;
+        document.getElementById("drawerAddTitle").textContent = t.drawerAddTitle;
+        document.getElementById("drawerAddAppBtn").textContent = t.drawerAddAppBtn;
+        document.getElementById("drawerAddPlaceBtn").textContent = t.drawerAddPlaceBtn;
+        document.getElementById("openPrivacyBtn").textContent = t.privacy;
+        document.getElementById("openTermsBtn").textContent = t.terms;
       }
 
       function initMapSafe() {
         try {
           if (typeof L === "undefined" || !document.getElementById("map")) return;
-          map = L.map("map").setView([31.32, 27.6], 7);
+          map = L.map("map").setView([31.32, 27.6], 6);
           L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
             attribution: "&copy; OpenStreetMap"
           }).addTo(map);
@@ -1168,7 +1587,7 @@
           list.forEach((p) => {
             L.marker([p.lat, p.lng])
               .bindPopup(
-                `<strong>${p.name}</strong><br/>${p.city} (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)})<br/>${getTrust(p)}%`
+                `<strong>${p.name}</strong><br/>${p.city} (${Number(p.lat).toFixed(4)}, ${Number(p.lng).toFixed(4)})<br/>${getTrust(p)}%`
               )
               .addTo(markersLayer);
           });
@@ -1183,7 +1602,7 @@
         const filtered = state.places.filter((p) => {
           const matchCat =
             activeCat === "all" ||
-            (activeCat === "apps" && Boolean(p.appUrl)) ||
+            (activeCat === "ecosystem" && Boolean(p.isEcosystem)) ||
             (activeCat === "fav" && state.savedIds.includes(p.id)) ||
             p.cat === activeCat;
           const matchText =
@@ -1196,14 +1615,14 @@
         });
 
         document.getElementById("statSaved").textContent = state.savedIds.length;
-        document.getElementById("statFeatured").textContent = state.places.filter((x) => x.featured).length;
+        document.getElementById("statFeatured").textContent = state.places.filter((x) => x.isEcosystem).length;
         document.getElementById("statTotal").textContent = state.places.length;
 
         renderMarkers(filtered);
 
         const grid = document.getElementById("placesGrid");
         if (!filtered.length) {
-          grid.innerHTML = `<div style="padding:14px;color:var(--muted);">لا توجد نتائج مطابقة للبحث أو الفئة المختارة.</div>`;
+          grid.innerHTML = `<div style="padding:14px;color:var(--muted);">No matching places found.</div>`;
           return;
         }
 
@@ -1233,6 +1652,7 @@
                       ${p.city} • GPS: ${Number(p.lat).toFixed(4)}, ${Number(p.lng).toFixed(4)}
                     </div>
                     ${p.serviceCode ? `<div class="service-badge">${t.serviceNo}: ${p.serviceCode}</div>` : ""}
+                    ${p.network ? `<div class="eco-badge">${p.network}</div>` : ""}
                   </div>
                   <span class="cat-tag">${p.cat}</span>
                 </div>
@@ -1256,7 +1676,7 @@
 
       function renderRatings() {
         const avg = state.ratingCount ? (state.ratingSum / state.ratingCount).toFixed(1) : "4.9";
-        document.getElementById("appRatingSummary").innerHTML = `تقييم التطبيق: <strong>${avg}</strong> / 5`;
+        document.getElementById("appRatingSummary").innerHTML = `★ <strong>${avg}</strong> / 5`;
         document.getElementById("modalAvgRating").textContent = avg;
         document.getElementById("modalRatingCount").textContent = state.ratingCount;
         document.getElementById("reviewsBox").innerHTML = state.reviews
@@ -1316,7 +1736,7 @@
           } catch (_) {}
         }
         soundPayment();
-        showToast(`تم تأكيد العملية (${amount} π)`);
+        showToast(`Confirmed (${amount} π)`);
       }
 
       document.getElementById("menuBtn").addEventListener("click", openDrawer);
@@ -1375,28 +1795,6 @@
         if (state.paySound) soundPayment();
       });
 
-      document.getElementById("globeBtn").addEventListener("click", function (e) {
-        e.stopPropagation();
-        soundClick();
-        document.getElementById("langPopover").classList.toggle("open");
-      });
-
-      document.addEventListener("click", function (e) {
-        const pop = document.getElementById("langPopover");
-        const btn = document.getElementById("globeBtn");
-        if (pop && pop.classList.contains("open") && !pop.contains(e.target) && e.target !== btn) {
-          pop.classList.remove("open");
-        }
-      });
-
-      document.getElementById("langSelect").addEventListener("change", function (e) {
-        soundClick();
-        state.lang = e.target.value;
-        document.getElementById("langPopover").classList.remove("open");
-        saveState();
-        renderAll();
-      });
-
       document.getElementById("piUsdRate").addEventListener("input", function (e) {
         state.piUsdRate = parseFloat(e.target.value) || 1.0;
         saveState();
@@ -1436,7 +1834,6 @@
           place.trustSum = (place.trustSum || 0) + 96;
           saveState();
           renderAll();
-          showToast("تم تأكيد الزيارة وتحديث المصداقية");
         } else if (btn.classList.contains("act-save")) {
           soundClick();
           const idx = state.savedIds.indexOf(id);
@@ -1447,35 +1844,33 @@
         }
       });
 
-      document.getElementById("openAddBtn").addEventListener("click", function () {
-        openModal("addModal");
-      });
-
       document.getElementById("openRateBtn").addEventListener("click", function () {
         openModal("rateModal");
       });
 
       document.getElementById("supportBtn").addEventListener("click", async function () {
-        await triggerPiAction(0.01, "دعم تطبيق Pi Places");
+        await triggerPiAction(0.01, "Support Pi Places");
       });
 
       document.getElementById("addAppForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         const name = document.getElementById("aName").value.trim();
         const serviceCode = document.getElementById("aServiceCode").value.trim();
-        await triggerPiAction(0.1, `إضافة تطبيق (${serviceCode}): ${name}`);
+        const network = document.getElementById("aNetwork").value;
+        await triggerPiAction(0.1, `Add App (${serviceCode}): ${name}`);
         state.places.unshift({
           id: "app_" + Date.now(),
           name,
           serviceCode,
+          network,
+          isEcosystem: true,
           city: document.getElementById("aCity").value.trim(),
-          cat: "games",
-          featured: true,
+          cat: "tech",
           lat: parseFloat(document.getElementById("aLat").value) || 31.3543,
           lng: parseFloat(document.getElementById("aLng").value) || 27.2373,
           lastVisit: new Date().toISOString().slice(0, 10),
           trustVotes: 1,
-          trustSum: 94,
+          trustSum: 95,
           appUrl: document.getElementById("aUrl").value.trim(),
           products: [
             {
@@ -1488,21 +1883,21 @@
         e.target.reset();
         closeModal("addAppModal");
         renderAll();
-        showToast("تمت إضافة التطبيق ورقم الخدمة بنجاح");
       });
 
       document.getElementById("addPlaceForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         const name = document.getElementById("pName").value.trim();
         const serviceCode = document.getElementById("pServiceCode").value.trim();
-        await triggerPiAction(0.1, `إضافة متجر وتطبيق: ${name}`);
+        await triggerPiAction(0.1, `Add Store: ${name}`);
         state.places.unshift({
           id: "p_" + Date.now(),
           name,
           serviceCode,
+          network: "Mainnet",
+          isEcosystem: false,
           city: document.getElementById("pCity").value.trim(),
           cat: document.getElementById("pCat").value,
-          featured: false,
           lat: parseFloat(document.getElementById("pLat").value) || 31.3543,
           lng: parseFloat(document.getElementById("pLng").value) || 27.2373,
           lastVisit: new Date().toISOString().slice(0, 10),
@@ -1520,7 +1915,6 @@
         e.target.reset();
         closeModal("addModal");
         renderAll();
-        showToast("تمت إضافة المتجر والتطبيق بنجاح");
       });
 
       document.getElementById("modalStars").addEventListener("click", function (e) {
@@ -1543,7 +1937,6 @@
         saveState();
         renderRatings();
         closeModal("rateModal");
-        showToast("شكراً لتقييمك التطبيق");
       });
 
       document.getElementById("openPrivacyBtn").addEventListener("click", function () {
@@ -1583,7 +1976,6 @@
         }
         saveState();
         applyLang();
-        showToast(`تم الربط: @${state.piUser}`);
       });
 
       renderAll();
