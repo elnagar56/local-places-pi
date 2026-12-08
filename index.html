@@ -191,7 +191,7 @@
 
   <script>
     (function () {
-      const KEY = 'pi_places_fast_v2';
+      const KEY = 'pi_places_fast_v3';
       const CATS = ['الكل', 'مطاعم وكافيهات', 'سوبر ماركت وبقالة', 'إلكترونيات وخدمات', 'أخرى'];
       const SEED = [
         { id: '1', name: 'ركن القهوة والضيافة', cat: 'مطاعم وكافيهات', city: 'مرسى مطروح', desc: 'مشروبات ووجبات خفيفة مع دعم الدفع بـ Pi' },
@@ -202,6 +202,7 @@
       let places = loadData();
       let activeCat = 'الكل';
       let query = '';
+      let sdkLoading = null;
 
       function loadData() {
         try {
@@ -279,6 +280,42 @@
         document.getElementById('addModal').classList.toggle('open', !!show);
       }
 
+      function ensurePiSdk() {
+        if (window.Pi && typeof window.Pi.authenticate === 'function') {
+          try { window.Pi.init({ version: '2.0', sandbox: false }); } catch (e) {}
+          return Promise.resolve(true);
+        }
+        if (sdkLoading) return sdkLoading;
+
+        sdkLoading = new Promise((resolve) => {
+          const existing = document.querySelector('script[data-pi-sdk="1"]');
+          if (existing) {
+            existing.addEventListener('load', () => resolve(!!window.Pi), { once: true });
+            existing.addEventListener('error', () => resolve(false), { once: true });
+            return;
+          }
+          const s = document.createElement('script');
+          s.src = 'https://sdk.minepi.com/pi-sdk.js';
+          s.async = true;
+          s.dataset.piSdk = '1';
+          s.onload = () => {
+            try {
+              if (window.Pi) {
+                window.Pi.init({ version: '2.0', sandbox: false });
+                document.getElementById('piState').textContent = 'حالة Pi: SDK جاهز';
+                resolve(true);
+                return;
+              }
+            } catch (e) {}
+            resolve(false);
+          };
+          s.onerror = () => resolve(false);
+          document.body.appendChild(s);
+        });
+
+        return sdkLoading;
+      }
+
       document.getElementById('searchBox').addEventListener('input', (e) => {
         query = e.target.value;
         renderList();
@@ -305,6 +342,7 @@
       });
 
       document.getElementById('piBtn').addEventListener('click', async () => {
+        await ensurePiSdk();
         if (!window.Pi || typeof window.Pi.authenticate !== 'function') {
           toast('افتح داخل Pi Browser لتسجيل الدخول');
           return;
@@ -323,19 +361,6 @@
 
       renderCats();
       renderList();
-
-      const s = document.createElement('script');
-      s.src = 'https://sdk.minepi.com/pi-sdk.js';
-      s.async = true;
-      s.onload = () => {
-        try {
-          if (window.Pi) {
-            window.Pi.init({ version: '2.0', sandbox: false });
-            document.getElementById('piState').textContent = 'حالة Pi: SDK جاهز';
-          }
-        } catch (e) {}
-      };
-      document.body.appendChild(s);
     })();
   </script>
 </body>
