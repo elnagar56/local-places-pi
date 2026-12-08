@@ -13,13 +13,15 @@
       --page-bg: #f3f4f8;
       --card-bg: #ffffff;
       --soft-bg: #f8fafc;
-      --purple: #6d28d9;
-      --purple-dark: #5b21b6;
+      --accent: #6d28d9;
+      --accent-dark: #5b21b6;
       --gold: #f59e0b;
       --green: #16a34a;
       --text: #111827;
       --muted: #6b7280;
       --border: #e5e7eb;
+      --font-scale: 1;
+      --icon-radius: 12px;
     }
     * { box-sizing: border-box; }
     body {
@@ -28,30 +30,31 @@
       background: var(--page-bg);
       color: var(--text);
       line-height: 1.55;
+      font-size: calc(16px * var(--font-scale));
     }
     .hero {
       background: linear-gradient(135deg, var(--hero-start), var(--hero-mid) 52%, var(--hero-end));
       color: #ffffff;
-      padding: 22px 16px 68px;
+      padding: 18px 16px 68px;
       position: relative;
     }
     .hero-inner {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
       text-align: center;
     }
     .hero-top {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
       gap: 8px;
       margin-bottom: 8px;
       position: relative;
     }
-    .globe-btn {
+    .top-icon-btn {
       width: 42px;
       height: 42px;
-      border-radius: 999px;
+      border-radius: var(--icon-radius);
       border: 1px solid rgba(255, 255, 255, 0.35);
       background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
@@ -72,7 +75,7 @@
       border-radius: 12px;
       padding: 10px;
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
-      z-index: 30;
+      z-index: 35;
       min-width: 220px;
       text-align: start;
     }
@@ -94,13 +97,13 @@
     }
     .hero h1 {
       margin: 0 0 8px;
-      font-size: 2.1rem;
+      font-size: 2.05rem;
       font-weight: 800;
     }
     .hero-desc {
-      max-width: 660px;
+      max-width: 680px;
       margin: 0 auto 18px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: rgba(255, 255, 255, 0.92);
     }
     .action-row {
@@ -113,9 +116,9 @@
     button, input, select, textarea { font-family: inherit; }
     .btn {
       border: none;
-      border-radius: 10px;
+      border-radius: var(--icon-radius);
       padding: 10px 18px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.18s ease;
@@ -138,7 +141,7 @@
       color: rgba(255, 255, 255, 0.95);
     }
     .main-wrap {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: -42px auto 0;
       padding: 0 14px 28px;
       position: relative;
@@ -174,7 +177,7 @@
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--soft-bg);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin-bottom: 12px;
     }
     .cat-chips {
@@ -189,14 +192,14 @@
       color: #374151;
       border-radius: 999px;
       padding: 7px 14px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
     .chip.active {
-      background: var(--purple);
+      background: var(--accent);
       color: #ffffff;
-      border-color: var(--purple);
+      border-color: var(--accent);
     }
     .utility-bar {
       display: flex;
@@ -205,7 +208,7 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 12px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
     .rate-control { display: inline-flex; align-items: center; gap: 6px; }
@@ -215,7 +218,7 @@
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--soft-bg);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
     #map {
       height: 320px;
@@ -245,18 +248,28 @@
       align-items: flex-start;
       gap: 8px;
     }
-    .place-name { margin: 0; font-size: 1.05rem; font-weight: 800; }
+    .place-name { margin: 0; font-size: 1.02rem; font-weight: 800; }
+    .service-badge {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.74rem;
+      color: var(--accent-dark);
+      background: #f3e8ff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
     .cat-tag {
       background: #ede9fe;
-      color: var(--purple-dark);
+      color: var(--accent-dark);
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       white-space: nowrap;
     }
     .meta-line {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
@@ -287,10 +300,10 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
-    .pi-amt { font-weight: 800; color: var(--purple-dark); }
-    .usd-amt { font-size: 0.76rem; color: var(--muted); }
+    .pi-amt { font-weight: 800; color: var(--accent-dark); }
+    .usd-amt { font-size: 0.75rem; color: var(--muted); }
     .place-actions {
       display: flex;
       flex-wrap: wrap;
@@ -302,9 +315,9 @@
       border: 1px solid var(--border);
       background: #ffffff;
       color: var(--text);
-      border-radius: 8px;
+      border-radius: var(--icon-radius);
       padding: 6px 10px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
@@ -314,12 +327,106 @@
       border-color: #86efac;
       color: #166534;
     }
+
+    /* القائمة الجانبية (3 شرط) */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 60;
+    }
+    .drawer-backdrop.open { display: block; }
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      inset-inline-start: 0;
+      width: 310px;
+      max-width: 88vw;
+      background: #ffffff;
+      color: var(--text);
+      z-index: 70;
+      padding: 18px 16px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      overflow-y: auto;
+    }
+    html[dir="ltr"] .side-drawer {
+      transform: translateX(-100%);
+    }
+    .side-drawer.open {
+      transform: translateX(0) !important;
+    }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .drawer-section {
+      border: 1px solid var(--border);
+      background: var(--soft-bg);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .drawer-section h4 {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      color: var(--accent-dark);
+    }
+    .drawer-btn {
+      width: 100%;
+      text-align: start;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+    .drawer-btn:last-child { margin-bottom: 0; }
+    .font-choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .font-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .font-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+    .toggle-row:last-child { margin-bottom: 0; }
+
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.55);
-      z-index: 50;
+      z-index: 80;
       align-items: center;
       justify-content: center;
       padding: 14px;
@@ -342,7 +449,7 @@
       align-items: center;
       margin-bottom: 12px;
     }
-    .modal-head h3 { margin: 0; font-size: 1.1rem; }
+    .modal-head h3 { margin: 0; font-size: 1.05rem; }
     .close-x {
       border: none;
       background: #f3f4f6;
@@ -357,13 +464,13 @@
       gap: 4px;
       margin-bottom: 10px;
     }
-    .field label { font-size: 0.82rem; color: var(--muted); }
+    .field label { font-size: 0.8rem; color: var(--muted); }
     .field input, .field select, .field textarea {
       padding: 9px 11px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--soft-bg);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     .stars-row { display: flex; gap: 6px; font-size: 1.4rem; margin-bottom: 8px; }
     .star-btn {
@@ -383,13 +490,13 @@
       color: #ffffff;
       padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.84rem;
-      z-index: 80;
+      font-size: 0.82rem;
+      z-index: 95;
       display: none;
     }
     .toast-msg.show { display: block; }
     footer.tiny-footer {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 8px auto 24px;
       padding: 0 16px;
       text-align: center;
@@ -411,36 +518,24 @@
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-top">
-        <button type="button" class="globe-btn" id="globeBtn" title="اللغات / Languages">🌐</button>
-        <div class="lang-popover" id="langPopover">
-          <label for="langSelect">اختر اللغة / Language</label>
-          <select id="langSelect">
-            <option value="ar">العربية (AR)</option>
-            <option value="zh">中文 — الصينية (ZH)</option>
-            <option value="en">English (EN)</option>
-            <option value="fr">Français (FR)</option>
-            <option value="es">Español (ES)</option>
-            <option value="de">Deutsch (DE)</option>
-            <option value="tr">Türkçe (TR)</option>
-            <option value="ru">Русский (RU)</option>
-            <option value="ja">日本語 (JA)</option>
-            <option value="ko">한국어 (KO)</option>
-            <option value="hi">हिन्दी (HI)</option>
-            <option value="pt">Português (PT)</option>
-            <option value="it">Italiano (IT)</option>
-            <option value="id">Bahasa Indonesia (ID)</option>
-            <option value="ms">Bahasa Melayu (MS)</option>
-            <option value="fa">فارسی (FA)</option>
-            <option value="ur">اردو (UR)</option>
-            <option value="bn">বাংলা (BN)</option>
-            <option value="vi">Tiếng Việt (VI)</option>
-            <option value="th">ไทย (TH)</option>
-            <option value="nl">Nederlands (NL)</option>
-            <option value="pl">Polski (PL)</option>
-            <option value="uk">Українська (UK)</option>
-            <option value="sw">Kiswahili (SW)</option>
-            <option value="he">עברית (HE)</option>
-          </select>
+        <button type="button" class="top-icon-btn" id="menuBtn" title="القائمة">☰</button>
+        <div style="position:relative;">
+          <button type="button" class="top-icon-btn" id="globeBtn" title="اللغات / Languages">🌐</button>
+          <div class="lang-popover" id="langPopover">
+            <label for="langSelect">اختر اللغة / Language</label>
+            <select id="langSelect">
+              <option value="ar">العربية (AR)</option>
+              <option value="zh">中文 — الصينية (ZH)</option>
+              <option value="en">English (EN)</option>
+              <option value="fr">Français (FR)</option>
+              <option value="es">Español (ES)</option>
+              <option value="de">Deutsch (DE)</option>
+              <option value="tr">Türkçe (TR)</option>
+              <option value="ru">Русский (RU)</option>
+              <option value="ja">日本語 (JA)</option>
+              <option value="ko">한국어 (KO)</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -469,11 +564,11 @@
         <div class="stat-lbl" id="lblSaved">محفوظ</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num" id="statFeatured">2</div>
+        <div class="stat-num" id="statFeatured">3</div>
         <div class="stat-lbl" id="lblFeatured">مميز</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num" id="statTotal">3</div>
+        <div class="stat-num" id="statTotal">6</div>
         <div class="stat-lbl" id="lblTotal">إجمالي الأماكن</div>
       </div>
     </div>
@@ -483,7 +578,7 @@
         type="text"
         class="search-input"
         id="searchInput"
-        placeholder="ابحث باسم المكان أو المتجر أو التطبيق أو المدينة أو الخدمة..."
+        placeholder="ابحث باسم المكان أو المتجر أو التطبيق أو رقم الخدمة أو المدينة..."
       />
       <div class="cat-chips" id="catChips">
         <button type="button" class="chip active" data-cat="all">الكل</button>
@@ -522,18 +617,138 @@
     <button type="button" id="openTermsBtn">سياسة الاستخدام</button>
   </footer>
 
-  <div class="toast-msg" id="toastMsg"></div>
+  <!-- القائمة الجانبية (3 شرط) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer">
+    <div class="drawer-head">
+      <strong>القائمة الرئيسية</strong>
+      <button type="button" class="close-x" id="closeDrawerBtn">✕</button>
+    </div>
 
+    <div class="drawer-section">
+      <h4>⚙️ الإعدادات</h4>
+
+      <div class="field">
+        <label for="drawerLangSelect">اللغة</label>
+        <select id="drawerLangSelect">
+          <option value="ar">العربية (AR)</option>
+          <option value="zh">中文 — الصينية (ZH)</option>
+          <option value="en">English (EN)</option>
+          <option value="fr">Français (FR)</option>
+          <option value="es">Español (ES)</option>
+          <option value="de">Deutsch (DE)</option>
+          <option value="tr">Türkçe (TR)</option>
+          <option value="ru">Русский (RU)</option>
+          <option value="ja">日本語 (JA)</option>
+          <option value="ko">한국어 (KO)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="themeColorSelect">لون التطبيق</label>
+        <select id="themeColorSelect">
+          <option value="purple-blue">بنفسجي وأزرق (الافتراضي)</option>
+          <option value="emerald-teal">أخضر زمردي</option>
+          <option value="royal-indigo">أزرق ملكي</option>
+          <option value="amber-dark">ذهبي وعنابي</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="iconShapeSelect">شكل الأيقونات والأزرار</label>
+        <select id="iconShapeSelect">
+          <option value="rounded">حواف ناعمة (افتراضي)</option>
+          <option value="pill">دائري كامل</option>
+          <option value="sharp">حواف مستقيمة</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>ضبط الخط</label>
+        <div class="font-choices" id="fontChoices">
+          <button type="button" class="font-btn" data-scale="0.9">صغير</button>
+          <button type="button" class="font-btn active" data-scale="1">متوسط</button>
+          <button type="button" class="font-btn" data-scale="1.14">كبير</button>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <span>صوت الضغط على الأيقونات</span>
+        <input type="checkbox" id="clickSoundToggle" checked />
+      </div>
+      <div class="toggle-row">
+        <span>صوت إتمام الدفع</span>
+        <input type="checkbox" id="paySoundToggle" checked />
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h4>➕ الإضافات</h4>
+      <button type="button" class="drawer-btn" id="drawerAddAppBtn">+ إضافة تطبيق (مع رقم خدمة التطبيق)</button>
+      <button type="button" class="drawer-btn" id="drawerAddPlaceBtn">+ إضافة متجر أو مكان (0.1 π)</button>
+    </div>
+  </aside>
+
+  <!-- نافذة إضافة تطبيق (تشمل خانة رقم خدمة التطبيق) -->
+  <div class="modal-backdrop" id="addAppModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>إضافة تطبيق جديد (رسوم 0.1 π)</h3>
+        <button type="button" class="close-x" data-close="addAppModal">✕</button>
+      </div>
+      <form id="addAppForm">
+        <div class="field">
+          <label for="aName">اسم التطبيق</label>
+          <input id="aName" required placeholder="مثال: تطبيق الواحة للخدمات" />
+        </div>
+        <div class="field">
+          <label for="aServiceCode">رقم خدمة التطبيق</label>
+          <input id="aServiceCode" required placeholder="مثال: SRV-2026-101" />
+        </div>
+        <div class="field">
+          <label for="aCity">المدينة / موقع GPS</label>
+          <input id="aCity" required placeholder="مرسى مطروح" />
+        </div>
+        <div class="field">
+          <label for="aLat">خط العرض GPS (Latitude)</label>
+          <input id="aLat" type="number" step="any" value="31.3543" required />
+        </div>
+        <div class="field">
+          <label for="aLng">خط الطول GPS (Longitude)</label>
+          <input id="aLng" type="number" step="any" value="27.2373" required />
+        </div>
+        <div class="field">
+          <label for="aUrl">رابط التطبيق أو تحميله</label>
+          <input id="aUrl" type="url" required placeholder="https://example.com/app-download" />
+        </div>
+        <div class="field">
+          <label for="aProd">خدمة أو باقة داخل التطبيق</label>
+          <input id="aProd" required placeholder="اشتراك خدمة مميزة" />
+        </div>
+        <div class="field">
+          <label for="aPi">سعر الخدمة بعملة Pi (π)</label>
+          <input id="aPi" type="number" step="0.01" min="0.01" value="3.00" required />
+        </div>
+        <button type="submit" class="btn btn-add" style="width:100%;">دفع 0.1 π وإضافة التطبيق</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة متجر أو مكان -->
   <div class="modal-backdrop" id="addModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>إضافة متجر وتطبيقه (رسوم 0.1 π)</h3>
+        <h3>إضافة متجر أو مكان (رسوم 0.1 π)</h3>
         <button type="button" class="close-x" data-close="addModal">✕</button>
       </div>
       <form id="addPlaceForm">
         <div class="field">
-          <label for="pName">اسم المتجر أو التطبيق</label>
+          <label for="pName">اسم المتجر أو المكان</label>
           <input id="pName" required placeholder="مثال: متجر الواحة" />
+        </div>
+        <div class="field">
+          <label for="pServiceCode">رقم خدمة التطبيق / المتجر (اختياري)</label>
+          <input id="pServiceCode" placeholder="مثال: SRV-2026-205" />
         </div>
         <div class="field">
           <label for="pCity">المدينة / العنوان</label>
@@ -551,11 +766,11 @@
           </select>
         </div>
         <div class="field">
-          <label for="pLat">خط العرض (Latitude)</label>
+          <label for="pLat">خط العرض GPS (Latitude)</label>
           <input id="pLat" type="number" step="any" value="31.3543" required />
         </div>
         <div class="field">
-          <label for="pLng">خط الطول (Longitude)</label>
+          <label for="pLng">خط الطول GPS (Longitude)</label>
           <input id="pLng" type="number" step="any" value="27.2373" required />
         </div>
         <div class="field">
@@ -575,6 +790,7 @@
     </div>
   </div>
 
+  <!-- نافذة تقييم التطبيق -->
   <div class="modal-backdrop" id="rateModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -600,6 +816,7 @@
     </div>
   </div>
 
+  <!-- نافذة سياسة الخصوصية والاستخدام -->
   <div class="modal-backdrop" id="policyModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -610,11 +827,20 @@
     </div>
   </div>
 
+  <div class="toast-msg" id="toastMsg"></div>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = "pi_places_hackathon_style_v2";
+      const STORAGE_KEY = "pi_places_hackathon_style_v3";
       const RTL_LANGS = new Set(["ar", "fa", "ur", "he"]);
+
+      const THEMES = {
+        "purple-blue": { s: "#4c1d95", m: "#5b21b6", e: "#2563eb", a: "#6d28d9", ad: "#5b21b6" },
+        "emerald-teal": { s: "#065f46", m: "#047857", e: "#0d9488", a: "#059669", ad: "#047857" },
+        "royal-indigo": { s: "#1e3a8a", m: "#1d4ed8", e: "#4f46e5", a: "#2563eb", ad: "#1d4ed8" },
+        "amber-dark": { s: "#78350f", m: "#92400e", e: "#b45309", a: "#d97706", ad: "#b45309" }
+      };
 
       const i18n = {
         ar: {
@@ -628,14 +854,16 @@
           saved: "محفوظ",
           featured: "مميز",
           total: "إجمالي الأماكن",
-          search: "ابحث باسم المكان أو المتجر أو التطبيق أو المدينة أو الخدمة...",
+          search: "ابحث باسم المكان أو المتجر أو التطبيق أو رقم الخدمة أو المدينة...",
           rateLbl: "سعر 1 π بالدولار ($):",
           trust: "المصداقية",
           visit: "آخر زيارة",
           confirm: "تأكيد زيارة ومصداقية",
           save: "حفظ",
           savedOk: "محفوظ ✓",
-          download: "⬇ تحميل / فتح التطبيق"
+          download: "⬇ تحميل / فتح التطبيق",
+          gps: "📍 GPS",
+          serviceNo: "رقم الخدمة"
         },
         zh: {
           title: "Pi Places",
@@ -648,14 +876,16 @@
           saved: "已收藏",
           featured: "精选",
           total: "地点总数",
-          search: "搜索商家、应用、城市或服务名称...",
+          search: "搜索商家、应用、服务编号或城市...",
           rateLbl: "1 π 兑美元 ($):",
           trust: "可信度",
           visit: "最近访问",
           confirm: "确认访问与可信度",
           save: "收藏",
           savedOk: "已收藏 ✓",
-          download: "⬇ 下载 / 打开应用"
+          download: "⬇ 下载 / 打开应用",
+          gps: "📍 GPS",
+          serviceNo: "服务编号"
         },
         en: {
           title: "Pi Places",
@@ -668,14 +898,16 @@
           saved: "Saved",
           featured: "Featured",
           total: "Total Places",
-          search: "Search place, store, app, city, or service...",
+          search: "Search place, store, app, service ID, or city...",
           rateLbl: "1 π in USD ($):",
           trust: "Trust",
           visit: "Last Visit",
           confirm: "Confirm Visit & Trust",
           save: "Save",
           savedOk: "Saved ✓",
-          download: "⬇ Download / Open App"
+          download: "⬇ Download / Open App",
+          gps: "📍 GPS",
+          serviceNo: "Service ID"
         }
       };
 
@@ -683,6 +915,7 @@
         {
           id: "p1",
           name: "ركن القهوة والضيافة",
+          serviceCode: "SRV-101",
           city: "مرسى مطروح",
           cat: "cafe",
           featured: true,
@@ -700,6 +933,7 @@
         {
           id: "p2",
           name: "سوبر ماركت النور",
+          serviceCode: "SRV-102",
           city: "مرسى مطروح",
           cat: "market",
           featured: true,
@@ -717,9 +951,10 @@
         {
           id: "p3",
           name: "مركز الصيانة والاتصالات",
+          serviceCode: "SRV-103",
           city: "الإسكندرية",
           cat: "tech",
-          featured: false,
+          featured: true,
           lat: 31.2001,
           lng: 29.9187,
           lastVisit: "2026-12-04",
@@ -730,8 +965,86 @@
             { name: "فحص وصيانة سريعة", pi: 4.0 },
             { name: "إكسسوارات شحن أصلية", pi: 2.8 }
           ]
+        },
+        {
+          id: "p4",
+          name: "تطبيق السواحل للرحلات والنقل",
+          serviceCode: "APP-201",
+          city: "مرسى مطروح",
+          cat: "transport",
+          featured: false,
+          lat: 31.3610,
+          lng: 27.2420,
+          lastVisit: "2026-12-05",
+          trustVotes: 14,
+          trustSum: 1288,
+          appUrl: "https://example.com/sawahil-transport-app",
+          products: [
+            { name: "حجز رحلة داخلية", pi: 6.0 }
+          ]
+        },
+        {
+          id: "p5",
+          name: "تطبيق أزياء البحر المتوسط",
+          serviceCode: "APP-202",
+          city: "الإسكندرية",
+          cat: "fashion",
+          featured: false,
+          lat: 31.2150,
+          lng: 29.9550,
+          lastVisit: "2026-12-02",
+          trustVotes: 12,
+          trustSum: 1116,
+          appUrl: "https://example.com/med-fashion-app",
+          products: [
+            { name: "قميص قطني صيفي", pi: 7.5 }
+          ]
+        },
+        {
+          id: "p6",
+          name: "تطبيق عيادات وصحة باي",
+          serviceCode: "APP-203",
+          city: "القاهرة",
+          cat: "health",
+          featured: false,
+          lat: 30.0444,
+          lng: 31.2357,
+          lastVisit: "2026-12-07",
+          trustVotes: 19,
+          trustSum: 1805,
+          appUrl: "https://example.com/pi-health-app",
+          products: [
+            { name: "استشارة طبية عن بُعد", pi: 8.0 }
+          ]
         }
       ];
+
+      function playTone(freq, duration, type) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.value = freq;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + duration);
+        } catch (_) {}
+      }
+
+      function soundClick() {
+        if (state.clickSound) playTone(560, 0.05, "sine");
+      }
+
+      function soundPayment() {
+        if (!state.paySound) return;
+        playTone(660, 0.09, "triangle");
+        setTimeout(() => playTone(880, 0.14, "triangle"), 100);
+      }
 
       function showToast(msg) {
         const el = document.getElementById("toastMsg");
@@ -754,6 +1067,11 @@
         } catch (_) {}
         return {
           lang: "ar",
+          theme: "purple-blue",
+          iconShape: "rounded",
+          fontScale: 1,
+          clickSound: true,
+          paySound: true,
           piUsdRate: 1.0,
           piUser: null,
           savedIds: [],
@@ -774,6 +1092,28 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
       }
 
+      function applyAppearance() {
+        const th = THEMES[state.theme] || THEMES["purple-blue"];
+        document.documentElement.style.setProperty("--hero-start", th.s);
+        document.documentElement.style.setProperty("--hero-mid", th.m);
+        document.documentElement.style.setProperty("--hero-end", th.e);
+        document.documentElement.style.setProperty("--accent", th.a);
+        document.documentElement.style.setProperty("--accent-dark", th.ad);
+
+        const shapeMap = { rounded: "12px", pill: "999px", sharp: "4px" };
+        document.documentElement.style.setProperty("--icon-radius", shapeMap[state.iconShape] || "12px");
+        document.documentElement.style.setProperty("--font-scale", String(state.fontScale || 1));
+
+        document.getElementById("themeColorSelect").value = state.theme || "purple-blue";
+        document.getElementById("iconShapeSelect").value = state.iconShape || "rounded";
+        document.getElementById("clickSoundToggle").checked = Boolean(state.clickSound);
+        document.getElementById("paySoundToggle").checked = Boolean(state.paySound);
+
+        document.querySelectorAll("#fontChoices .font-btn").forEach((b) => {
+          b.classList.toggle("active", parseFloat(b.dataset.scale) === parseFloat(state.fontScale || 1));
+        });
+      }
+
       function getTrust(p) {
         if (!p.trustVotes) return 85;
         return Math.min(100, Math.max(0, Math.round(p.trustSum / p.trustVotes)));
@@ -790,6 +1130,7 @@
         document.documentElement.lang = lang;
         document.documentElement.dir = RTL_LANGS.has(lang) ? "rtl" : "ltr";
         document.getElementById("langSelect").value = lang;
+        document.getElementById("drawerLangSelect").value = lang;
         document.getElementById("heroTitle").textContent = t.title;
         document.getElementById("heroDesc").textContent = t.desc;
         document.getElementById("loginPiBtn").textContent = state.piUser ? `@${state.piUser}` : t.login;
@@ -826,7 +1167,9 @@
           markersLayer.clearLayers();
           list.forEach((p) => {
             L.marker([p.lat, p.lng])
-              .bindPopup(`<strong>${p.name}</strong><br/>${p.city} • ${getTrust(p)}%`)
+              .bindPopup(
+                `<strong>${p.name}</strong><br/>${p.city} (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)})<br/>${getTrust(p)}%`
+              )
               .addTo(markersLayer);
           });
         } catch (_) {}
@@ -846,6 +1189,7 @@
           const matchText =
             !q ||
             p.name.toLowerCase().includes(q) ||
+            (p.serviceCode && p.serviceCode.toLowerCase().includes(q)) ||
             p.city.toLowerCase().includes(q) ||
             p.products.some((pr) => pr.name.toLowerCase().includes(q));
           return matchCat && matchText;
@@ -885,7 +1229,10 @@
                 <div class="place-head">
                   <div>
                     <h3 class="place-name">${p.name}</h3>
-                    <div style="font-size:0.82rem; color:var(--muted);">${p.city}</div>
+                    <div style="font-size:0.8rem; color:var(--muted);">
+                      ${p.city} • GPS: ${Number(p.lat).toFixed(4)}, ${Number(p.lng).toFixed(4)}
+                    </div>
+                    ${p.serviceCode ? `<div class="service-badge">${t.serviceNo}: ${p.serviceCode}</div>` : ""}
                   </div>
                   <span class="cat-tag">${p.cat}</span>
                 </div>
@@ -897,7 +1244,7 @@
                 <div class="trust-meter"><div class="trust-bar-fill" style="width:${trust}%"></div></div>
                 <div class="products-box">${prods}</div>
                 <div class="place-actions">
-                  <button type="button" class="mini-btn act-map" data-id="${p.id}">الخريطة</button>
+                  <button type="button" class="mini-btn act-map" data-id="${p.id}">${t.gps}</button>
                   <button type="button" class="mini-btn act-visit" data-id="${p.id}">${t.confirm}</button>
                   <button type="button" class="mini-btn act-save" data-id="${p.id}">${isSaved ? t.savedOk : t.save}</button>
                   <a class="mini-btn app-link" href="${p.appUrl}" target="_blank" rel="noopener noreferrer">${t.download}</a>
@@ -921,17 +1268,32 @@
           .join("");
       }
 
+      function openDrawer() {
+        soundClick();
+        document.getElementById("drawerBackdrop").classList.add("open");
+        document.getElementById("sideDrawer").classList.add("open");
+      }
+
+      function closeDrawer() {
+        soundClick();
+        document.getElementById("drawerBackdrop").classList.remove("open");
+        document.getElementById("sideDrawer").classList.remove("open");
+      }
+
       function openModal(id) {
+        soundClick();
         const el = document.getElementById(id);
         if (el) el.classList.add("open");
       }
 
       function closeModal(id) {
+        soundClick();
         const el = document.getElementById(id);
         if (el) el.classList.remove("open");
       }
 
       function renderAll() {
+        applyAppearance();
         applyLang();
         renderPlaces();
         renderRatings();
@@ -949,14 +1311,73 @@
                 onError: function () {}
               }
             );
+            soundPayment();
             return;
           } catch (_) {}
         }
+        soundPayment();
         showToast(`تم تأكيد العملية (${amount} π)`);
       }
 
+      document.getElementById("menuBtn").addEventListener("click", openDrawer);
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+      document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+
+      document.getElementById("drawerAddAppBtn").addEventListener("click", function () {
+        closeDrawer();
+        openModal("addAppModal");
+      });
+
+      document.getElementById("drawerAddPlaceBtn").addEventListener("click", function () {
+        closeDrawer();
+        openModal("addModal");
+      });
+
+      document.getElementById("drawerLangSelect").addEventListener("change", function (e) {
+        soundClick();
+        state.lang = e.target.value;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("themeColorSelect").addEventListener("change", function (e) {
+        soundClick();
+        state.theme = e.target.value;
+        saveState();
+        applyAppearance();
+      });
+
+      document.getElementById("iconShapeSelect").addEventListener("change", function (e) {
+        soundClick();
+        state.iconShape = e.target.value;
+        saveState();
+        applyAppearance();
+      });
+
+      document.getElementById("fontChoices").addEventListener("click", function (e) {
+        const btn = e.target.closest(".font-btn");
+        if (!btn) return;
+        soundClick();
+        state.fontScale = parseFloat(btn.dataset.scale) || 1;
+        saveState();
+        applyAppearance();
+      });
+
+      document.getElementById("clickSoundToggle").addEventListener("change", function (e) {
+        state.clickSound = e.target.checked;
+        saveState();
+        if (state.clickSound) soundClick();
+      });
+
+      document.getElementById("paySoundToggle").addEventListener("change", function (e) {
+        state.paySound = e.target.checked;
+        saveState();
+        if (state.paySound) soundPayment();
+      });
+
       document.getElementById("globeBtn").addEventListener("click", function (e) {
         e.stopPropagation();
+        soundClick();
         document.getElementById("langPopover").classList.toggle("open");
       });
 
@@ -969,11 +1390,11 @@
       });
 
       document.getElementById("langSelect").addEventListener("change", function (e) {
+        soundClick();
         state.lang = e.target.value;
         document.getElementById("langPopover").classList.remove("open");
         saveState();
         renderAll();
-        showToast("تم تغيير اللغة");
       });
 
       document.getElementById("piUsdRate").addEventListener("input", function (e) {
@@ -987,6 +1408,7 @@
       document.getElementById("catChips").addEventListener("click", function (e) {
         const chip = e.target.closest(".chip");
         if (!chip) return;
+        soundClick();
         document.querySelectorAll("#catChips .chip").forEach((c) => c.classList.remove("active"));
         chip.classList.add("active");
         activeCat = chip.dataset.cat;
@@ -1001,13 +1423,14 @@
         if (!place) return;
 
         if (btn.classList.contains("act-map")) {
+          soundClick();
           if (map) {
             map.setView([place.lat, place.lng], 14);
             document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
-          } else {
-            showToast(`${place.name} — ${place.city}`);
           }
+          showToast(`GPS: ${place.lat.toFixed(4)}, ${place.lng.toFixed(4)}`);
         } else if (btn.classList.contains("act-visit")) {
+          soundClick();
           place.lastVisit = new Date().toISOString().slice(0, 10);
           place.trustVotes = (place.trustVotes || 0) + 1;
           place.trustSum = (place.trustSum || 0) + 96;
@@ -1015,6 +1438,7 @@
           renderAll();
           showToast("تم تأكيد الزيارة وتحديث المصداقية");
         } else if (btn.classList.contains("act-save")) {
+          soundClick();
           const idx = state.savedIds.indexOf(id);
           if (idx >= 0) state.savedIds.splice(idx, 1);
           else state.savedIds.push(id);
@@ -1035,13 +1459,47 @@
         await triggerPiAction(0.01, "دعم تطبيق Pi Places");
       });
 
+      document.getElementById("addAppForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const name = document.getElementById("aName").value.trim();
+        const serviceCode = document.getElementById("aServiceCode").value.trim();
+        await triggerPiAction(0.1, `إضافة تطبيق (${serviceCode}): ${name}`);
+        state.places.unshift({
+          id: "app_" + Date.now(),
+          name,
+          serviceCode,
+          city: document.getElementById("aCity").value.trim(),
+          cat: "games",
+          featured: true,
+          lat: parseFloat(document.getElementById("aLat").value) || 31.3543,
+          lng: parseFloat(document.getElementById("aLng").value) || 27.2373,
+          lastVisit: new Date().toISOString().slice(0, 10),
+          trustVotes: 1,
+          trustSum: 94,
+          appUrl: document.getElementById("aUrl").value.trim(),
+          products: [
+            {
+              name: document.getElementById("aProd").value.trim(),
+              pi: parseFloat(document.getElementById("aPi").value) || 1.0
+            }
+          ]
+        });
+        saveState();
+        e.target.reset();
+        closeModal("addAppModal");
+        renderAll();
+        showToast("تمت إضافة التطبيق ورقم الخدمة بنجاح");
+      });
+
       document.getElementById("addPlaceForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         const name = document.getElementById("pName").value.trim();
+        const serviceCode = document.getElementById("pServiceCode").value.trim();
         await triggerPiAction(0.1, `إضافة متجر وتطبيق: ${name}`);
         state.places.unshift({
           id: "p_" + Date.now(),
           name,
+          serviceCode,
           city: document.getElementById("pCity").value.trim(),
           cat: document.getElementById("pCat").value,
           featured: false,
@@ -1068,6 +1526,7 @@
       document.getElementById("modalStars").addEventListener("click", function (e) {
         const star = e.target.closest(".star-btn");
         if (!star) return;
+        soundClick();
         selectedStar = parseInt(star.dataset.s, 10);
         document.querySelectorAll("#modalStars .star-btn").forEach((b) => {
           b.classList.toggle("active", parseInt(b.dataset.s, 10) <= selectedStar);
@@ -1075,6 +1534,7 @@
       });
 
       document.getElementById("saveRatingBtn").addEventListener("click", function () {
+        soundPayment();
         const note = document.getElementById("rateComment").value.trim();
         state.ratingSum += selectedStar;
         state.ratingCount += 1;
@@ -1087,6 +1547,7 @@
       });
 
       document.getElementById("openPrivacyBtn").addEventListener("click", function () {
+        soundClick();
         document.getElementById("policyModalTitle").textContent = "سياسة الخصوصية";
         document.getElementById("policyModalBody").innerHTML =
           "<p>يحترم تطبيق Pi Places خصوصية المستخدم ولا يطلب مفاتيح المحفظة السرية. تُستخدم بيانات ربط Pi للتحقق من الهوية وإتمام المعاملات المصرح بها، وتُحفظ التفضيلات محلياً على الجهاز.</p>";
@@ -1094,9 +1555,10 @@
       });
 
       document.getElementById("openTermsBtn").addEventListener("click", function () {
+        soundClick();
         document.getElementById("policyModalTitle").textContent = "سياسة الاستخدام";
         document.getElementById("policyModalBody").innerHTML =
-          "<p>يلتزم التجار والمستخدمون بنشر بيانات دقيقة للمتاجر والمنتجات والأسعار بـ Pi. تُحتسب نسبة المصداقية وتاريخ آخر زيارة من تفاعل المستخدمين، وتُطبق رسوم 0.1 π لإضافة متجر وربط تطبيقه.</p>";
+          "<p>يلتزم التجار والمستخدمون بنشر بيانات دقيقة للمتاجر والتطبيقات والأسعار بـ Pi. تُحتسب نسبة المصداقية وتاريخ آخر زيارة من تفاعل المستخدمين، وتُطبق رسوم 0.1 π لإضافة متجر أو تطبيق.</p>";
         openModal("policyModal");
       });
 
@@ -1108,6 +1570,7 @@
       });
 
       document.getElementById("loginPiBtn").addEventListener("click", async function () {
+        soundClick();
         if (window.Pi && typeof window.Pi.authenticate === "function") {
           try {
             const auth = await window.Pi.authenticate(["username", "payments"], function () {});
