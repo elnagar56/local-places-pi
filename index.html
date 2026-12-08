@@ -3,931 +3,885 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pi Places — دليل التجار وباي</title>
+  <title>Pi Places — دليل الصفحات والمتاجر والتطبيقات</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --card-2: #192232;
-      --gold: #fbbf24;
-      --gold-dark: #d97706;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #263248;
-      --ok: #22c55e;
-      --warn: #f59e0b;
+      --hero-start: #4c1d95;
+      --hero-mid: #5b21b6;
+      --hero-end: #2563eb;
+      --page-bg: #f3f4f8;
+      --card-bg: #ffffff;
+      --soft-bg: #f8fafc;
+      --purple: #6d28d9;
+      --purple-dark: #5b21b6;
+      --gold: #f59e0b;
+      --green: #16a34a;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
+      background: var(--page-bg);
       color: var(--text);
       line-height: 1.55;
     }
-    .container {
-      max-width: 1120px;
+    .hero {
+      background: linear-gradient(135deg, var(--hero-start), var(--hero-mid) 52%, var(--hero-end));
+      color: #ffffff;
+      padding: 22px 16px 68px;
+      position: relative;
+    }
+    .hero-inner {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 16px;
+      text-align: center;
     }
-    header {
-      background: linear-gradient(135deg, #121926, #1b2436);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--gold);
-      border-radius: 16px;
-      padding: 18px;
+    .hero-top {
       display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
-      margin-bottom: 16px;
-    }
-    .brand h1 {
-      margin: 0 0 4px;
-      font-size: 1.5rem;
-      color: var(--gold);
-    }
-    .brand p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .globe-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 1.2rem;
+      display: inline-flex;
       align-items: center;
-    }
-    button, select, input, textarea {
-      font-family: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      padding: 9px 12px;
-      font-size: 0.9rem;
-    }
-    button {
+      justify-content: center;
       cursor: pointer;
-      font-weight: 600;
-      transition: 0.2s ease;
     }
-    button:hover { opacity: 0.92; }
-    .btn-gold {
-      background: var(--gold);
-      color: #111827;
-      border-color: var(--gold);
-    }
-    .btn-outline {
-      background: transparent;
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-    .status-bar {
-      background: var(--card);
+    .lang-popover {
+      display: none;
+      position: absolute;
+      top: 48px;
+      inset-inline-start: 0;
+      background: #ffffff;
+      color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+      z-index: 30;
+      min-width: 220px;
+      text-align: start;
+    }
+    .lang-popover.open { display: block; }
+    .lang-popover label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .lang-popover select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--soft-bg);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 2.1rem;
+      font-weight: 800;
+    }
+    .hero-desc {
+      max-width: 660px;
+      margin: 0 auto 18px;
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .action-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
     }
-    .badge-ok { color: var(--ok); font-weight: 700; }
-    .rate-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn-login {
+      background: var(--gold);
+      color: #111827;
+    }
+    .btn-add {
+      background: var(--green);
+      color: #ffffff;
+    }
+    .btn-support {
+      background: #ffffff;
+      color: #111827;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .sub-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.95);
+    }
+    .main-wrap {
+      max-width: 1080px;
+      margin: -42px auto 0;
+      padding: 0 14px 28px;
+      position: relative;
+      z-index: 5;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+    .stat-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #111827;
+    }
+    .stat-lbl {
+      font-size: 0.82rem;
       color: var(--muted);
+      margin-top: 2px;
     }
-    .rate-box input {
-      width: 84px;
-      padding: 5px 8px;
+    .card-box {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      margin-bottom: 14px;
     }
-    .tabs {
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--soft-bg);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+    .cat-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      justify-content: center;
     }
-    .tab-btn.active {
-      background: var(--gold);
-      color: #111827;
-      border-color: var(--gold);
-    }
-    .panel {
-      display: none;
-      background: var(--card);
+    .chip {
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 16px;
+      background: #ffffff;
+      color: #374151;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .panel.active { display: block; }
+    .chip.active {
+      background: var(--purple);
+      color: #ffffff;
+      border-color: var(--purple);
+    }
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .rate-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rate-control input {
+      width: 78px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--soft-bg);
+      font-size: 0.85rem;
+    }
     #map {
-      height: 360px;
+      height: 320px;
       width: 100%;
       border-radius: 12px;
       border: 1px solid var(--border);
       margin-bottom: 14px;
       z-index: 1;
     }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .controls input { flex: 1; min-width: 200px; }
-    .grid {
+    .places-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
     }
-    .merchant-card {
-      background: var(--card-2);
+    .place-card {
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
+      background: var(--soft-bg);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
-    .merchant-top {
+    .place-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
     }
-    .merchant-title {
+    .place-name {
       margin: 0;
-      font-size: 1.1rem;
-      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 800;
     }
-    .pill {
-      background: rgba(251, 191, 36, 0.14);
-      color: var(--gold);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+    .cat-tag {
+      background: #ede9fe;
+      color: var(--purple-dark);
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
+      font-weight: 700;
       white-space: nowrap;
     }
-    .meta-row {
+    .meta-line {
+      font-size: 0.8rem;
+      color: var(--muted);
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 0.84rem;
-      color: var(--muted);
     }
-    .trust-bar {
-      height: 8px;
-      background: #0b0f17;
+    .trust-meter {
+      height: 7px;
+      background: #e5e7eb;
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid var(--border);
     }
-    .trust-fill {
+    .trust-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--warn), var(--ok));
+      background: linear-gradient(90deg, var(--gold), var(--green));
     }
-    .products {
+    .products-box {
       border-top: 1px solid var(--border);
-      padding-top: 10px;
+      padding-top: 8px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
-    .product-item {
+    .product-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--card);
-      padding: 8px 10px;
-      border-radius: 9px;
-      font-size: 0.88rem;
-      gap: 8px;
-    }
-    .price-pi { color: var(--gold); font-weight: 700; }
-    .price-usd { color: var(--muted); font-size: 0.8rem; }
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: auto;
-      padding-top: 6px;
-    }
-    .card-actions button, .card-actions a {
-      font-size: 0.82rem;
-      padding: 7px 10px;
-      text-decoration: none;
-      border-radius: 9px;
-    }
-    .download-link {
-      background: rgba(34, 197, 94, 0.15);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      font-weight: 600;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .form-group label {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
       font-size: 0.85rem;
+    }
+    .pi-amt {
+      font-weight: 800;
+      color: var(--purple-dark);
+    }
+    .usd-amt {
+      font-size: 0.76rem;
       color: var(--muted);
     }
-    .stars {
+    .place-actions {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      font-size: 1.4rem;
+      margin-top: auto;
+      padding-top: 4px;
     }
-    .star {
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
-      color: #475569;
-      background: transparent;
+      text-decoration: none;
+    }
+    .mini-btn.app-link {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.1rem; }
+    .close-x {
       border: none;
+      background: #f3f4f6;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .field label { font-size: 0.82rem; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--soft-bg);
+      font-size: 0.9rem;
+    }
+    .stars-row { display: flex; gap: 6px; font-size: 1.4rem; margin-bottom: 8px; }
+    .star-btn {
+      border: none;
+      background: transparent;
+      color: #d1d5db;
+      cursor: pointer;
       padding: 0;
     }
-    .star.active { color: var(--gold); }
-    .policy-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+    .star-btn.active { color: var(--gold); }
+    footer.tiny-footer {
+      max-width: 1080px;
+      margin: 8px auto 24px;
+      padding: 0 16px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
     }
-    .policy-box h3 { margin-top: 0; color: var(--gold); }
-    .notice {
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px dashed var(--gold);
-      color: #fde68a;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      margin-bottom: 12px;
+    footer.tiny-footer a, footer.tiny-footer button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0 4px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <h1 id="appTitle">Pi Places</h1>
-        <p id="appSubtitle">دليل الأماكن والمتاجر الداعمة للدفع بعملة Pi</p>
-      </div>
-      <div class="top-actions">
-        <select id="langSelect" aria-label="Language">
-          <option value="ar">العربية (AR)</option>
-          <option value="zh">中文 — الصينية (ZH)</option>
-          <option value="en">English (EN)</option>
-          <option value="fr">Français (FR)</option>
-          <option value="es">Español (ES)</option>
-          <option value="de">Deutsch (DE)</option>
-          <option value="tr">Türkçe (TR)</option>
-          <option value="ru">Русский (RU)</option>
-          <option value="ja">日本語 (JA)</option>
-          <option value="ko">한국어 (KO)</option>
-          <option value="hi">हिन्दी (HI)</option>
-          <option value="pt">Português (PT)</option>
-          <option value="it">Italiano (IT)</option>
-          <option value="id">Bahasa Indonesia (ID)</option>
-          <option value="ms">Bahasa Melayu (MS)</option>
-          <option value="fa">فارسی (FA)</option>
-          <option value="ur">اردو (UR)</option>
-          <option value="bn">বাংলা (BN)</option>
-          <option value="vi">Tiếng Việt (VI)</option>
-          <option value="th">ไทย (TH)</option>
-          <option value="nl">Nederlands (NL)</option>
-          <option value="pl">Polski (PL)</option>
-          <option value="uk">Українська (UK)</option>
-          <option value="sw">Kiswahili (SW)</option>
-          <option value="he">עברית (HE)</option>
-        </select>
-        <button id="connectPiBtn" class="btn-gold">ربط Pi</button>
-      </div>
-    </header>
-
-    <div class="status-bar">
-      <div>
-        <span id="piStatusLabel">حالة Pi:</span>
-        <span id="piStatusValue" class="badge-ok">جاهز</span>
-        <span id="piUserInfo" style="color: var(--muted); margin-right: 8px;"></span>
-      </div>
-      <div class="rate-box">
-        <span id="rateLabel">سعر 1 π بالدولار ($):</span>
-        <input id="piUsdRate" type="number" step="0.01" min="0.01" value="1.00" />
-      </div>
-      <div>
-        <span id="totalMerchantsLabel">عدد المتاجر:</span>
-        <strong id="merchantsCount">0</strong>
-      </div>
-    </div>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="directoryTab" id="tabDirectory">الخريطة والمتاجر</button>
-      <button class="tab-btn" data-tab="addMerchantTab" id="tabAddMerchant">+ إضافة متجر (0.1 π)</button>
-      <button class="tab-btn" data-tab="appRatingTab" id="tabAppRating">تقييم التطبيق</button>
-      <button class="tab-btn" data-tab="policiesTab" id="tabPolicies">الخصوصية والاستخدام</button>
-    </div>
-
-    <!-- تبويب الخريطة والمتاجر -->
-    <section id="directoryTab" class="panel active">
-      <div class="controls">
-        <input id="searchInput" type="text" placeholder="ابحث باسم المتجر أو المدينة أو المنتج..." />
-        <select id="categoryFilter">
-          <option value="all">كل الفئات</option>
-          <option value="cafe">مطاعم وكافيهات</option>
-          <option value="market">سوبر ماركت وبقالة</option>
-          <option value="tech">إلكترونيات وخدمات</option>
-        </select>
-      </div>
-
-      <div id="map"></div>
-
-      <div id="merchantsGrid" class="grid"></div>
-    </section>
-
-    <!-- تبويب إضافة متجر ورابط تطبيقه -->
-    <section id="addMerchantTab" class="panel">
-      <h2 id="addMerchantHeading" style="margin-top: 0; color: var(--gold);">إضافة متجر جديد وربط تطبيقه (رسوم 0.1 π)</h2>
-      <div class="notice" id="feeNotice">
-        إضافة متجر جديد وتفعيل أيقونة تحميل/فتح تطبيقه تتطلب دفعة قدرها <strong>0.1 π</strong> عبر شبكة Pi عند التفعيل النهائي.
-      </div>
-      <form id="addMerchantForm" class="form-grid">
-        <div class="form-group">
-          <label for="mName">اسم المتجر</label>
-          <input id="mName" required placeholder="مثال: متجر الواحة" />
-        </div>
-        <div class="form-group">
-          <label for="mCity">المدينة / العنوان</label>
-          <input id="mCity" required placeholder="مرسى مطروح - شارع الإسكندرية" />
-        </div>
-        <div class="form-group">
-          <label for="mCategory">الفئة</label>
-          <select id="mCategory">
-            <option value="cafe">مطاعم وكافيهات</option>
-            <option value="market">سوبر ماركت وبقالة</option>
-            <option value="tech">إلكترونيات وخدمات</option>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <button type="button" class="globe-btn" id="globeBtn" title="اللغات / Languages">🌐</button>
+        <div class="lang-popover" id="langPopover">
+          <label for="langSelect">اختر اللغة / Language</label>
+          <select id="langSelect">
+            <option value="ar">العربية (AR)</option>
+            <option value="zh">中文 — الصينية (ZH)</option>
+            <option value="en">English (EN)</option>
+            <option value="fr">Français (FR)</option>
+            <option value="es">Español (ES)</option>
+            <option value="de">Deutsch (DE)</option>
+            <option value="tr">Türkçe (TR)</option>
+            <option value="ru">Русский (RU)</option>
+            <option value="ja">日本語 (JA)</option>
+            <option value="ko">한국어 (KO)</option>
+            <option value="hi">हिन्दी (HI)</option>
+            <option value="pt">Português (PT)</option>
+            <option value="it">Italiano (IT)</option>
+            <option value="id">Bahasa Indonesia (ID)</option>
+            <option value="ms">Bahasa Melayu (MS)</option>
+            <option value="fa">فارسی (FA)</option>
+            <option value="ur">اردو (UR)</option>
+            <option value="bn">বাংলা (BN)</option>
+            <option value="vi">Tiếng Việt (VI)</option>
+            <option value="th">ไทย (TH)</option>
+            <option value="nl">Nederlands (NL)</option>
+            <option value="pl">Polski (PL)</option>
+            <option value="uk">Українська (UK)</option>
+            <option value="sw">Kiswahili (SW)</option>
+            <option value="he">עברית (HE)</option>
           </select>
         </div>
-        <div class="form-group">
-          <label for="mLat">خط العرض (Latitude)</label>
-          <input id="mLat" type="number" step="any" value="31.3543" required />
-        </div>
-        <div class="form-group">
-          <label for="mLng">خط الطول (Longitude)</label>
-          <input id="mLng" type="number" step="any" value="27.2373" required />
-        </div>
-        <div class="form-group">
-          <label for="mAppUrl">رابط تطبيق المتجر أو ملف التحميل</label>
-          <input id="mAppUrl" type="url" required placeholder="https://example.com/merchant-app.apk" />
-        </div>
-        <div class="form-group">
-          <label for="mProductName">منتج رئيسي</label>
-          <input id="mProductName" required placeholder="باقة منتجات مميزة" />
-        </div>
-        <div class="form-group">
-          <label for="mProductPi">سعر المنتج بعملة Pi (π)</label>
-          <input id="mProductPi" type="number" step="0.01" min="0.01" value="2.50" required />
-        </div>
-        <div class="form-group" style="grid-column: 1 / -1;">
-          <button type="submit" class="btn-gold">دفع 0.1 π وإضافة المتجر والتطبيق</button>
-        </div>
-      </form>
-    </section>
+      </div>
 
-    <!-- تبويب تقييم التطبيق -->
-    <section id="appRatingTab" class="panel">
-      <h2 style="margin-top: 0; color: var(--gold);">تقييم تطبيق Pi Places</h2>
-      <p style="color: var(--muted);">
-        متوسط تقييم التطبيق الحالي: <strong id="avgAppRating">4.9</strong> / 5
-        (<span id="appRatingCount">12</span> تقييم)
+      <h1 id="heroTitle">Pi Places</h1>
+      <p class="hero-desc" id="heroDesc">
+        دليل خدمي لعرض الصفحات والمتاجر والأماكن والتطبيقات التي تقبل Pi على الخريطة
       </p>
-      <div class="stars" id="starPicker">
-        <button type="button" class="star active" data-val="1">★</button>
-        <button type="button" class="star active" data-val="2">★</button>
-        <button type="button" class="star active" data-val="3">★</button>
-        <button type="button" class="star active" data-val="4">★</button>
-        <button type="button" class="star active" data-val="5">★</button>
-      </div>
-      <div class="form-group" style="margin: 12px 0;">
-        <label for="ratingNote">رأيك في التطبيق</label>
-        <textarea id="ratingNote" rows="3" placeholder="اكتب ملاحظتك حول سرعة التطبيق وسهولة الدفع بـ Pi..."></textarea>
-      </div>
-      <button id="submitAppRatingBtn" class="btn-gold">إرسال تقييم التطبيق</button>
-      <div id="appReviewsList" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;"></div>
-    </section>
 
-    <!-- تبويب سياسة الخصوصية وسياسة الاستخدام -->
-    <section id="policiesTab" class="panel">
-      <div class="policy-box">
-        <h3>سياسة الخصوصية</h3>
-        <p>
-          يحترم تطبيق <strong>Pi Places</strong> خصوصية المستخدمين ولا يجمع كلمات مرور أو مفاتيح محافظ خاصة.
-          تُستخدم بيانات ربط حساب Pi فقط للتحقق من الهوية وإتمام المعاملات المصرح بها من قبلك عبر Pi SDK،
-          وتُحفظ التفضيلات المحلية على متصفحك لتحسين تجربة التصفح.
-        </p>
+      <div class="action-row">
+        <button type="button" class="btn btn-login" id="loginPiBtn">دخول بحساب Pi</button>
+        <button type="button" class="btn btn-add" id="openAddBtn">+ أضف مكان أو تطبيق (0.1 π)</button>
       </div>
-      <div class="policy-box">
-        <h3>سياسة الاستخدام</h3>
-        <p>
-          يلتزم المستخدمون والتجار بتقديم معلومات صحيحة عن الأماكن والمنتجات والأسعار بعملة Pi.
-          تُحسب نسبة مصداقية المتجر وتاريخ آخر زيارة بناءً على تفاعل المستخدمين داخل التطبيق،
-          وتُطبق رسوم قدرها <strong>0.1 π</strong> عند تفعيل إضافة متجر وربط أيقونة تحميل تطبيقه.
-        </p>
+      <div class="action-row">
+        <button type="button" class="btn btn-support" id="supportBtn">دعم التطبيق (0.01 Pi)</button>
+        <button type="button" class="btn btn-support" id="openRateBtn">تقييم التطبيق ★</button>
       </div>
-    </section>
+
+      <div class="sub-pill" id="subPill">Pi Browser — دليل خدمي لمتاجر وتطبيقات Pi</div>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="statSaved">0</div>
+        <div class="stat-lbl" id="lblSaved">محفوظ</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statFeatured">2</div>
+        <div class="stat-lbl" id="lblFeatured">مميز</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statTotal">3</div>
+        <div class="stat-lbl" id="lblTotal">إجمالي الأماكن</div>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <input
+        type="text"
+        class="search-input"
+        id="searchInput"
+        placeholder="ابحث باسم المكان أو المتجر أو التطبيق أو المدينة أو الخدمة..."
+      />
+      <div class="cat-chips" id="catChips">
+        <button type="button" class="chip active" data-cat="all">الكل</button>
+        <button type="button" class="chip" data-cat="apps">مميز بالتطبيقات</button>
+        <button type="button" class="chip" data-cat="fav">المفضلة</button>
+        <button type="button" class="chip" data-cat="cafe">مطاعم ومقاهي</button>
+        <button type="button" class="chip" data-cat="fashion">ملابس وأزياء</button>
+        <button type="button" class="chip" data-cat="tech">إلكترونيات وصيانة</button>
+        <button type="button" class="chip" data-cat="sports">ألعاب رياضية ولياقة</button>
+        <button type="button" class="chip" data-cat="cars">سيارات ومركبات</button>
+        <button type="button" class="chip" data-cat="transport">مواصلات وقطارات وطيران</button>
+        <button type="button" class="chip" data-cat="market">تسوق ومتاجر عامة</button>
+        <button type="button" class="chip" data-cat="games">تطبيقات وألعاب</button>
+        <button type="button" class="chip" data-cat="health">صحة وجمال</button>
+        <button type="button" class="chip" data-cat="realty">عقارات وسكن</button>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <div class="utility-bar">
+        <div id="piConnectionStatus">حالة Pi: جاهز</div>
+        <div class="rate-control">
+          <span id="rateText">سعر 1 π بالدولار ($):</span>
+          <input type="number" id="piUsdRate" step="0.01" min="0.01" value="1.00" />
+        </div>
+        <div id="appRatingSummary">تقييم التطبيق: <strong>4.9</strong> / 5</div>
+      </div>
+      <div id="map"></div>
+      <div class="places-grid" id="placesGrid"></div>
+    </div>
+  </main>
+
+  <footer class="tiny-footer">
+    <span>Pi Places</span> •
+    <button type="button" id="openPrivacyBtn">سياسة الخصوصية</button> •
+    <button type="button" id="openTermsBtn">سياسة الاستخدام</button>
+  </footer>
+
+  <!-- نافذة إضافة متجر ورابط تطبيقه (0.1 π) -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>إضافة متجر وتطبيقه (رسوم 0.1 π)</h3>
+        <button type="button" class="close-x" data-close="addModal">✕</button>
+      </div>
+      <form id="addPlaceForm">
+        <div class="field">
+          <label for="pName">اسم المتجر أو التطبيق</label>
+          <input id="pName" required placeholder="مثال: متجر الواحة" />
+        </div>
+        <div class="field">
+          <label for="pCity">المدينة / العنوان</label>
+          <input id="pCity" required placeholder="مرسى مطروح" />
+        </div>
+        <div class="field">
+          <label for="pCat">الفئة</label>
+          <select id="pCat">
+            <option value="cafe">مطاعم ومقاهي</option>
+            <option value="market">تسوق ومتاجر عامة</option>
+            <option value="tech">إلكترونيات وصيانة</option>
+            <option value="fashion">ملابس وأزياء</option>
+            <option value="health">صحة وجمال</option>
+            <option value="realty">عقارات وسكن</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pLat">خط العرض (Latitude)</label>
+          <input id="pLat" type="number" step="any" value="31.3543" required />
+        </div>
+        <div class="field">
+          <label for="pLng">خط الطول (Longitude)</label>
+          <input id="pLng" type="number" step="any" value="27.2373" required />
+        </div>
+        <div class="field">
+          <label for="pAppUrl">رابط التطبيق أو ملف التحميل</label>
+          <input id="pAppUrl" type="url" required placeholder="https://example.com/store-app.apk" />
+        </div>
+        <div class="field">
+          <label for="pProd">منتج معروض للدفع بـ Pi</label>
+          <input id="pProd" required placeholder="باقة منتجات مميزة" />
+        </div>
+        <div class="field">
+          <label for="pPi">سعر المنتج بعملة Pi (π)</label>
+          <input id="pPi" type="number" step="0.01" min="0.01" value="2.50" required />
+        </div>
+        <button type="submit" class="btn btn-add" style="width:100%;">دفع 0.1 π ونشر المتجر والتطبيق</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تقييم التطبيق -->
+  <div class="modal-backdrop" id="rateModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>تقييم تطبيق Pi Places</h3>
+        <button type="button" class="close-x" data-close="rateModal">✕</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">
+        المتوسط الحالي: <strong id="modalAvgRating">4.9</strong> / 5 (<span id="modalRatingCount">12</span> تقييم)
+      </p>
+      <div class="stars-row" id="modalStars">
+        <button type="button" class="star-btn active" data-s="1">★</button>
+        <button type="button" class="star-btn active" data-s="2">★</button>
+        <button type="button" class="star-btn active" data-s="3">★</button>
+        <button type="button" class="star-btn active" data-s="4">★</button>
+        <button type="button" class="star-btn active" data-s="5">★</button>
+      </div>
+      <div class="field">
+        <label for="rateComment">ملاحظتك حول التطبيق</label>
+        <textarea id="rateComment" rows="3" placeholder="اكتب رأيك..."></textarea>
+      </div>
+      <button type="button" class="btn btn-login" style="width:100%;" id="saveRatingBtn">إرسال التقييم</button>
+      <div id="reviewsBox" style="margin-top:12px; display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+  </div>
+
+  <!-- نافذة سياسة الخصوصية والاستخدام -->
+  <div class="modal-backdrop" id="policyModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="policyModalTitle">سياسة الخصوصية</h3>
+        <button type="button" class="close-x" data-close="policyModal">✕</button>
+      </div>
+      <div id="policyModalBody" style="font-size:0.88rem; color:#374151;"></div>
+    </div>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const STORAGE_KEY = "pi_places_data_v3";
+    const STORAGE_KEY = "pi_places_hackathon_style_v1";
     const RTL_LANGS = new Set(["ar", "fa", "ur", "he"]);
 
     const i18n = {
       ar: {
         title: "Pi Places",
-        subtitle: "دليل الأماكن والمتاجر الداعمة للدفع بعملة Pi",
-        connect: "ربط Pi",
-        statusLabel: "حالة Pi:",
-        ready: "جاهز",
-        rateLabel: "سعر 1 π بالدولار ($):",
-        countLabel: "عدد المتاجر:",
-        tabDir: "الخريطة والمتاجر",
-        tabAdd: "+ إضافة متجر (0.1 π)",
-        tabRate: "تقييم التطبيق",
-        tabPol: "الخصوصية والاستخدام",
-        trustLabel: "نسبة المصداقية",
-        lastVisitLabel: "آخر زيارة",
-        verifyBtn: "تأكيد زيارة ومصداقية",
-        downloadBtn: "تحميل / فتح تطبيق المتجر"
+        desc: "دليل خدمي لعرض الصفحات والمتاجر والأماكن والتطبيقات التي تقبل Pi على الخريطة",
+        login: "دخول بحساب Pi",
+        add: "+ أضف مكان أو تطبيق (0.1 π)",
+        support: "دعم التطبيق (0.01 Pi)",
+        rateBtn: "تقييم التطبيق ★",
+        pill: "Pi Browser — دليل خدمي لمتاجر وتطبيقات Pi",
+        saved: "محفوظ",
+        featured: "مميز",
+        total: "إجمالي الأماكن",
+        search: "ابحث باسم المكان أو المتجر أو التطبيق أو المدينة أو الخدمة...",
+        rateLbl: "سعر 1 π بالدولار ($):",
+        trust: "المصداقية",
+        visit: "آخر زيارة",
+        confirm: "تأكيد زيارة ومصداقية",
+        save: "حفظ",
+        savedOk: "محفوظ ✓",
+        download: "⬇ تحميل / فتح التطبيق"
       },
       zh: {
         title: "Pi Places",
-        subtitle: "支持 Pi 支付的本地商家与地点指南",
-        connect: "连接 Pi",
-        statusLabel: "Pi 状态：",
-        ready: "就绪",
-        rateLabel: "1 π 兑美元 ($)：",
-        countLabel: "商家数量：",
-        tabDir: "地图与商家",
-        tabAdd: "+ 添加商家 (0.1 π)",
-        tabRate: "应用评分",
-        tabPol: "隐私与条款",
-        trustLabel: "可信度",
-        lastVisitLabel: "最近访问",
-        verifyBtn: "确认访问与可信度",
-        downloadBtn: "下载 / 打开商家应用"
+        desc: "在地图上展示支持 Pi 支付的商家、地点与应用的实用指南",
+        login: "Pi 账号登录",
+        add: "+ 添加地点或应用 (0.1 π)",
+        support: "支持应用 (0.01 Pi)",
+        rateBtn: "评价应用 ★",
+        pill: "Pi Browser — 商家与应用服务指南",
+        saved: "已收藏",
+        featured: "精选",
+        total: "地点总数",
+        search: "搜索商家、应用、城市或服务名称...",
+        rateLbl: "1 π 兑美元 ($):",
+        trust: "可信度",
+        visit: "最近访问",
+        confirm: "确认访问与可信度",
+        save: "收藏",
+        savedOk: "已收藏 ✓",
+        download: "⬇ 下载 / 打开应用"
       },
       en: {
         title: "Pi Places",
-        subtitle: "Directory of places & merchants accepting Pi payments",
-        connect: "Connect Pi",
-        statusLabel: "Pi Status:",
-        ready: "Ready",
-        rateLabel: "1 π in USD ($):",
-        countLabel: "Merchants:",
-        tabDir: "Map & Merchants",
-        tabAdd: "+ Add Merchant (0.1 π)",
-        tabRate: "Rate App",
-        tabPol: "Privacy & Terms",
-        trustLabel: "Trust Score",
-        lastVisitLabel: "Last Visit",
-        verifyBtn: "Confirm Visit & Trust",
-        downloadBtn: "Download / Open Store App"
+        desc: "Service directory for pages, stores, places, and apps accepting Pi on the map",
+        login: "Sign in with Pi",
+        add: "+ Add Place or App (0.1 π)",
+        support: "Support App (0.01 Pi)",
+        rateBtn: "Rate App ★",
+        pill: "Pi Browser — Merchants & Apps Directory",
+        saved: "Saved",
+        featured: "Featured",
+        total: "Total Places",
+        search: "Search place, store, app, city, or service...",
+        rateLbl: "1 π in USD ($):",
+        trust: "Trust",
+        visit: "Last Visit",
+        confirm: "Confirm Visit & Trust",
+        save: "Save",
+        savedOk: "Saved ✓",
+        download: "⬇ Download / Open App"
       },
       fr: {
         title: "Pi Places",
-        subtitle: "Répertoire des commerces acceptant le paiement en Pi",
-        connect: "Connecter Pi",
-        statusLabel: "État Pi :",
-        ready: "Prêt",
-        rateLabel: "1 π en USD ($) :",
-        countLabel: "Commerces :",
-        tabDir: "Carte et Commerces",
-        tabAdd: "+ Ajouter Commerce (0.1 π)",
-        tabRate: "Noter l'App",
-        tabPol: "Confidentialité & Conditions",
-        trustLabel: "Fiabilité",
-        lastVisitLabel: "Dernière visite",
-        verifyBtn: "Confirmer visite & fiabilité",
-        downloadBtn: "Télécharger / Ouvrir l'app"
+        desc: "Annuaire des pages, commerces, lieux et applications acceptant Pi sur la carte",
+        login: "Connexion avec Pi",
+        add: "+ Ajouter lieu ou app (0.1 π)",
+        support: "Soutenir l'app (0.01 Pi)",
+        rateBtn: "Noter l'app ★",
+        pill: "Pi Browser — Répertoire commerces & apps",
+        saved: "Enregistrés",
+        featured: "À la une",
+        total: "Total lieux",
+        search: "Rechercher un lieu, commerce, app ou ville...",
+        rateLbl: "1 π en USD ($):",
+        trust: "Fiabilité",
+        visit: "Dernière visite",
+        confirm: "Confirmer visite & fiabilité",
+        save: "Enregistrer",
+        savedOk: "Enregistré ✓",
+        download: "⬇ Télécharger / Ouvrir l'app"
       },
       es: {
         title: "Pi Places",
-        subtitle: "Directorio de lugares y comercios que aceptan Pi",
-        connect: "Conectar Pi",
-        statusLabel: "Estado Pi:",
-        ready: "Listo",
-        rateLabel: "1 π en USD ($):",
-        countLabel: "Comercios:",
-        tabDir: "Mapa y Comercios",
-        tabAdd: "+ Añadir Comercio (0.1 π)",
-        tabRate: "Valorar App",
-        tabPol: "Privacidad y Uso",
-        trustLabel: "Confiabilidad",
-        lastVisitLabel: "Última visita",
-        verifyBtn: "Confirmar visita y confianza",
-        downloadBtn: "Descargar / Abrir app"
+        desc: "Directorio de páginas, comercios, lugares y apps que aceptan Pi en el mapa",
+        login: "Entrar con Pi",
+        add: "+ Añadir lugar o app (0.1 π)",
+        support: "Apoyar app (0.01 Pi)",
+        rateBtn: "Valorar app ★",
+        pill: "Pi Browser — Directorio de comercios y apps",
+        saved: "Guardados",
+        featured: "Destacados",
+        total: "Total lugares",
+        search: "Buscar lugar, comercio, app o ciudad...",
+        rateLbl: "1 π en USD ($):",
+        trust: "Confiabilidad",
+        visit: "Última visita",
+        confirm: "Confirmar visita y confianza",
+        save: "Guardar",
+        savedOk: "Guardado ✓",
+        download: "⬇ Descargar / Abrir app"
       },
       de: {
         title: "Pi Places",
-        subtitle: "Verzeichnis von Orten & Händlern mit Pi-Zahlung",
-        connect: "Pi verbinden",
-        statusLabel: "Pi-Status:",
-        ready: "Bereit",
-        rateLabel: "1 π in USD ($):",
-        countLabel: "Händler:",
-        tabDir: "Karte & Händler",
-        tabAdd: "+ Händler hinzufügen (0.1 π)",
-        tabRate: "App bewerten",
-        tabPol: "Datenschutz & Nutzung",
-        trustLabel: "Vertrauenswert",
-        lastVisitLabel: "Letzter Besuch",
-        verifyBtn: "Besuch & Vertrauen bestätigen",
-        downloadBtn: "Store-App laden / öffnen"
+        desc: "Verzeichnis für Seiten, Shops, Orte und Apps mit Pi auf der Karte",
+        login: "Mit Pi anmelden",
+        add: "+ Ort oder App hinzufügen (0.1 π)",
+        support: "App unterstützen (0.01 Pi)",
+        rateBtn: "App bewerten ★",
+        pill: "Pi Browser — Händler- & App-Verzeichnis",
+        saved: "Gespeichert",
+        featured: "Hervorgehoben",
+        total: "Orte gesamt",
+        search: "Nach Ort, Shop, App oder Stadt suchen...",
+        rateLbl: "1 π in USD ($):",
+        trust: "Vertrauen",
+        visit: "Letzter Besuch",
+        confirm: "Besuch & Vertrauen bestätigen",
+        save: "Merken",
+        savedOk: "Gemerkt ✓",
+        download: "⬇ App laden / öffnen"
       },
       tr: {
         title: "Pi Places",
-        subtitle: "Pi ödemesi kabul eden mekan ve mağaza rehberi",
-        connect: "Pi Bağla",
-        statusLabel: "Pi Durumu:",
-        ready: "Hazır",
-        rateLabel: "1 π USD ($):",
-        countLabel: "Mağazalar:",
-        tabDir: "Harita ve Mağazalar",
-        tabAdd: "+ Mağaza Ekle (0.1 π)",
-        tabRate: "Uygulamayı Puanla",
-        tabPol: "Gizlilik ve Kullanım",
-        trustLabel: "Güvenilirlik",
-        lastVisitLabel: "Son ziyaret",
-        verifyBtn: "Ziyaret ve güven onayla",
-        downloadBtn: "Mağaza Uygulamasını İndir"
+        desc: "Haritada Pi kabul eden sayfa, mağaza, mekan ve uygulamaların rehberi",
+        login: "Pi ile Giriş",
+        add: "+ Mekan veya Uygulama Ekle (0.1 π)",
+        support: "Uygulamayı Destekle (0.01 Pi)",
+        rateBtn: "Uygulamayı Puanla ★",
+        pill: "Pi Browser — Mağaza ve Uygulama Rehberi",
+        saved: "Kaydedilen",
+        featured: "Öne Çıkan",
+        total: "Toplam Mekan",
+        search: "Mekan, mağaza, uygulama veya şehir ara...",
+        rateLbl: "1 π USD ($):",
+        trust: "Güven",
+        visit: "Son Ziyaret",
+        confirm: "Ziyaret ve Güven Onayla",
+        save: "Kaydet",
+        savedOk: "Kaydedildi ✓",
+        download: "⬇ Uygulamayı İndir / Aç"
       },
       ru: {
         title: "Pi Places",
-        subtitle: "Каталог мест и магазинов с оплатой в Pi",
-        connect: "Подключить Pi",
-        statusLabel: "Статус Pi:",
-        ready: "Готово",
-        rateLabel: "1 π в USD ($):",
-        countLabel: "Магазины:",
-        tabDir: "Карта и магазины",
-        tabAdd: "+ Добавить магазин (0.1 π)",
-        tabRate: "Оценить приложение",
-        tabPol: "Конфиденциальность и условия",
-        trustLabel: "Доверие",
-        lastVisitLabel: "Последний визит",
-        verifyBtn: "Подтвердить визит и доверие",
-        downloadBtn: "Скачать / открыть приложение"
+        desc: "Каталог страниц, магазинов, мест и приложений с оплатой Pi на карте",
+        login: "Войти через Pi",
+        add: "+ Добавить место или app (0.1 π)",
+        support: "Поддержать app (0.01 Pi)",
+        rateBtn: "Оценить app ★",
+        pill: "Pi Browser — Каталог магазинов и apps",
+        saved: "Сохранено",
+        featured: "Избранные",
+        total: "Всего мест",
+        search: "Поиск места, магазина, приложения или города...",
+        rateLbl: "1 π в USD ($):",
+        trust: "Доверие",
+        visit: "Последний визит",
+        confirm: "Подтвердить визит и доверие",
+        save: "Сохранить",
+        savedOk: "Сохранено ✓",
+        download: "⬇ Скачать / открыть app"
       },
       ja: {
         title: "Pi Places",
-        subtitle: "Pi決済に対応する店舗・スポット一覧",
-        connect: "Piを連携",
-        statusLabel: "Piステータス:",
-        ready: "準備完了",
-        rateLabel: "1 π のUSD ($):",
-        countLabel: "店舗数:",
-        tabDir: "マップと店舗",
-        tabAdd: "+ 店舗を追加 (0.1 π)",
-        tabRate: "アプリを評価",
-        tabPol: "プライバシーと利用規約",
-        trustLabel: "信頼度",
-        lastVisitLabel: "最終訪問",
-        verifyBtn: "訪問と信頼度を確認",
-        downloadBtn: "ストアアプリを開く"
+        desc: "地図上でPi決済に対応する店舗・場所・アプリを探せるガイド",
+        login: "Piでログイン",
+        add: "+ 場所・アプリを追加 (0.1 π)",
+        support: "アプリを支援 (0.01 Pi)",
+        rateBtn: "アプリを評価 ★",
+        pill: "Pi Browser — 店舗＆アプリガイド",
+        saved: "保存済み",
+        featured: "注目",
+        total: "掲載数",
+        search: "店舗、アプリ、都市、サービスを検索...",
+        rateLbl: "1 π USD ($):",
+        trust: "信頼度",
+        visit: "最終訪問",
+        confirm: "訪問と信頼度を確認",
+        save: "保存",
+        savedOk: "保存済み ✓",
+        download: "⬇ アプリを開く"
       },
       ko: {
         title: "Pi Places",
-        subtitle: "Pi 결제를 지원하는 매장 및 장소 안내",
-        connect: "Pi 연결",
-        statusLabel: "Pi 상태:",
-        ready: "준비됨",
-        rateLabel: "1 π USD ($):",
-        countLabel: "매장 수:",
-        tabDir: "지도 및 매장",
-        tabAdd: "+ 매장 추가 (0.1 π)",
-        tabRate: "앱 평가",
-        tabPol: "개인정보 및 약관",
-        trustLabel: "신뢰도",
-        lastVisitLabel: "최근 방문",
-        verifyBtn: "방문 및 신뢰 확인",
-        downloadBtn: "스토어 앱 열기"
-      },
-      hi: {
-        title: "Pi Places",
-        subtitle: "Pi भुगतान स्वीकार करने वाले स्थानों और स्टोर की सूची",
-        connect: "Pi जोड़ें",
-        statusLabel: "Pi स्थिति:",
-        ready: "तैयार",
-        rateLabel: "1 π USD ($) में:",
-        countLabel: "स्टोर:",
-        tabDir: "मानचित्र और स्टोर",
-        tabAdd: "+ स्टोर जोड़ें (0.1 π)",
-        tabRate: "ऐप रेट करें",
-        tabPol: "गोपनीयता और शर्तें",
-        trustLabel: "विश्वसनीयता",
-        lastVisitLabel: "अंतिम विज़िट",
-        verifyBtn: "विज़िट और भरोसा पुष्टि करें",
-        downloadBtn: "स्टोर ऐप खोलें"
-      },
-      pt: {
-        title: "Pi Places",
-        subtitle: "Diretório de locais e lojas que aceitam Pi",
-        connect: "Conectar Pi",
-        statusLabel: "Status Pi:",
-        ready: "Pronto",
-        rateLabel: "1 π em USD ($):",
-        countLabel: "Lojas:",
-        tabDir: "Mapa e Lojas",
-        tabAdd: "+ Adicionar Loja (0.1 π)",
-        tabRate: "Avaliar App",
-        tabPol: "Privacidade e Termos",
-        trustLabel: "Confiabilidade",
-        lastVisitLabel: "Última visita",
-        verifyBtn: "Confirmar visita e confiança",
-        downloadBtn: "Baixar / abrir app da loja"
-      },
-      it: {
-        title: "Pi Places",
-        subtitle: "Elenco di luoghi e negozi che accettano Pi",
-        connect: "Collega Pi",
-        statusLabel: "Stato Pi:",
-        ready: "Pronto",
-        rateLabel: "1 π in USD ($):",
-        countLabel: "Negozi:",
-        tabDir: "Mappa e Negozi",
-        tabAdd: "+ Aggiungi Negozio (0.1 π)",
-        tabRate: "Valuta App",
-        tabPol: "Privacy e Termini",
-        trustLabel: "Affidabilità",
-        lastVisitLabel: "Ultima visita",
-        verifyBtn: "Conferma visita e fiducia",
-        downloadBtn: "Apri / scarica app negozio"
-      },
-      id: {
-        title: "Pi Places",
-        subtitle: "Direktori tempat & toko penerima pembayaran Pi",
-        connect: "Hubungkan Pi",
-        statusLabel: "Status Pi:",
-        ready: "Siap",
-        rateLabel: "1 π dalam USD ($):",
-        countLabel: "Toko:",
-        tabDir: "Peta & Toko",
-        tabAdd: "+ Tambah Toko (0.1 π)",
-        tabRate: "Nilai Aplikasi",
-        tabPol: "Privasi & Ketentuan",
-        trustLabel: "Kepercayaan",
-        lastVisitLabel: "Kunjungan terakhir",
-        verifyBtn: "Konfirmasi kunjungan & kepercayaan",
-        downloadBtn: "Unduh / buka aplikasi toko"
-      },
-      ms: {
-        title: "Pi Places",
-        subtitle: "Direktori tempat & kedai yang menerima bayaran Pi",
-        connect: "Sambung Pi",
-        statusLabel: "Status Pi:",
-        ready: "Sedia",
-        rateLabel: "1 π dalam USD ($):",
-        countLabel: "Kedai:",
-        tabDir: "Peta & Kedai",
-        tabAdd: "+ Tambah Kedai (0.1 π)",
-        tabRate: "Nilaikan Aplikasi",
-        tabPol: "Privasi & Terma",
-        trustLabel: "Kepercayaan",
-        lastVisitLabel: "Lawatan terakhir",
-        verifyBtn: "Sahkan lawatan & kepercayaan",
-        downloadBtn: "Muat turun / buka app kedai"
-      },
-      fa: {
-        title: "Pi Places",
-        subtitle: "فهرست مکان‌ها و فروشگاه‌های پذیرنده پرداخت Pi",
-        connect: "اتصال Pi",
-        statusLabel: "وضعیت Pi:",
-        ready: "آماده",
-        rateLabel: "نرخ 1 π به دلار ($):",
-        countLabel: "فروشگاه‌ها:",
-        tabDir: "نقشه و فروشگاه‌ها",
-        tabAdd: "+ افزودن فروشگاه (0.1 π)",
-        tabRate: "امتیاز به برنامه",
-        tabPol: "حریم خصوصی و قوانین",
-        trustLabel: "میزان اعتماد",
-        lastVisitLabel: "آخرین بازدید",
-        verifyBtn: "تایید بازدید و اعتماد",
-        downloadBtn: "دانلود / باز کردن اپ فروشگاه"
-      },
-      ur: {
-        title: "Pi Places",
-        subtitle: "Pi ادائیگی قبول کرنے والے مقامات اور اسٹورز کی ڈائریکٹری",
-        connect: "Pi جوڑیں",
-        statusLabel: "Pi اسٹیٹس:",
-        ready: "تیار",
-        rateLabel: "1 π ڈالر ($) میں:",
-        countLabel: "اسٹورز:",
-        tabDir: "نقشہ اور اسٹورز",
-        tabAdd: "+ اسٹور شامل کریں (0.1 π)",
-        tabRate: "ایپ کی درجہ بندی",
-        tabPol: "رازداری اور شرائط",
-        trustLabel: "اعتماد کی شرح",
-        lastVisitLabel: "آخری وزٹ",
-        verifyBtn: "وزٹ اور اعتماد کی تصدیق",
-        downloadBtn: "اسٹور ایپ ڈاؤن لوڈ / کھولیں"
-      },
-      bn: {
-        title: "Pi Places",
-        subtitle: "Pi পেমেন্ট গ্রহণকারী স্থান ও দোকানের তালিকা",
-        connect: "Pi যুক্ত করুন",
-        statusLabel: "Pi অবস্থা:",
-        ready: "প্রস্তুত",
-        rateLabel: "1 π USD ($)-এ:",
-        countLabel: "দোকান:",
-        tabDir: "মানচিত্র ও দোকান",
-        tabAdd: "+ দোকান যোগ করুন (0.1 π)",
-        tabRate: "অ্যাপ রেটিং",
-        tabPol: "গোপনীয়তা ও শর্তাবলি",
-        trustLabel: "বিশ্বস্ততা",
-        lastVisitLabel: "সর্বশেষ ভিজিট",
-        verifyBtn: "ভিজিট ও বিশ্বস্ততা নিশ্চিত করুন",
-        downloadBtn: "স্টোর অ্যাপ খুলুন"
-      },
-      vi: {
-        title: "Pi Places",
-        subtitle: "Danh bạ địa điểm & cửa hàng chấp nhận thanh toán Pi",
-        connect: "Kết nối Pi",
-        statusLabel: "Trạng thái Pi:",
-        ready: "Sẵn sàng",
-        rateLabel: "1 π theo USD ($):",
-        countLabel: "Cửa hàng:",
-        tabDir: "Bản đồ & Cửa hàng",
-        tabAdd: "+ Thêm cửa hàng (0.1 π)",
-        tabRate: "Đánh giá ứng dụng",
-        tabPol: "Quyền riêng tư & Điều khoản",
-        trustLabel: "Độ tin cậy",
-        lastVisitLabel: "Lần truy cập cuối",
-        verifyBtn: "Xác nhận ghé thăm & tin cậy",
-        downloadBtn: "Tải / mở ứng dụng cửa hàng"
-      },
-      th: {
-        title: "Pi Places",
-        subtitle: "แหล่งรวมร้านค้าและสถานที่ที่รับชำระด้วย Pi",
-        connect: "เชื่อมต่อ Pi",
-        statusLabel: "สถานะ Pi:",
-        ready: "พร้อมใช้งาน",
-        rateLabel: "1 π เป็น USD ($):",
-        countLabel: "จำนวนร้านค้า:",
-        tabDir: "แผนที่และร้านค้า",
-        tabAdd: "+ เพิ่มร้านค้า (0.1 π)",
-        tabRate: "ให้คะแนนแอป",
-        tabPol: "ความเป็นส่วนตัวและข้อกำหนด",
-        trustLabel: "ความน่าเชื่อถือ",
-        lastVisitLabel: "เข้าชมล่าสุด",
-        verifyBtn: "ยืนยันการเข้าชมและความเชื่อถือ",
-        downloadBtn: "ดาวน์โหลด / เปิดแอปของร้าน"
-      },
-      nl: {
-        title: "Pi Places",
-        subtitle: "Overzicht van plaatsen en winkels die Pi accepteren",
-        connect: "Pi koppelen",
-        statusLabel: "Pi-status:",
-        ready: "Gereed",
-        rateLabel: "1 π in USD ($):",
-        countLabel: "Winkels:",
-        tabDir: "Kaart & Winkels",
-        tabAdd: "+ Winkel toevoegen (0.1 π)",
-        tabRate: "App beoordelen",
-        tabPol: "Privacy & Voorwaarden",
-        trustLabel: "Betrouwbaarheid",
-        lastVisitLabel: "Laatste bezoek",
-        verifyBtn: "Bezoek & vertrouwen bevestigen",
-        downloadBtn: "Winkel-app openen"
-      },
-      pl: {
-        title: "Pi Places",
-        subtitle: "Katalog miejsc i sklepów obsługujących płatności Pi",
-        connect: "Połącz Pi",
-        statusLabel: "Status Pi:",
-        ready: "Gotowe",
-        rateLabel: "1 π w USD ($):",
-        countLabel: "Sklepy:",
-        tabDir: "Mapa i sklepy",
-        tabAdd: "+ Dodaj sklep (0.1 π)",
-        tabRate: "Oceń aplikację",
-        tabPol: "Prywatność i regulamin",
-        trustLabel: "Wiarygodność",
-        lastVisitLabel: "Ostatnia wizyta",
-        verifyBtn: "Potwierdź wizytę i zaufanie",
-        downloadBtn: "Pobierz / otwórz aplikację"
-      },
-      uk: {
-        title: "Pi Places",
-        subtitle: "Каталог місць і магазинів з оплатою в Pi",
-        connect: "Підключити Pi",
-        statusLabel: "Статус Pi:",
-        ready: "Готово",
-        rateLabel: "1 π у USD ($):",
-        countLabel: "Магазини:",
-        tabDir: "Карта та магазини",
-        tabAdd: "+ Додати магазин (0.1 π)",
-        tabRate: "Оцінити додаток",
-        tabPol: "Конфіденційність і умови",
-        trustLabel: "Довіра",
-        lastVisitLabel: "Останній візит",
-        verifyBtn: "Підтвердити візит і довіру",
-        downloadBtn: "Відкрити додаток магазину"
-      },
-      sw: {
-        title: "Pi Places",
-        subtitle: "Orodha ya maeneo na maduka yanayopokea malipo ya Pi",
-        connect: "Unganisha Pi",
-        statusLabel: "Hali ya Pi:",
-        ready: "Tayari",
-        rateLabel: "1 π kwa USD ($):",
-        countLabel: "Maduka:",
-        tabDir: "Ramani na Maduka",
-        tabAdd: "+ Ongeza Duka (0.1 π)",
-        tabRate: "Kadiria Programu",
-        tabPol: "Faragha na Masharti",
-        trustLabel: "Uaminifu",
-        lastVisitLabel: "Ziara ya mwisho",
-        verifyBtn: "Thibitisha ziara na uaminifu",
-        downloadBtn: "Pakua / fungua programu ya duka"
-      },
-      he: {
-        title: "Pi Places",
-        subtitle: "מדריך מקומות וחנויות התומכים בתשלום ב-Pi",
-        connect: "חבר Pi",
-        statusLabel: "מצב Pi:",
-        ready: "מוכן",
-        rateLabel: "1 π בדולר ($):",
-        countLabel: "חנויות:",
-        tabDir: "מפה וחנויות",
-        tabAdd: "+ הוסף חנות (0.1 π)",
-        tabRate: "דרג את האפליקציה",
-        tabPol: "פרטיות ותנאים",
-        trustLabel: "אמינות",
-        lastVisitLabel: "ביקור אחרון",
-        verifyBtn: "אשר ביקור ואמינות",
-        downloadBtn: "הורד / פתח אפליקציית חנות"
+        desc: "지도에서 Pi 결제를 지원하는 매장, 장소 및 앱 안내",
+        login: "Pi로 로그인",
+        add: "+ 장소 또는 앱 추가 (0.1 π)",
+        support: "앱 후원 (0.01 Pi)",
+        rateBtn: "앱 평가 ★",
+        pill: "Pi Browser — 매장 및 앱 디렉토리",
+        saved: "저장됨",
+        featured: "추천",
+        total: "전체 장소",
+        search: "매장, 앱, 도시 또는 서비스 검색...",
+        rateLbl: "1 π USD ($):",
+        trust: "신뢰도",
+        visit: "최근 방문",
+        confirm: "방문 및 신뢰 확인",
+        save: "저장",
+        savedOk: "저장됨 ✓",
+        download: "⬇ 앱 열기"
       }
     };
 
-    const defaultMerchants = [
+    const defaultPlaces = [
       {
-        id: "m1",
+        id: "p1",
         name: "ركن القهوة والضيافة",
         city: "مرسى مطروح",
-        category: "cafe",
+        cat: "cafe",
+        featured: true,
         lat: 31.3543,
         lng: 27.2373,
-        lastVisit: "2026-12-05",
-        trustVotes: 18,
-        trustSum: 1665,
-        appUrl: "https://example.com/coffee-corner-app",
+        lastVisit: "2026-12-06",
+        trustVotes: 20,
+        trustSum: 1860,
+        appUrl: "https://example.com/coffee-pi-app",
         products: [
           { name: "قهوة عربية + ضيافة", pi: 1.5 },
           { name: "وجبة إفطار شرقي", pi: 3.0 }
         ]
       },
       {
-        id: "m2",
+        id: "p2",
         name: "سوبر ماركت النور",
         city: "مرسى مطروح",
-        category: "market",
+        cat: "market",
+        featured: true,
         lat: 31.3485,
         lng: 27.2290,
-        lastVisit: "2026-12-06",
-        trustVotes: 24,
-        trustSum: 2280,
-        appUrl: "https://example.com/alnoor-market-app",
+        lastVisit: "2026-12-07",
+        trustVotes: 25,
+        trustSum: 2375,
+        appUrl: "https://example.com/alnoor-pi-app",
         products: [
           { name: "سلة مواد غذائية أساسية", pi: 5.0 },
           { name: "عبوة مياه ومنظفات", pi: 2.2 }
         ]
       },
       {
-        id: "m3",
+        id: "p3",
         name: "مركز الصيانة والاتصالات",
         city: "الإسكندرية",
-        category: "tech",
+        cat: "tech",
+        featured: false,
         lat: 31.2001,
         lng: 29.9187,
-        lastVisit: "2026-12-03",
-        trustVotes: 15,
-        trustSum: 1350,
-        appUrl: "https://example.com/tech-care-app",
+        lastVisit: "2026-12-04",
+        trustVotes: 16,
+        trustSum: 1456,
+        appUrl: "https://example.com/techcare-pi-app",
         products: [
           { name: "فحص وصيانة سريعة", pi: 4.0 },
           { name: "إكسسوارات شحن أصلية", pi: 2.8 }
@@ -936,7 +890,8 @@
     ];
 
     let state = loadState();
-    let selectedStars = 5;
+    let activeCat = "all";
+    let selectedStar = 5;
     let map, markersLayer;
 
     function loadState() {
@@ -947,13 +902,12 @@
       return {
         lang: "ar",
         piUsdRate: 1.0,
-        piConnectedUser: null,
-        merchants: defaultMerchants,
-        appRatingSum: 58.8,
-        appRatingCount: 12,
-        appReviews: [
-          { stars: 5, note: "واجهة سريعة وواضحة وأسعار Pi مقابل الدولار مفيدة جداً." }
-        ]
+        piUser: null,
+        savedIds: [],
+        places: defaultPlaces,
+        ratingSum: 58.8,
+        ratingCount: 12,
+        reviews: [{ stars: 5, note: "واجهة مريحة وسريعة على Pi Browser." }]
       };
     }
 
@@ -961,96 +915,70 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     }
 
-    function getTrustPercent(m) {
-      if (!m.trustVotes) return 85;
-      return Math.min(100, Math.max(0, Math.round(m.trustSum / m.trustVotes)));
+    function getTrust(p) {
+      if (!p.trustVotes) return 85;
+      return Math.min(100, Math.max(0, Math.round(p.trustSum / p.trustVotes)));
     }
 
-    function formatUsd(piAmount) {
+    function toUsd(pi) {
       const rate = parseFloat(state.piUsdRate) || 1;
-      return (piAmount * rate).toFixed(2);
+      return (pi * rate).toFixed(2);
     }
 
-    function applyLanguage() {
+    function applyLang() {
       const lang = state.lang || "ar";
       const t = i18n[lang] || i18n.en;
       document.documentElement.lang = lang;
       document.documentElement.dir = RTL_LANGS.has(lang) ? "rtl" : "ltr";
       document.getElementById("langSelect").value = lang;
-      document.getElementById("appTitle").textContent = t.title;
-      document.getElementById("appSubtitle").textContent = t.subtitle;
-      document.getElementById("connectPiBtn").textContent = state.piConnectedUser
-        ? `@${state.piConnectedUser}`
-        : t.connect;
-      document.getElementById("piStatusLabel").textContent = t.statusLabel;
-      document.getElementById("piStatusValue").textContent = t.ready;
-      document.getElementById("rateLabel").textContent = t.rateLabel;
-      document.getElementById("totalMerchantsLabel").textContent = t.countLabel;
-      document.getElementById("tabDirectory").textContent = t.tabDir;
-      document.getElementById("tabAddMerchant").textContent = t.tabAdd;
-      document.getElementById("tabAppRating").textContent = t.tabRate;
-      document.getElementById("tabPolicies").textContent = t.tabPol;
+      document.getElementById("heroTitle").textContent = t.title;
+      document.getElementById("heroDesc").textContent = t.desc;
+      document.getElementById("loginPiBtn").textContent = state.piUser ? `@${state.piUser}` : t.login;
+      document.getElementById("openAddBtn").textContent = t.add;
+      document.getElementById("supportBtn").textContent = t.support;
+      document.getElementById("openRateBtn").textContent = t.rateBtn;
+      document.getElementById("subPill").textContent = t.pill;
+      document.getElementById("lblSaved").textContent = t.saved;
+      document.getElementById("lblFeatured").textContent = t.featured;
+      document.getElementById("lblTotal").textContent = t.total;
+      document.getElementById("searchInput").placeholder = t.search;
+      document.getElementById("rateText").textContent = t.rateLbl;
       document.getElementById("piUsdRate").value = state.piUsdRate;
-    }
-
-    function initMap() {
-      if (typeof L === "undefined") return;
-      map = L.map("map").setView([31.32, 27.6], 7);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: "&copy; OpenStreetMap"
-      }).addTo(map);
-      markersLayer = L.layerGroup().addTo(map);
-      renderMarkers(state.merchants);
-    }
-
-    function renderMarkers(list) {
-      if (!markersLayer) return;
-      markersLayer.clearLayers();
-      const t = i18n[state.lang] || i18n.en;
-      list.forEach((m) => {
-        const marker = L.marker([m.lat, m.lng]).bindPopup(
-          `<strong>${m.name}</strong><br/>${m.city}<br/>${t.trustLabel}: ${getTrustPercent(m)}%`
-        );
-        marker.addTo(markersLayer);
+      document.getElementById("piConnectionStatus").textContent = state.piUser
+        ? `Pi: @${state.piUser}` : "Pi: جاهز"; }  function initMap() { if (typeof L === "undefined") return; map = L.map("map").setView([31.32, 27.6], 7); L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map); markersLayer = L.layerGroup().addTo(map); renderMarkers(state.places); }  function renderMarkers(list) { if (!markersLayer) return; markersLayer.clearLayers(); list.forEach((p) => { L.marker([p.lat, p.lng]) .bindPopup(`<strong>${p.name}</strong><br/>${p.city} •${getTrust(p)}%`)
+          .addTo(markersLayer);
       });
     }
 
-    function focusMerchant(lat, lng) {
-      if (map) {
-        map.setView([lat, lng], 14);
-        window.scrollTo({ top: 180, behavior: "smooth" });
-      }
+    function focusMap(lat, lng) {
+      if (!map) return;
+      map.setView([lat, lng], 14);
+      document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
-    function confirmVisitAndTrust(id) {
-      const m = state.merchants.find((x) => x.id === id);
-      if (!m) return;
-      m.lastVisit = new Date().toISOString().slice(0, 10);
-      m.trustVotes = (m.trustVotes || 0) + 1;
-      m.trustSum = (m.trustSum || 0) + 96;
+    function toggleSave(id) {
+      const idx = state.savedIds.indexOf(id);
+      if (idx >= 0) state.savedIds.splice(idx, 1);
+      else state.savedIds.push(id);
       saveState();
       renderAll();
     }
 
-    async function payAndAddMerchant(e) {
-      e.preventDefault();
-      const name = document.getElementById("mName").value.trim();
-      const city = document.getElementById("mCity").value.trim();
-      const category = document.getElementById("mCategory").value;
-      const lat = parseFloat(document.getElementById("mLat").value) || 31.3543;
-      const lng = parseFloat(document.getElementById("mLng").value) || 27.2373;
-      const appUrl = document.getElementById("mAppUrl").value.trim();
-      const productName = document.getElementById("mProductName").value.trim();
-      const productPi = parseFloat(document.getElementById("mProductPi").value) || 1.0;
+    function confirmVisit(id) {
+      const p = state.places.find((x) => x.id === id);
+      if (!p) return;
+      p.lastVisit = new Date().toISOString().slice(0, 10);
+      p.trustVotes = (p.trustVotes || 0) + 1;
+      p.trustSum = (p.trustSum || 0) + 96;
+      saveState();
+      renderAll();
+    }
 
+    async function createPiPayment(amount, memo) {
       if (window.Pi && typeof window.Pi.createPayment === "function") {
         try {
           await window.Pi.createPayment(
-            {
-              amount: 0.1,
-              memo: `إضافة متجر وتطبيق: ${name}`,
-              metadata: { merchantName: name, fee: 0.1 }
-            },
+            { amount, memo, metadata: { amount, memo } },
             {
               onReadyForServerApproval: function () {},
               onReadyForServerCompletion: function () {},
@@ -1060,197 +988,65 @@
           );
         } catch (_) {}
       }
-
-      state.merchants.unshift({
-        id: "m_" + Date.now(),
-        name,
-        city,
-        category,
-        lat,
-        lng,
-        lastVisit: new Date().toISOString().slice(0, 10),
-        trustVotes: 1,
-        trustSum: 90,
-        appUrl,
-        products: [{ name: productName, pi: productPi }]
-      });
-
-      saveState();
-      e.target.reset();
-      switchTab("directoryTab");
-      renderAll();
     }
 
-    function renderMerchants() {
-      const t = i18n[state.lang] || i18n.en;
+    function renderPlaces() {
+      const lang = state.lang || "ar";
+      const t = i18n[lang] || i18n.en;
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      const cat = document.getElementById("categoryFilter").value;
 
-      const filtered = state.merchants.filter((m) => {
-        const matchesCat = cat === "all" || m.category === cat;
-        const matchesQuery =
+      const filtered = state.places.filter((p) => {
+        const matchCat =
+          activeCat === "all" ||
+          (activeCat === "apps" && Boolean(p.appUrl)) ||
+          (activeCat === "fav" && state.savedIds.includes(p.id)) ||
+          p.cat === activeCat;
+        const matchText =
           !q ||
-          m.name.toLowerCase().includes(q) ||
-          m.city.toLowerCase().includes(q) ||
-          m.products.some((p) => p.name.toLowerCase().includes(q));
-        return matchesCat && matchesQuery;
+          p.name.toLowerCase().includes(q) ||
+          p.city.toLowerCase().includes(q) ||
+          p.products.some((pr) => pr.name.toLowerCase().includes(q));
+        return matchCat && matchText;
       });
 
-      document.getElementById("merchantsCount").textContent = filtered.length;
+      document.getElementById("statSaved").textContent = state.savedIds.length;
+      document.getElementById("statFeatured").textContent = state.places.filter((x) => x.featured).length;
+      document.getElementById("statTotal").textContent = state.places.length;
+
       renderMarkers(filtered);
 
-      const grid = document.getElementById("merchantsGrid");
-      grid.innerHTML = filtered
-        .map((m) => {
-          const trust = getTrustPercent(m);
-          const productsHtml = m.products
+      document.getElementById("placesGrid").innerHTML = filtered
+        .map((p) => {
+          const trust = getTrust(p);
+          const isSaved = state.savedIds.includes(p.id);
+          const prods = p.products
             .map(
-              (p) => `
-              <div class="product-item">
-                <span>${p.name}</span>
-                <div style="text-align: end;">
-                  <div class="price-pi">${p.pi.toFixed(2)} π</div>
-                  <div class="price-usd">≈ $${formatUsd(p.pi)}</div>
+              (pr) => `
+              <div class="product-row">
+                <span>${pr.name}</span>
+                <div style="text-align:end;">
+                  <div class="pi-amt">${pr.pi.toFixed(2)} π</div> <div class="usd-amt">≈ $${toUsd(pr.pi)}</div>
                 </div>
               </div>`
             )
             .join("");
 
           return `
-            <article class="merchant-card">
-              <div class="merchant-top">
+            <article class="place-card">
+              <div class="place-head">
                 <div>
-                  <h3 class="merchant-title">${m.name}</h3>
-                  <div style="color: var(--muted); font-size: 0.85rem;">${m.city}</div>
+                  <h3 class="place-name">${p.name}</h3>
+                  <div style="font-size:0.82rem; color:var(--muted);">${p.city}</div>
                 </div>
-                <span class="pill">${m.category}</span>
+                <span class="cat-tag">${p.cat}</span>
               </div>
-
-              <div class="meta-row">
-                <span>${t.lastVisitLabel}: <strong>${m.lastVisit}</strong></span>
+              <div class="meta-line">
+                <span>${t.visit}: <strong>${p.lastVisit}</strong></span>
                 <span>•</span>
-                <span>${t.trustLabel}: <strong>${trust}%</strong></span>
+                <span>${t.trust}: <strong>${trust}%</strong></span>
               </div>
-              <div class="trust-bar"><div class="trust-fill" style="width:${trust}%"></div></div>
-
-              <div class="products">${productsHtml}</div>
-
-              <div class="card-actions">
-                <button type="button" class="btn-outline" onclick="focusMerchant(${m.lat}, ${m.lng})">الخريطة</button>
-                <button type="button" onclick="confirmVisitAndTrust('${m.id}')">${t.verifyBtn}</button>
-                <a class="download-link" href="${m.appUrl}" target="_blank" rel="noopener noreferrer">⬇ ${t.downloadBtn}</a>
-              </div>
-            </article>`;
-        })
-        .join("");
-    }
-
-    function renderAppRatings() {
-      const avg = state.appRatingCount
-        ? (state.appRatingSum / state.appRatingCount).toFixed(1)
-        : "5.0";
-      document.getElementById("avgAppRating").textContent = avg;
-      document.getElementById("appRatingCount").textContent = state.appRatingCount;
-      document.getElementById("appReviewsList").innerHTML = state.appReviews
-        .slice()
-        .reverse()
-        .map(
-          (r) => `
-          <div class="product-item">
-            <span>${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)} — ${r.note || ""}</span>
-          </div>`
-        )
-        .join("");
-    }
-
-    function switchTab(tabId) {
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === tabId);
-      });
-      document.querySelectorAll(".panel").forEach((p) => {
-        p.classList.toggle("active", p.id === tabId);
-      });
-      if (tabId === "directoryTab" && map) {
-        setTimeout(() => map.invalidateSize(), 120);
-      }
-    }
-
-    function renderAll() {
-      applyLanguage();
-      renderMerchants();
-      renderAppRatings();
-    }
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    document.getElementById("langSelect").addEventListener("change", (e) => {
-      state.lang = e.target.value;
-      saveState();
-      renderAll();
-    });
-
-    document.getElementById("piUsdRate").addEventListener("input", (e) => {
-      state.piUsdRate = parseFloat(e.target.value) || 1.0;
-      saveState();
-      renderMerchants();
-    });
-
-    document.getElementById("searchInput").addEventListener("input", renderMerchants);
-    document.getElementById("categoryFilter").addEventListener("change", renderMerchants);
-    document.getElementById("addMerchantForm").addEventListener("submit", payAndAddMerchant);
-
-    document.querySelectorAll("#starPicker .star").forEach((star) => {
-      star.addEventListener("click", () => {
-        selectedStars = parseInt(star.dataset.val, 10);
-        document.querySelectorAll("#starPicker .star").forEach((s) => {
-          s.classList.toggle("active", parseInt(s.dataset.val, 10) <= selectedStars);
-        });
-      });
-    });
-
-    document.getElementById("submitAppRatingBtn").addEventListener("click", () => {
-      const note = document.getElementById("ratingNote").value.trim();
-      state.appRatingSum += selectedStars;
-      state.appRatingCount += 1;
-      state.appReviews.push({ stars: selectedStars, note });
-      document.getElementById("ratingNote").value = "";
-      saveState();
-      renderAppRatings();
-    });
-
-    document.getElementById("connectPiBtn").addEventListener("click", async () => {
-      if (window.Pi && typeof window.Pi.authenticate === "function") {
-        try {
-          const auth = await window.Pi.authenticate(["username", "payments"], () => {});
-          state.piConnectedUser = auth?.user?.username || "PiUser";
-        } catch (_) {
-          state.piConnectedUser = "PiBrowserUser";
-        }
-      } else {
-        state.piConnectedUser = "PiUser";
-      }
-      saveState();
-      applyLanguage();
-    });
-
-    (function loadPiSdkNonBlocking() {
-      const s = document.createElement("script");
-      s.src = "https://sdk.minepi.com/pi-sdk.js";
-      s.async = true;
-      s.onload = () => {
-        if (window.Pi && typeof window.Pi.init === "function") {
-          try {
-            window.Pi.init({ version: "2.0", sandbox: false });
-          } catch (_) {}
-        }
-      };
-      document.head.appendChild(s);
-    })();
-
-    renderAll();
-    initMap();
-  </script>
-</body>
-</html>
+              <div class="trust-meter"><div class="trust-bar-fill" style="width:${trust}%"></div></div>
+              <div class="products-box">${prods}</div>
+              <div class="place-actions">
+                <button type="button" class="mini-btn" onclick="focusMap(${p.lat},${p.lng})">الخريطة</button>
+                <button type="button" class="mini-btn" onclick
